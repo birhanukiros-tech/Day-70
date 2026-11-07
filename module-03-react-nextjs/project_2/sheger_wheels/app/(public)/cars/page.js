@@ -314,9 +314,9 @@ export default function CarsPage() {
             <button
               type="button"
               onClick={() => setShowMoreFilters((current) => !current)}
-              aria-expanded={isFiltersOpen ? "▲" : "▼"}
+              aria-expanded={isFiltersOpen}
               aria-controls="car-filters-panel"
-              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border px-5 text-sm font-semibold transition ${
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border px-5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5] ${
                 isFiltersOpen || hasActiveFilters
                   ? "border-[#0866F5] bg-blue-50 text-[#0866F5]"
                   : "border-[#E5EAF1] bg-white text-[#252A34] hover:border-[#0866F5] hover:text-[#0866F5]"
@@ -335,15 +335,18 @@ export default function CarsPage() {
                   strokeLinecap="round"
                 />
               </svg>
+
               Filters
+
               {hasActiveFilters && (
                 <span
                   aria-label="Filters active"
                   className="h-2 w-2 rounded-full bg-[#0866F5]"
                 />
               )}
+
               <span aria-hidden="true" className="text-xs">
-               aria-expanded={isFiltersOpen}
+                {isFiltersOpen ? "▲" : "▼"}
               </span>
             </button>
           </div>
@@ -483,7 +486,7 @@ export default function CarsPage() {
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="min-h-9 rounded-lg px-2 text-sm font-medium text-[#667085] transition hover:text-[#0866F5]"
+                    className="min-h-9 rounded-lg px-2 text-sm font-medium text-[#667085] transition hover:text-[#0866F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5]"
                   >
                     Clear all filters
                   </button>
@@ -554,7 +557,7 @@ export default function CarsPage() {
                 >
                   <Link
                     href={detailsHref}
-                    className="group flex flex-1 flex-col focus-visible:outline-offset-[-3px]"
+                    className="group flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#0866F5]"
                     aria-label={`View ${name}`}
                   >
                     {/* Keep the existing image height */}
@@ -639,7 +642,7 @@ export default function CarsPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0866F5] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0754C7]"
+              className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0866F5] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0754C7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5]"
             >
               Clear all filters
             </button>
@@ -656,7 +659,7 @@ export default function CarsPage() {
               type="button"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="min-h-10 rounded-lg border border-[#E5EAF1] bg-white px-4 text-sm font-semibold text-[#252A34] transition hover:border-[#0866F5] hover:text-[#0866F5] disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-10 rounded-lg border border-[#E5EAF1] bg-white px-4 text-sm font-semibold text-[#252A34] transition hover:border-[#0866F5] hover:text-[#0866F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Previous
             </button>
@@ -668,7 +671,8 @@ export default function CarsPage() {
                   type="button"
                   onClick={() => handlePageChange(pageNumber)}
                   aria-current={currentPage === pageNumber ? "page" : undefined}
-                  className={`min-h-10 min-w-10 rounded-lg border px-3 text-sm font-semibold transition ${
+                  aria-label={`Go to page ${pageNumber}`}
+                  className={`min-h-10 min-w-10 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5] ${
                     currentPage === pageNumber
                       ? "border-[#0866F5] bg-[#0866F5] text-white"
                       : "border-[#E5EAF1] bg-white text-[#252A34] hover:border-[#0866F5] hover:text-[#0866F5]"
@@ -683,7 +687,7 @@ export default function CarsPage() {
               type="button"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="min-h-10 rounded-lg border border-[#E5EAF1] bg-white px-4 text-sm font-semibold text-[#252A34] transition hover:border-[#0866F5] hover:text-[#0866F5] disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-10 rounded-lg border border-[#E5EAF1] bg-white px-4 text-sm font-semibold text-[#252A34] transition hover:border-[#0866F5] hover:text-[#0866F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0866F5] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
             </button>

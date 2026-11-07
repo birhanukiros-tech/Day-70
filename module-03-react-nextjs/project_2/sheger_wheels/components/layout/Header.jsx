@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -28,22 +29,30 @@ function roleLabel(role) {
 export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
+
   const [user, setUser] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
+    setUser(getCurrentUser());
 
-    const updateUser = () => {
-      if (cancelled) return;
-      setUser(getCurrentUser());
-    };
+    const savedTheme = localStorage.getItem("sheggar-wheels-theme");
+    const enabled = savedTheme === "dark";
 
-    Promise.resolve().then(updateUser);
-
-    return () => {
-      cancelled = true;
-    };
+    setDarkMode(enabled);
+    document.documentElement.classList.toggle("dark", enabled);
   }, [pathname]);
+
+  function toggleTheme() {
+    const nextTheme = !darkMode;
+
+    setDarkMode(nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme);
+    localStorage.setItem(
+      "sheggar-wheels-theme",
+      nextTheme ? "dark" : "light"
+    );
+  }
 
   function handleSignOut() {
     signOutDemoUser();
@@ -61,7 +70,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
@@ -72,7 +81,7 @@ export default function Header() {
             className="h-10 w-10 rounded-lg object-cover"
             priority
           />
-          <span className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-xl">
             Sheggar <span className="text-[#0866F5]">Wheels</span>
           </span>
         </Link>
@@ -94,7 +103,9 @@ export default function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`transition-colors hover:text-[#0866F5] ${
-                  active ? "text-[#0866F5]" : "text-slate-600"
+                  active
+                    ? "text-[#0866F5]"
+                    : "text-slate-600 dark:text-slate-300"
                 }`}
               >
                 {item.label}
@@ -103,21 +114,31 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
+            title={`Switch to ${darkMode ? "light" : "dark"} theme`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-lg text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-600 dark:text-slate-200"
+          >
+            {darkMode ? "☀️" : "🌙"}
+          </button>
+
           {user ? (
             <>
               <div className="hidden text-right sm:block">
-                <p className="max-w-36 truncate text-sm font-semibold text-slate-900">
+                <p className="max-w-36 truncate text-sm font-semibold text-slate-900 dark:text-white">
                   {user.name}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {roleLabel(user.role)} account
                 </p>
               </div>
 
               <Link
                 href={dashboardRoutes[user.role] || "/"}
-                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0866F5] hover:text-[#0866F5]"
+                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0866F5] hover:text-[#0866F5] dark:border-slate-600 dark:text-slate-200"
               >
                 Dashboard
               </Link>
@@ -125,7 +146,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200"
+                className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
               >
                 Sign Out
               </button>
@@ -134,7 +155,7 @@ export default function Header() {
             <>
               <Link
                 href="/signin"
-                className="text-sm font-semibold text-slate-700 transition hover:text-[#0866F5]"
+                className="text-sm font-semibold text-slate-700 transition hover:text-[#0866F5] dark:text-slate-200"
               >
                 Sign In
               </Link>
