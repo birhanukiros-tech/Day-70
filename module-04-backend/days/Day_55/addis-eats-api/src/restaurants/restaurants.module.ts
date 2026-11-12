@@ -13,5 +13,6 @@ import { SEED_RESTAURANTS } from './seed-restaurants.js';
             useFactory: () => new InMemoryRestaurantRepository(SEED_RESTAURANTS),
         },
     ],
+    exports: ['RESTAURANT_REPOSITORY'],
 })
 export class RestaurantsModule {}

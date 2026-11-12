@@ -1,4 +1,53 @@
-import { Controller } from '@nestjs/common';
+import {
+    Body,
+    Controller,
+    Get,
+    Param,
+    ParseIntPipe,
+    Post,
+    NotFoundException,
+    BadRequestException,
+} from '@nestjs/common';
+
+import { DishesService } from './dishes.service.js';
+import { CreateDishDto } from './create-dish.dto.js';
+import type { Dish } from './dish.types.js';
 
 @Controller('dishes')
-export class DishesController {}
+export class DishesController {
+    constructor(private readonly dishesService: DishesService) {}
+
+    @Get()
+    findAll() {
+        return this.dishesService.findAll();
+    }
+
+    @Get(':id')
+    findOne(@Param('id', ParseIntPipe) id: number) {
+        const dish = this.dishesService.findOne(id);
+
+        if (!dish) {
+            throw new NotFoundException(`Dish with ID ${id} was not found.`);
+        }
+
+        return dish;
+    }
+
+    @Post()
+    create(@Body() dto: CreateDishDto) {
+        const dish: Dish = {
+            id: Date.now(),
+            ...dto,
+        };
+
+        try {
+            return this.dishesService.create(dish);
+        } catch (error) {
+            if (error instanceof Error && error.message.includes('Restaurant')) {
+                throw new BadRequestException(error.message);
+            }
+
+            throw error;
+        }
+    }
+}
