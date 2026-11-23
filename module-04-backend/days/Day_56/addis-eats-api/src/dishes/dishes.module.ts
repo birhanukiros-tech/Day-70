@@ -1,5 +1,9 @@
+
 import { Module } from '@nestjs/common';
-import { DishesController } from './dishes.controller.js';
+import {
+    DishesController,
+    RestaurantDishesController,
+} from './dishes.controller.js';
 import { DishesService } from './dishes.service.js';
 import {
     InMemoryDishRepository,
@@ -11,7 +15,10 @@ import type { RestaurantRepository } from '../restaurants/restaurant.repository.
 
 @Module({
     imports: [RestaurantsModule],
-    controllers: [DishesController],
+    controllers: [
+        DishesController,
+        RestaurantDishesController,
+    ],
     providers: [
         {
             provide: 'DISH_REPOSITORY',
