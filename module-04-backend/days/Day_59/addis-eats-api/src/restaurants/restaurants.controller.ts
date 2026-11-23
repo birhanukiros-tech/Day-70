@@ -1,4 +1,3 @@
-
 import {
     Body,
     Controller,
@@ -18,6 +17,9 @@ import { FindRestaurantsQuery } from './find-restaurants-query.dto.js';
 
 import { OrderService } from '../orders/order.service.js';
 import { FindOrdersQuery } from '../orders/find-orders-query.dto.js';
+import type { Area } from '../orders/order.types.js';
+
+import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
 @Controller('restaurants')
 export class RestaurantsController {
@@ -35,9 +37,10 @@ export class RestaurantsController {
     findOrders(
         @Param('id', ParseIntPipe) id: number,
         @Query() query: FindOrdersQuery,
+        @Query('area', ParseAreaPipe) area?: Area[],
     ) {
         this.restaurantsService.findOne(id);
-        return this.orderService.findByRestaurant(id, query);
+        return this.orderService.findByRestaurant(id, { ...query, area });
     }
 
     @Get(':id')
@@ -50,19 +53,9 @@ export class RestaurantsController {
         @Body() dto: CreateRestaurantDto,
         @Res({ passthrough: true }) response: Response,
     ) {
-        const restaurant = {
-            id: Date.now(),
-            ...dto,
-        };
-
-        const createdRestaurant =
-            await this.restaurantsService.create(restaurant);
-
-        response.setHeader(
-            'Location',
-            `/api/v1/restaurants/${createdRestaurant.id}`,
-        );
-
+        const restaurant = { id: Date.now(), ...dto };
+        const createdRestaurant = await this.restaurantsService.create(restaurant);
+        response.setHeader('Location', `/api/v1/restaurants/${createdRestaurant.id}`);
         return createdRestaurant;
     }
 }
