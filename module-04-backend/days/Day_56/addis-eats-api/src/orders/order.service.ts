@@ -11,12 +11,16 @@ export class OrderService {
         private readonly repository: OrderRepository,
     ) {}
 
-    // Return all orders
     findAll(): Order[] {
         return this.repository.all();
     }
 
-    // Create a new order
+    findByRestaurant(restaurantId: number): Order[] {
+        return this.repository
+            .all()
+            .filter((order) => order.restaurantId === restaurantId);
+    }
+
     create(dto: CreateOrderDto): Order {
         const orders = this.repository.all();
 
@@ -28,6 +32,7 @@ export class OrderService {
 
         const order: Order = {
             id: String(nextId),
+            restaurantId: dto.restaurantId,
             customerName: dto.customerName,
             area: dto.area,
             status: "pending",
