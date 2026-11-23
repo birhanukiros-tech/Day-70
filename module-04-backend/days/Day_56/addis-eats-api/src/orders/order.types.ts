@@ -1,4 +1,3 @@
-
 // Delivery areas
 export const AREAS = ["Bole", "Kazanchis", "Piyassa", "Saris"] as const;
 
@@ -21,6 +20,7 @@ export type Dish = {
 // Order type
 export type Order = {
     readonly id: string;
+    restaurantId: number;
     customerName: string;
     area: Area;
     status: OrderStatus;
