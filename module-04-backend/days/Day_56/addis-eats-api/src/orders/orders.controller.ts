@@ -5,10 +5,12 @@ import {
     Param,
     ParseIntPipe,
     Post,
+    Query,
 } from "@nestjs/common";
 
 import { OrderService } from "./order.service.js";
 import { CreateOrderDto } from "./create-order.dto.js";
+import { FindOrdersQuery } from "./find-orders-query.dto.js";
 
 @Controller("orders")
 export class OrdersController {
@@ -17,8 +19,16 @@ export class OrdersController {
     ) {}
 
     @Get()
-    findAll() {
-        return this.orderService.findAll();
+    findAll(@Query() query: FindOrdersQuery) {
+        return this.orderService.findAll(query);
+    }
+
+    @Get("pending")
+    findPending() {
+        const query = new FindOrdersQuery();
+        query.status = "pending";
+
+        return this.orderService.findAll(query);
     }
 
     @Get(":id")
