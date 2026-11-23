@@ -1,8 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Restaurant } from './restaurant.types.js';
-import type { Area } from '../orders/order.types.js';
 import type { RestaurantRepository } from './restaurant.repository.js';
 import { RestaurantNotFoundError } from './restaurant.errors.js';
+import type { FindRestaurantsQuery } from './find-restaurants-query.dto.js';
+import type { Page } from '../orders/page.js';
 
 @Injectable()
 export class RestaurantsService {
@@ -11,16 +12,29 @@ export class RestaurantsService {
         private readonly repository: RestaurantRepository,
     ) {}
 
-    findAll(area?: Area): Restaurant[] {
-        const restaurants = this.repository.all();
+    findAll(query?: FindRestaurantsQuery): Page<Restaurant> {
+        const {
+            area,
+            limit = 10,
+            offset = 0,
+        } = query ?? {};
 
-        if (!area) {
-            return restaurants;
+        let restaurants = this.repository.all();
+
+        if (area) {
+            restaurants = restaurants.filter(
+                (restaurant) => restaurant.area === area,
+            );
         }
 
-        return restaurants.filter(
-            (restaurant) => restaurant.area === area,
-        );
+        const total = restaurants.length;
+
+        return {
+            items: restaurants.slice(offset, offset + limit),
+            total,
+            limit,
+            offset,
+        };
     }
 
     findOne(id: number): Restaurant {
