@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { Area, Order } from "./order.types.js";
+import type { Area, Order, OrderStatus } from "./order.types.js";
 import { OrderNotFoundError } from "./order.errors.js";
 import type { OrderRepository } from "./order.repository.js";
 import type { CreateOrderDto } from "./create-order.dto.js";
@@ -14,8 +14,13 @@ export class OrderService {
     ) {}
 
     findAll(query?: FindOrdersQuery): Page<Order> {
-        const { status, area, limit = 10, offset = 0, sort = "desc" } =
-            query ?? {};
+        const {
+            status,
+            area,
+            limit = 10,
+            offset = 0,
+            sort = "desc",
+        } = query ?? {};
 
         let orders = this.repository.all();
 
@@ -32,20 +37,47 @@ export class OrderService {
             return sort === "asc" ? difference : -difference;
         });
 
-        const total = orders.length;
+        return this.toPage(orders, limit, offset);
+    }
 
+    findByRestaurant(
+        restaurantId: number,
+        query?: FindOrdersQuery,
+    ): Page<Order> {
+        let orders = this.repository
+            .all()
+            .filter((order) => order.restaurantId === restaurantId);
+
+        const { status, area, limit = 10, offset = 0, sort = "desc" } =
+            query ?? {};
+
+        if (status) {
+            orders = orders.filter((order) => order.status === status);
+        }
+
+        if (area) {
+            orders = orders.filter((order) => order.area === area);
+        }
+
+        orders = [...orders].sort((a, b) => {
+            const difference = Number(a.id) - Number(b.id);
+            return sort === "asc" ? difference : -difference;
+        });
+
+        return this.toPage(orders, limit, offset);
+    }
+
+    private toPage(
+        orders: Order[],
+        limit: number,
+        offset: number,
+    ): Page<Order> {
         return {
             items: orders.slice(offset, offset + limit),
-            total,
+            total: orders.length,
             limit,
             offset,
         };
-    }
-
-    findByRestaurant(restaurantId: number): Order[] {
-        return this.repository
-            .all()
-            .filter((order) => order.restaurantId === restaurantId);
     }
 
     create(dto: CreateOrderDto): Order {
@@ -81,6 +113,22 @@ export class OrderService {
         }
 
         return order;
+    }
+
+    updateStatus(id: number, status: OrderStatus): Order {
+        const order = this.find(id);
+
+        const updatedOrder: Order = {
+            ...order,
+            status,
+        };
+
+        return this.repository.update(updatedOrder);
+    }
+
+    remove(id: number): void {
+        this.find(id);
+        this.repository.delete(id);
     }
 
     feesByArea(): Record<Area, number> {
