@@ -12,18 +12,26 @@ import {
 import { RestaurantsService } from './restaurants.service.js';
 import { CreateRestaurantDto } from './create-restaurant.dto.js';
 import type { Area } from '../orders/order.types.js';
+import { OrderService } from '../orders/order.service.js';
 import { DomainErrorFilter } from './restaurant.errors.js';
 
-
 @UseFilters(DomainErrorFilter)
-
 @Controller('restaurants')
 export class RestaurantsController {
-    constructor(private readonly restaurantsService: RestaurantsService) {}
+    constructor(
+        private readonly restaurantsService: RestaurantsService,
+        private readonly orderService: OrderService,
+    ) {}
 
     @Get()
     findAll(@Query('area') area?: Area) {
         return this.restaurantsService.findAll(area);
+    }
+
+    @Get(':id/orders')
+    findOrders(@Param('id', ParseIntPipe) id: number) {
+        this.restaurantsService.findOne(id);
+        return this.orderService.findByRestaurant(id);
     }
 
     @Get(':id')
