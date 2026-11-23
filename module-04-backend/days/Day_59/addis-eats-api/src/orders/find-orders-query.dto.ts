@@ -1,7 +1,7 @@
+
 import { Transform, Type } from 'class-transformer';
 import {
     IsArray,
-    IsIn,
     IsInt,
     IsOptional,
     IsString,
@@ -9,7 +9,6 @@ import {
     Min,
 } from 'class-validator';
 
-import { AREAS } from './order.types.js';
 import type { Area, OrderStatus } from './order.types.js';
 
 export class FindOrdersQuery {
@@ -20,10 +19,6 @@ export class FindOrdersQuery {
             : String(value).split(',').map((item) => item.trim().toLowerCase()),
     )
     @IsArray()
-    @IsIn(
-        ['pending', 'preparing', 'ready', 'delivered', 'cancelled'],
-        { each: true },
-    )
     status?: OrderStatus[];
 
     @IsOptional()
@@ -33,7 +28,6 @@ export class FindOrdersQuery {
             : String(value).split(',').map((item) => item.trim()),
     )
     @IsArray()
-    @IsIn(AREAS, { each: true })
     area?: Area[];
 
     @IsOptional()
