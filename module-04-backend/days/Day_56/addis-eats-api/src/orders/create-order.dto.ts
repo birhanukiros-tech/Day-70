@@ -1,5 +1,13 @@
+import {
+    IsIn,
+    IsInt,
+    IsNotEmpty,
+    IsOptional,
+    IsString,
+    Matches,
+    Min,
+} from "class-validator";
 
-import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Matches, Min } from "class-validator";
 import { AREAS } from "./order.types.js";
 
 export class CreateOrderDto {
@@ -9,6 +17,10 @@ export class CreateOrderDto {
 
     @IsIn(AREAS)
     area!: (typeof AREAS)[number];
+
+    @IsInt()
+    @Min(1)
+    restaurantId!: number;
 
     @IsInt()
     @Min(0)
