@@ -1,10 +1,11 @@
-
 import type { Order } from "./order.types.js";
 
 export interface OrderRepository {
     byId(id: number): Order | undefined;
     all(): Order[];
     create(order: Order): Order;
+    update(order: Order): Order;
+    delete(id: number): boolean;
 }
 
 export class InMemoryOrderRepository implements OrderRepository {
@@ -27,5 +28,14 @@ export class InMemoryOrderRepository implements OrderRepository {
     create(order: Order): Order {
         this.orders.set(Number(order.id), order);
         return order;
+    }
+
+    update(order: Order): Order {
+        this.orders.set(Number(order.id), order);
+        return order;
+    }
+
+    delete(id: number): boolean {
+        return this.orders.delete(id);
     }
 }
