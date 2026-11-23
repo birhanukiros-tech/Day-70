@@ -1,6 +1,8 @@
 import type { Dish } from './dish.types.js';
 import type { DishRepository } from './dish.repository.js';
 import type { RestaurantRepository } from '../restaurants/restaurant.repository.js';
+import type { FindDishesQuery } from './find-dishes-query.dto.js';
+import type { Page } from '../orders/page.js';
 
 export class DishesService {
     constructor(
@@ -8,8 +10,36 @@ export class DishesService {
         private readonly restaurantRepository: RestaurantRepository,
     ) {}
 
-    findAll(): Dish[] {
-        return this.dishRepository.all();
+    findAll(query?: FindDishesQuery): Page<Dish> {
+        const {
+            limit = 10,
+            offset = 0,
+            minPrice,
+            maxPrice,
+        } = query ?? {};
+
+        let dishes = this.dishRepository.all();
+
+        if (minPrice !== undefined) {
+            dishes = dishes.filter(
+                (dish) => dish.priceSantim >= minPrice,
+            );
+        }
+
+        if (maxPrice !== undefined) {
+            dishes = dishes.filter(
+                (dish) => dish.priceSantim <= maxPrice,
+            );
+        }
+
+        const total = dishes.length;
+
+        return {
+            items: dishes.slice(offset, offset + limit),
+            total,
+            limit,
+            offset,
+        };
     }
 
     findOne(id: number): Dish | undefined {
