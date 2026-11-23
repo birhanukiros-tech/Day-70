@@ -8,7 +8,6 @@ import {
     Post,
     Query,
     Res,
-    UseFilters,
 } from '@nestjs/common';
 
 import type { Response } from 'express';
@@ -16,11 +15,10 @@ import type { Response } from 'express';
 import { RestaurantsService } from './restaurants.service.js';
 import { CreateRestaurantDto } from './create-restaurant.dto.js';
 import { FindRestaurantsQuery } from './find-restaurants-query.dto.js';
-import { DomainErrorFilter } from './restaurant.errors.js';
+
 import { OrderService } from '../orders/order.service.js';
 import { FindOrdersQuery } from '../orders/find-orders-query.dto.js';
 
-@UseFilters(DomainErrorFilter)
 @Controller('restaurants')
 export class RestaurantsController {
     constructor(

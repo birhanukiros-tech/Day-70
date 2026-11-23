@@ -106,7 +106,6 @@ The reserved query parameter names are:
 - `after`
 
 These names must not be used as ordinary resource filters.
-
 ## 6. Status Codes
 
 | Status | Meaning |
@@ -114,9 +113,23 @@ These names must not be used as ordinary resource filters.
 | 200 | Successful retrieval or update |
 | 201 | Resource created |
 | 204 | Successful deletion; no response body |
-| 400 | Invalid request |
-| 404 | Resource not found |
-| 500 | Internal server error |
+| 400 | Invalid request or validation failure |
+| 404 | Requested resource not found |
+| 409 | Request conflicts with the current resource state |
+| 500 | Unexpected internal server error |
+
+### Error Response Format
+
+All errors use a consistent response structure:
+
+- `statusCode`: HTTP status code
+- `error`: HTTP error name
+- `message`: Explanation of the error
+- `path`: Request URL
+- `timestamp`: Time the error occurred
+- `requestId`: Request identifier from the `x-request-id` header, or null
+
+Internal stack traces are not returned to clients.
 
 ## 7. Route Naming Audit
 
