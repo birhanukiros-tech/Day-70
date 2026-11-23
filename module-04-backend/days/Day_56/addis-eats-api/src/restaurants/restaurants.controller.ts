@@ -7,16 +7,17 @@ import {
     Post,
     Query,
     UseFilters,
-} from '@nestjs/common';
+} from "@nestjs/common";
 
-import { RestaurantsService } from './restaurants.service.js';
-import { CreateRestaurantDto } from './create-restaurant.dto.js';
-import type { Area } from '../orders/order.types.js';
-import { OrderService } from '../orders/order.service.js';
-import { DomainErrorFilter } from './restaurant.errors.js';
+import { RestaurantsService } from "./restaurants.service.js";
+import { CreateRestaurantDto } from "./create-restaurant.dto.js";
+import { DomainErrorFilter } from "./restaurant.errors.js";
+import { OrderService } from "../orders/order.service.js";
+import { FindOrdersQuery } from "../orders/find-orders-query.dto.js";
+import type { Area } from "../orders/order.types.js";
 
 @UseFilters(DomainErrorFilter)
-@Controller('restaurants')
+@Controller("restaurants")
 export class RestaurantsController {
     constructor(
         private readonly restaurantsService: RestaurantsService,
@@ -24,18 +25,21 @@ export class RestaurantsController {
     ) {}
 
     @Get()
-    findAll(@Query('area') area?: Area) {
+    findAll(@Query("area") area?: Area) {
         return this.restaurantsService.findAll(area);
     }
 
-    @Get(':id/orders')
-    findOrders(@Param('id', ParseIntPipe) id: number) {
+    @Get(":id/orders")
+    findOrders(
+        @Param("id", ParseIntPipe) id: number,
+        @Query() query: FindOrdersQuery,
+    ) {
         this.restaurantsService.findOne(id);
-        return this.orderService.findByRestaurant(id);
+        return this.orderService.findByRestaurant(id, query);
     }
 
-    @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: number) {
+    @Get(":id")
+    findOne(@Param("id", ParseIntPipe) id: number) {
         return this.restaurantsService.findOne(id);
     }
 
