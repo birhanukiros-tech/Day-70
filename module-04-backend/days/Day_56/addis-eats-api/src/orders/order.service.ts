@@ -3,6 +3,8 @@ import type { Area, Order } from "./order.types.js";
 import { OrderNotFoundError } from "./order.errors.js";
 import type { OrderRepository } from "./order.repository.js";
 import type { CreateOrderDto } from "./create-order.dto.js";
+import type { FindOrdersQuery } from "./find-orders-query.dto.js";
+import type { Page } from "./page.js";
 
 @Injectable()
 export class OrderService {
@@ -11,8 +13,33 @@ export class OrderService {
         private readonly repository: OrderRepository,
     ) {}
 
-    findAll(): Order[] {
-        return this.repository.all();
+    findAll(query?: FindOrdersQuery): Page<Order> {
+        const { status, area, limit = 10, offset = 0, sort = "desc" } =
+            query ?? {};
+
+        let orders = this.repository.all();
+
+        if (status) {
+            orders = orders.filter((order) => order.status === status);
+        }
+
+        if (area) {
+            orders = orders.filter((order) => order.area === area);
+        }
+
+        orders = [...orders].sort((a, b) => {
+            const difference = Number(a.id) - Number(b.id);
+            return sort === "asc" ? difference : -difference;
+        });
+
+        const total = orders.length;
+
+        return {
+            items: orders.slice(offset, offset + limit),
+            total,
+            limit,
+            offset,
+        };
     }
 
     findByRestaurant(restaurantId: number): Order[] {
