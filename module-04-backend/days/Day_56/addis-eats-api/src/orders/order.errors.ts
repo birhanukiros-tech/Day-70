@@ -1,4 +1,7 @@
-export class OrderNotFoundError extends Error {
+
+import { NotFoundException } from "@nestjs/common";
+
+export class OrderNotFoundError extends NotFoundException {
     constructor(public readonly id: string) {
         super(`Order with ID ${id} was not found.`);
         this.name = "OrderNotFoundError";
