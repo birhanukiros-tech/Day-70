@@ -5,12 +5,14 @@ import {
     Param,
     ParseIntPipe,
     Post,
+    Query,
     NotFoundException,
     BadRequestException,
 } from '@nestjs/common';
 
 import { DishesService } from './dishes.service.js';
 import { CreateDishDto } from './create-dish.dto.js';
+import { FindDishesQuery } from './find-dishes-query.dto.js';
 import type { Dish } from './dish.types.js';
 
 @Controller('dishes')
@@ -18,8 +20,8 @@ export class DishesController {
     constructor(private readonly dishesService: DishesService) {}
 
     @Get()
-    findAll() {
-        return this.dishesService.findAll();
+    findAll(@Query() query: FindDishesQuery) {
+        return this.dishesService.findAll(query);
     }
 
     @Get(':id')
