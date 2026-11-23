@@ -1,8 +1,10 @@
+
 import type { Order } from "./order.types.js";
 
 export const seedOrders: Order[] = [
     {
         id: "1",
+        restaurantId: 1,
         customerName: "Abebe Kebede",
         area: "Bole",
         status: "pending",
@@ -12,6 +14,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "2",
+        restaurantId: 2,
         customerName: "Hana Tesfaye",
         area: "Kazanchis",
         status: "preparing",
@@ -20,6 +23,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "3",
+        restaurantId: 3,
         customerName: "Dawit Alemu",
         area: "Piyassa",
         status: "ready",
@@ -28,6 +32,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "4",
+        restaurantId: 4,
         customerName: "Mekdes Girma",
         area: "Saris",
         status: "delivered",
@@ -36,6 +41,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "5",
+        restaurantId: 1,
         customerName: "Samuel Bekele",
         area: "Bole",
         status: "pending",
@@ -44,6 +50,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "6",
+        restaurantId: 2,
         customerName: "Rahel Tadesse",
         area: "Kazanchis",
         status: "preparing",
@@ -52,6 +59,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "7",
+        restaurantId: 3,
         customerName: "Yonas Haile",
         area: "Piyassa",
         status: "ready",
@@ -60,6 +68,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "8",
+        restaurantId: 4,
         customerName: "Selamawit Fikru",
         area: "Saris",
         status: "delivered",
@@ -68,6 +77,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "9",
+        restaurantId: 1,
         customerName: "Abraham Worku",
         area: "Bole",
         status: "cancelled",
@@ -76,6 +86,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "10",
+        restaurantId: 2,
         customerName: "Mimi Getachew",
         area: "Kazanchis",
         status: "pending",
@@ -84,6 +95,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "11",
+        restaurantId: 3,
         customerName: "Bereket Solomon",
         area: "Piyassa",
         status: "preparing",
@@ -92,6 +104,7 @@ export const seedOrders: Order[] = [
     },
     {
         id: "12",
+        restaurantId: 4,
         customerName: "Tigist Mulu",
         area: "Saris",
         status: "delivered",
