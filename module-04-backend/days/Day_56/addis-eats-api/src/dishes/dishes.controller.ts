@@ -1,3 +1,4 @@
+
 import {
     Body,
     Controller,
@@ -51,5 +52,18 @@ export class DishesController {
 
             throw error;
         }
+    }
+}
+
+@Controller('restaurants')
+export class RestaurantDishesController {
+    constructor(private readonly dishesService: DishesService) {}
+
+    @Get(':id/dishes')
+    findByRestaurant(
+        @Param('id', ParseIntPipe) id: number,
+        @Query() query: FindDishesQuery,
+    ) {
+        return this.dishesService.findByRestaurant(id, query);
     }
 }
