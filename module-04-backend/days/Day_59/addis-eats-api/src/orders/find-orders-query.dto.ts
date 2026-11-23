@@ -1,7 +1,7 @@
-
 import { Transform, Type } from 'class-transformer';
 import {
     IsArray,
+    IsIn,
     IsInt,
     IsOptional,
     IsString,
@@ -19,6 +19,10 @@ export class FindOrdersQuery {
             : String(value).split(',').map((item) => item.trim().toLowerCase()),
     )
     @IsArray()
+    @IsIn(
+        ['pending', 'preparing', 'ready', 'delivered', 'cancelled'],
+        { each: true },
+    )
     status?: OrderStatus[];
 
     @IsOptional()
