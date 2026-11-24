@@ -1,6 +1,5 @@
 
 import { Injectable } from '@nestjs/common';
-
 import { Role } from '../../users/users.service.js';
 
 export type OrderAction = 'read' | 'cancel' | 'updateStatus';
@@ -8,11 +7,13 @@ export type OrderAction = 'read' | 'cancel' | 'updateStatus';
 export interface AuthUser {
   id: number;
   roles: Role[];
+  restaurantId?: number;
 }
 
 export interface OrderResource {
   customerId: number;
   courierId?: number;
+  restaurantId: number;
   status: string;
 }
 
@@ -31,19 +32,21 @@ export class OrderPolicy {
       case 'read':
         return (
           order.customerId === user.id ||
-          order.courierId === user.id
+          order.courierId === user.id ||
+          (user.roles.includes('restaurant') &&
+            order.restaurantId === user.restaurantId)
         );
 
       case 'cancel':
         return (
           order.customerId === user.id &&
-          order.status === 'PENDING'
+          order.status === 'pending'
         );
 
       case 'updateStatus':
         return (
           order.courierId === user.id &&
-          ['PREPARING', 'ON_THE_WAY'].includes(order.status)
+          ['preparing', 'ready', 'on_the_way'].includes(order.status)
         );
 
       default: {
