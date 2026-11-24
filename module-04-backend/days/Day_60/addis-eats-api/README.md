@@ -1,154 +1,243 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Addis Eats API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful food delivery API built with **NestJS, TypeScript, and Node.js** for the Addis Eats platform.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The API supports restaurant management, dish management, restaurant menus, customer orders, authentication, structured logging, and interactive API documentation.
 
-## Description
+## 1. Project Setup
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### Requirements
+- Node.js
+- npm
 
-## Project setup
+### Install dependencies
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
+### Environment Configuration
+
+Configure the following environment variables:
+
+| Variable | Description | Default |
+|---|---|---|
+| `PORT` | Application port | `3000` |
+| `API_KEY` | API authentication key | No default |
+| `LOG_LEVEL` | Pino logging level | `info` |
+| `NODE_ENV` | Application environment | Development behavior |
+
+Example PowerShell configuration:
+
+```powershell
+$env:PORT = "3000"
+$env:API_KEY = "your-api-key"
+$env:LOG_LEVEL = "debug"
+$env:NODE_ENV = "development"
+```
+
+Do not commit real API keys or other secrets to Git.
+
+## 2. Run the Application
 
 ```bash
-# development
-$ npm run start
+# Development
+npm run start
 
-# watch mode
-$ npm run start:dev
+# Watch mode
+npm run start:dev
 
-# production mode
-$ npm run start:prod
+# Production
+npm run build
+npm run start:prod
 ```
 
-## Run tests
+The API runs at:
 
-```bash
-# unit tests
-$ npm run test
+`http://localhost:3000`
 
-# e2e tests
-$ npm run test:e2e
+## 3. API Versioning
 
-# test coverage
-$ npm run test:cov
-```
+This project uses **URI versioning** with NestJS.
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
-```
-
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand:
-
-```bash
-$ npm install @nestjs/observe
-```
-
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
-
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
-
-
-## Addis Eats API — Day 57
-
-### API Versioning Decision
-
-This project uses **URI versioning** with NestJS:
-
-- Default API version: `1`
 - Global prefix: `/api`
-- Versioned endpoint example: `/api/v1/restaurants`
-
-URI versioning was selected because it makes the API version visible in the URL and easy for clients to identify.
+- Default API version: `v1`
+- Example endpoint: `/api/v1/restaurants`
 
 Unversioned API paths such as `/api/restaurants` are not supported.
 
-### API Standards
+See [docs/api-standard.md](docs/api-standard.md) for API naming conventions, HTTP methods, response shapes, query parameters, and status codes.
 
-See [`docs/api-standard.md`](docs/api-standard.md) for the API naming conventions, HTTP methods, response shapes, query parameters, and status codes.
+## 4. API Authentication
 
-- [x] URI versioning configured.
-- [x] API standard documented.
+Protected endpoints use API-key authentication through the `x-api-key` request header.
+
+Example:
+
+```http
+GET /api/v1/orders
+x-api-key: your-api-key
+```
+
+PowerShell example:
+
+```powershell
+$headers = @{
+    "x-api-key" = "your-api-key"
+}
+
+Invoke-RestMethod `
+    -Uri "http://localhost:3000/api/v1/orders" `
+    -Headers $headers
+```
+
+Some endpoints also require specific roles, such as staff access for deleting orders.
+
+## 5. API Resources
+
+| Resource | Base path | Description |
+|---|---|---|
+| Restaurants | `/api/v1/restaurants` | Restaurant management |
+| Dishes | `/api/v1/dishes` | Dish management |
+| Customer Orders | `/api/v1/orders` | Order management |
+| Restaurant Dishes | `/api/v1/restaurants/:id/dishes` | Restaurant menu items |
+
+## 6. API Documentation — Swagger
+
+Interactive API documentation is available during development at:
+
+`http://localhost:3000/docs`
+
+Swagger provides:
+- Four resource documentation sections.
+- All 12 resource endpoints with summaries.
+- Documented success and failure responses.
+- API-key authorization.
+- Try it out functionality for testing API requests.
+
+### Authorize Swagger
+
+1. Open `/docs`.
+2. Click **Authorize**.
+3. Enter your API key.
+4. Click **Authorize**, then **Close**.
+5. Use **Try it out** to test protected endpoints.
+
+Swagger documentation is disabled when `NODE_ENV=production`.
+
+## 7. OpenAPI Specification
+
+The project includes a generated OpenAPI specification:
+
+`openapi.json`
+
+To regenerate it:
+
+```bash
+npm run openapi:export
+```
+
+This command builds the application and exports the Swagger document to `openapi.json`.
+
+The NestJS Swagger CLI plugin is enabled with comment introspection.
+
+## 8. Structured Logging
+
+The application uses **Pino** through `nestjs-pino` for structured logging.
+
+Features include:
+- Configurable logging levels through `LOG_LEVEL`.
+- Pretty-printed logs during development.
+- Structured JSON logging in production.
+- Request ID generation and propagation.
+- Request correlation between HTTP logs and service logs.
+- Centralized redaction of sensitive request fields.
+
+### Sensitive Data Redaction
+
+The logger redacts sensitive information, including:
+- Authorization headers.
+- `x-api-key` headers.
+- Phone-related request fields.
+
+Sensitive values must not appear in application logs.
+
+## 9. Testing
+
+Run the available test commands:
+
+```bash
+# Unit tests
+npm run test
+
+# Watch mode
+npm run test:watch
+
+# Test coverage
+npm run test:cov
+
+# End-to-end tests
+npm run test:e2e
+
+# Lint
+npm run lint
+```
+
+## 10. Project Structure
+
+```text
+src/
+├── common/
+│   ├── decorators/
+│   ├── filters/
+│   ├── guards/
+│   ├── interceptors/
+│   └── pipes/
+├── dishes/
+├── orders/
+├── restaurants/
+├── payments/
+├── app.controller.ts
+├── app.module.ts
+├── app.service.ts
+├── main.ts
+├── swagger.setup.ts
+└── export-openapi.ts
+
+openapi.json
+docs/
+└── api-standard.md
+```
+
+## 11. Day 60 — Logging & API Documentation
+
+Day 60 introduces structured logging and API documentation.
+
+### Implementation Checklist
+
+- [x] Configure Pino structured logging.
+- [x] Configure logging levels using `LOG_LEVEL`.
+- [x] Enable development-only pretty logging.
+- [x] Propagate request IDs into service logs.
+- [x] Configure centralized sensitive-data redaction.
+- [x] Configure Swagger UI at `/docs`.
+- [x] Document all 12 resource endpoints.
+- [x] Configure API-key authorization in Swagger.
+- [x] Enable the NestJS Swagger CLI plugin.
+- [x] Test Swagger Try it out.
+- [x] Generate and commit `openapi.json`.
+- [x] Disable Swagger in production.
+
+## 12. Resources
+
+- [NestJS Documentation](https://docs.nestjs.com/)
+- [NestJS Swagger Documentation](https://docs.nestjs.com/openapi/introduction)
+- [Pino Documentation](https://getpino.io/)
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+
+---
+
+**Project:** Addis Eats API  
+**Technology:** NestJS, TypeScript, Node.js  
+**Module:** IBT College — Full-Stack Software Development  
+**Assignment:** Day 60 — Logging & API Documentation
