@@ -1,11 +1,21 @@
 
 import { Injectable } from '@nestjs/common';
 
+export const ROLES = [
+  'customer',
+  'courier',
+  'restaurant',
+  'staff',
+] as const;
+
+export type Role = (typeof ROLES)[number];
+
 export interface User {
-  id: number;
+  readonly id: number;
   email: string;
   passwordHash: string;
-  roles: string[];
+  roles: Role[];
+  restaurantId?: number;
   refreshHash: string | null;
 }
 
@@ -27,12 +37,15 @@ export class UsersService {
   create(data: {
     email: string;
     passwordHash: string;
+    roles?: Role[];
+    restaurantId?: number;
   }): User {
     const user: User = {
       id: this.nextId++,
       email: data.email.toLowerCase(),
       passwordHash: data.passwordHash,
-      roles: ['customer'],
+      roles: data.roles ?? ['customer'],
+      restaurantId: data.restaurantId,
       refreshHash: null,
     };
 
