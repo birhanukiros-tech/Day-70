@@ -1,9 +1,9 @@
 
-import { INestApplication } from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-export function setupSwagger(app: INestApplication): void {
-  const config = new DocumentBuilder()
+export function createSwaggerConfig() {
+  return new DocumentBuilder()
     .setTitle('Addis Eats API')
     .setDescription(
       'REST API for Addis Eats, a food delivery platform serving Addis Ababa. ' +
@@ -24,8 +24,10 @@ export function setupSwagger(app: INestApplication): void {
       'api-key',
     )
     .build();
+}
 
-  const document = SwaggerModule.createDocument(app, config);
+export function setupSwagger(app: INestApplication): void {
+  const document = SwaggerModule.createDocument(app, createSwaggerConfig());
 
   SwaggerModule.setup('docs', app, document, {
     swaggerOptions: {
