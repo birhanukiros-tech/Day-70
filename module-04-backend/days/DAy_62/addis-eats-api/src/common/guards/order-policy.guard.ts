@@ -7,8 +7,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
-
-import { OrdersService } from '../../orders/orders.service.js';
+import { OrderService } from '../../orders/order.service.js';
 import {
   OrderPolicy,
   OrderResource,
@@ -26,7 +25,7 @@ interface PolicyRequest extends Request {
 export class OrderPolicyGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
-    private readonly orders: OrdersService,
+    private readonly orders: OrderService,
     private readonly policy: OrderPolicy,
   ) {}
 
@@ -36,18 +35,24 @@ export class OrderPolicyGuard implements CanActivate {
       context.getHandler(),
     );
 
-    if (!action) return true;
-
-    const request = context.switchToHttp().getRequest<PolicyRequest>();
-    const orderId = Number(request.params.id);
-
-    const order = await this.orders.findOne(orderId);
-
-    if (!this.policy.can(request.user, action, order)) {
-      throw new NotFoundException(`Order ${orderId} not found`);
+    if (!action) {
+      return true;
     }
 
+    const request =
+      context.switchToHttp().getRequest<PolicyRequest>();
+
+    const orderId = Number(request.params['id']);
+    const order = await this.orders.find(orderId);
+
     request.order = order;
+
+    if (!this.policy.can(request.user, action, order)) {
+      throw new NotFoundException(
+        `Order ${orderId} not found`,
+      );
+    }
+
     return true;
   }
 }
