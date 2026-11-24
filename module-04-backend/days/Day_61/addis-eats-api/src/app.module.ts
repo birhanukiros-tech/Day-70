@@ -1,26 +1,31 @@
 
 import { Module } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { randomUUID } from 'node:crypto';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { RestaurantsModule } from './restaurants/restaurants.module.js';
 import { DishesModule } from './dishes/dishes.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 
-import { ApiKeyGuard } from './common/guards/api-key.guard.js';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
     LoggerModule.forRoot({
       pinoHttp: {
         level: process.env.LOG_LEVEL ?? 'info',
-
         transport:
           process.env.NODE_ENV !== 'production'
             ? {
@@ -32,10 +37,8 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
                 },
               }
             : undefined,
-
         genReqId: (req, res) => {
           const existingId = req.headers['x-request-id'];
-
           const requestId =
             (Array.isArray(existingId)
               ? existingId[0]
@@ -43,10 +46,8 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
             )?.trim() || randomUUID();
 
           res.setHeader('x-request-id', requestId);
-
           return requestId;
         },
-
         redact: {
           paths: [
             'req.headers.authorization',
@@ -67,6 +68,7 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
       },
     }),
 
+    AuthModule,
     OrdersModule,
     RestaurantsModule,
     DishesModule,
@@ -77,7 +79,7 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
     AppService,
     {
       provide: APP_GUARD,
-      useClass: ApiKeyGuard,
+      useClass: JwtAuthGuard,
     },
     {
       provide: APP_GUARD,
