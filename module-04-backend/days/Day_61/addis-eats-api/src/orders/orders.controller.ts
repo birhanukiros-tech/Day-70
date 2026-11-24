@@ -14,7 +14,7 @@ import {
 import {
   ApiOperation,
   ApiResponse,
-  ApiSecurity,
+  ApiBearerAuth,
   ApiTags,
 } from '@nestjs/swagger';
 
@@ -29,7 +29,7 @@ import { Roles } from '../common/decorators/roles.decorator.js';
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
 @ApiTags('Customer Orders')
-@ApiSecurity('api-key')
+@ApiBearerAuth()
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly orderService: OrderService) {}
@@ -38,7 +38,7 @@ export class OrdersController {
   @ApiOperation({ summary: 'List customer orders with filtering and pagination' })
   @ApiResponse({ status: 200, description: 'Orders retrieved successfully.' })
   @ApiResponse({ status: 400, description: 'Invalid query parameters or delivery area.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid access token.' })
   findAll(
     @Query() query: FindOrdersQuery,
     @Query('area', ParseAreaPipe) area?: Area[],

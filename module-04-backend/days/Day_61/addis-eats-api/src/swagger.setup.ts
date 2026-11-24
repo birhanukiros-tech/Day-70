@@ -14,15 +14,13 @@ export function createSwaggerConfig() {
     .addTag('Dishes', 'Dish management endpoints')
     .addTag('Customer Orders', 'Customer order management endpoints')
     .addTag('Restaurant Dishes', 'Dishes belonging to restaurants')
-    .addApiKey(
-      {
-        type: 'apiKey',
-        in: 'header',
-        name: 'x-api-key',
-        description: 'Enter your Addis Eats API key',
-      },
-      'api-key',
-    )
+   .addBearerAuth(
+  {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+  },
+)
     .build();
 }
 

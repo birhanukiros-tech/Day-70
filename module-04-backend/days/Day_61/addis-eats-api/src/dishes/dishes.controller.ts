@@ -24,9 +24,11 @@ import { DishesService } from './dishes.service.js';
 import { CreateDishDto } from './create-dish.dto.js';
 import { FindDishesQuery } from './find-dishes-query.dto.js';
 import type { Dish } from './dish.types.js';
+import { Public } from '../common/decorators/public.decorator.js';
 
 @ApiTags('Dishes')
 @ApiSecurity('api-key')
+@Public()
 @Controller('dishes')
 export class DishesController {
   constructor(private readonly dishesService: DishesService) {}
@@ -94,6 +96,7 @@ export class DishesController {
 
 @ApiTags('Restaurant Dishes')
 @ApiSecurity('api-key')
+@Public()
 @Controller('restaurants')
 export class RestaurantDishesController {
   constructor(private readonly dishesService: DishesService) {}
