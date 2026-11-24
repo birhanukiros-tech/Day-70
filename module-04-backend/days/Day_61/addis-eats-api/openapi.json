@@ -660,11 +660,6 @@
             "description": "Missing or invalid API key."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "List dishes with filtering and pagination",
         "tags": [
           "Dishes"
@@ -694,11 +689,6 @@
             "description": "Missing or invalid API key."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "Create a new dish",
         "tags": [
           "Dishes"
@@ -732,11 +722,6 @@
             "description": "Dish not found."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "Get a dish by ID",
         "tags": [
           "Dishes"
@@ -820,11 +805,6 @@
             "description": "Restaurant not found."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "List dishes belonging to a restaurant",
         "tags": [
           "Restaurant Dishes"
