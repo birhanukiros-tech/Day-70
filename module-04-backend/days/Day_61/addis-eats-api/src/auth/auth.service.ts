@@ -36,24 +36,40 @@ export class AuthService {
 
   async login(dto: LoginDto) {
     const user = this.users.findByEmail(dto.email);
-    const valid =
-      user && (await argon2.verify(user.passwordHash, dto.password));
 
-    if (!valid) {
+    if (
+      !user ||
+      !(await argon2.verify(user.passwordHash, dto.password))
+    ) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
     return this.issueTokens(user);
   }
 
-  async refresh(userId: number, presented: string) {
+  async refreshWithToken(token: string) {
+    try {
+      const payload = await this.jwt.verifyAsync<{ sub: number }>(
+        token,
+        {
+          secret: this.config.getOrThrow<string>('JWT_REFRESH_SECRET'),
+          algorithms: ['HS256'],
+        },
+      );
+
+      return this.refresh(payload.sub, token);
+    } catch {
+      throw new UnauthorizedException('Invalid refresh token');
+    }
+  }
+
+  private async refresh(userId: number, presented: string) {
     const user = this.users.findById(userId);
 
-    const valid =
-      user?.refreshHash &&
-      (await argon2.verify(user.refreshHash, presented));
-
-    if (!valid) {
+    if (
+      !user?.refreshHash ||
+      !(await argon2.verify(user.refreshHash, presented))
+    ) {
       throw new UnauthorizedException('Invalid refresh token');
     }
 
