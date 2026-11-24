@@ -1,13 +1,20 @@
+
 import {
-    Body,
-    Controller,
-    Get,
-    Param,
-    ParseIntPipe,
-    Post,
-    Query,
-    Res,
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Query,
+  Res,
 } from '@nestjs/common';
+import {
+  ApiOperation,
+  ApiResponse,
+  ApiSecurity,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import type { Response } from 'express';
 
@@ -21,41 +28,61 @@ import type { Area } from '../orders/order.types.js';
 
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
+@ApiTags('Restaurants')
+@ApiSecurity('api-key')
 @Controller('restaurants')
 export class RestaurantsController {
-    constructor(
-        private readonly restaurantsService: RestaurantsService,
-        private readonly orderService: OrderService,
-    ) {}
+  constructor(
+    private readonly restaurantsService: RestaurantsService,
+    private readonly orderService: OrderService,
+  ) {}
 
-    @Get()
-    findAll(@Query() query: FindRestaurantsQuery) {
-        return this.restaurantsService.findAll(query);
-    }
+  @Get()
+  @ApiOperation({ summary: 'List restaurants with filtering and pagination' })
+  @ApiResponse({ status: 200, description: 'Restaurants retrieved successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid query parameters.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  findAll(@Query() query: FindRestaurantsQuery) {
+    return this.restaurantsService.findAll(query);
+  }
 
-    @Get(':id/orders')
-    findOrders(
-        @Param('id', ParseIntPipe) id: number,
-        @Query() query: FindOrdersQuery,
-        @Query('area', ParseAreaPipe) area?: Area[],
-    ) {
-        this.restaurantsService.findOne(id);
-        return this.orderService.findByRestaurant(id, { ...query, area });
-    }
+  @Get(':id/orders')
+  @ApiOperation({ summary: 'List orders belonging to a restaurant' })
+  @ApiResponse({ status: 200, description: 'Restaurant orders retrieved successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid restaurant ID or query parameters.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 404, description: 'Restaurant not found.' })
+  findOrders(
+    @Param('id', ParseIntPipe) id: number,
+    @Query() query: FindOrdersQuery,
+    @Query('area', ParseAreaPipe) area?: Area[],
+  ) {
+    this.restaurantsService.findOne(id);
+    return this.orderService.findByRestaurant(id, { ...query, area });
+  }
 
-    @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: number) {
-        return this.restaurantsService.findOne(id);
-    }
+  @Get(':id')
+  @ApiOperation({ summary: 'Get a restaurant by ID' })
+  @ApiResponse({ status: 200, description: 'Restaurant retrieved successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid restaurant ID.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 404, description: 'Restaurant not found.' })
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.restaurantsService.findOne(id);
+  }
 
-    @Post()
-    async create(
-        @Body() dto: CreateRestaurantDto,
-        @Res({ passthrough: true }) response: Response,
-    ) {
-        const restaurant = { id: Date.now(), ...dto };
-        const createdRestaurant = await this.restaurantsService.create(restaurant);
-        response.setHeader('Location', `/api/v1/restaurants/${createdRestaurant.id}`);
-        return createdRestaurant;
-    }
+  @Post()
+  @ApiOperation({ summary: 'Create a new restaurant' })
+  @ApiResponse({ status: 201, description: 'Restaurant created successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid restaurant data.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  async create(
+    @Body() dto: CreateRestaurantDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const restaurant = { id: Date.now(), ...dto };
+    const createdRestaurant = await this.restaurantsService.create(restaurant);
+    response.setHeader('Location', `/api/v1/restaurants/${createdRestaurant.id}`);
+    return createdRestaurant;
+  }
 }
