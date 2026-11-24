@@ -46,7 +46,7 @@ export class OrderPolicy {
       case 'updateStatus':
         return (
           order.courierId === user.id &&
-          ['preparing', 'ready', 'on_the_way'].includes(order.status)
+          ['preparing', 'on_the_way'].includes(order.status)
         );
 
       default: {
