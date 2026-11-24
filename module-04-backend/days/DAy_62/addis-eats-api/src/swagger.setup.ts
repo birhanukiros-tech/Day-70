@@ -6,28 +6,28 @@ export function createSwaggerConfig() {
   return new DocumentBuilder()
     .setTitle('Addis Eats API')
     .setDescription(
-      'REST API for Addis Eats, a food delivery platform serving Addis Ababa. ' +
-      'The API supports restaurants, dishes, customer orders, and restaurant menus.',
+      'REST API for Addis Eats, a food delivery platform serving Addis Ababa.',
     )
     .setVersion('1.0')
-    .addTag('Restaurants', 'Restaurant management endpoints')
-    .addTag('Dishes', 'Dish management endpoints')
-    .addTag('Customer Orders', 'Customer order management endpoints')
-    .addTag('Restaurant Dishes', 'Dishes belonging to restaurants')
-   .addBearerAuth(
-  {
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'JWT',
-  },
-)
+    .addTag('Restaurants')
+    .addTag('Dishes')
+    .addTag('Customer Orders')
+    .addBearerAuth({
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    })
     .build();
 }
 
 export function setupSwagger(app: INestApplication): void {
-  const document = SwaggerModule.createDocument(app, createSwaggerConfig());
+ 
+  const document = SwaggerModule.createDocument(
+    app,
+    createSwaggerConfig(),
+  );
 
-  SwaggerModule.setup('docs', app, document, {
+  SwaggerModule.setup('api/docs', app, document, {
     swaggerOptions: {
       persistAuthorization: true,
     },
