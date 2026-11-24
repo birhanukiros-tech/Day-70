@@ -43,6 +43,111 @@
         ]
       }
     },
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Register a new user",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Log in and receive access and refresh tokens",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Refresh and rotate authentication tokens",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the authenticated user profile",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Log out and revoke the refresh token",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
     "/orders": {
       "get": {
         "operationId": "OrdersController_findAll",
@@ -123,12 +228,12 @@
             "description": "Invalid query parameters or delivery area."
           },
           "401": {
-            "description": "Missing or invalid API key."
+            "description": "Missing or invalid access token."
           }
         },
         "security": [
           {
-            "api-key": []
+            "bearer": []
           }
         ],
         "summary": "List customer orders with filtering and pagination",
@@ -162,7 +267,7 @@
         },
         "security": [
           {
-            "api-key": []
+            "bearer": []
           }
         ],
         "summary": "Create a customer order",
@@ -200,7 +305,7 @@
         },
         "security": [
           {
-            "api-key": []
+            "bearer": []
           }
         ],
         "summary": "Get a customer order by ID",
@@ -236,7 +341,7 @@
         },
         "security": [
           {
-            "api-key": []
+            "bearer": []
           }
         ],
         "summary": "Delete a customer order (staff only)",
@@ -318,14 +423,9 @@
             "description": "Invalid query parameters."
           },
           "401": {
-            "description": "Missing or invalid API key."
+            "description": "Missing or access token."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "List restaurants with filtering and pagination",
         "tags": [
           "Restaurants"
@@ -355,11 +455,6 @@
             "description": "Missing or invalid API key."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "Create a new restaurant",
         "tags": [
           "Restaurants"
@@ -460,11 +555,6 @@
             "description": "Restaurant not found."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "List orders belonging to a restaurant",
         "tags": [
           "Restaurants"
@@ -498,11 +588,6 @@
             "description": "Restaurant not found."
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ],
         "summary": "Get a restaurant by ID",
         "tags": [
           "Restaurants"
@@ -774,14 +859,47 @@
   "servers": [],
   "components": {
     "securitySchemes": {
-      "api-key": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "x-api-key",
-        "description": "Enter your Addis Eats API key"
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
       }
     },
     "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
       "CreateOrderDto": {
         "type": "object",
         "properties": {
