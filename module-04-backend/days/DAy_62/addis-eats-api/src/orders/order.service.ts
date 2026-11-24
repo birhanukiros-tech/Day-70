@@ -7,14 +7,16 @@ import type { CreateOrderDto } from './create-order.dto.js';
 import type { FindOrdersQuery } from './find-orders-query.dto.js';
 import type { Page } from './page.js';
 import { PinoLogger } from 'nestjs-pino';
+import type { AuthUser } from '../common/policies/order.policy.js';
 
 const ALLOWED_TRANSITIONS: Record<
   OrderStatus,
   readonly OrderStatus[]
 > = {
   pending: ['preparing', 'cancelled'],
-  preparing: ['ready', 'cancelled'],
-  ready: ['delivered', 'cancelled'],
+  preparing: ['ready', 'on_the_way', 'cancelled'],
+  ready: ['on_the_way', 'cancelled'],
+  on_the_way: ['delivered'],
   delivered: [],
   cancelled: [],
 };
@@ -22,14 +24,46 @@ const ALLOWED_TRANSITIONS: Record<
 @Injectable()
 export class OrderService {
   constructor(
-  @Inject('ORDER_REPOSITORY')
-  private readonly repository: OrderRepository,
-  private readonly logger: PinoLogger,
-) {
-  this.logger.setContext(OrderService.name);
-}
+    @Inject('ORDER_REPOSITORY')
+    private readonly repository: OrderRepository,
+    private readonly logger: PinoLogger,
+  ) {
+    this.logger.setContext(OrderService.name);
+  }
 
   findAll(query?: FindOrdersQuery): Page<Order> {
+    return this.filterOrders(this.repository.all(), query);
+  }
+
+  findAllForUser(
+    user: AuthUser,
+    query?: FindOrdersQuery,
+  ): Page<Order> {
+    let orders = this.repository.all();
+
+    if (user.roles.includes('staff')) {
+      // Staff can see all orders.
+    } else if (user.roles.includes('restaurant')) {
+      orders = orders.filter(
+        (order) => order.restaurantId === user.restaurantId,
+      );
+    } else if (user.roles.includes('courier')) {
+      orders = orders.filter(
+        (order) => order.courierId === user.id,
+      );
+    } else {
+      orders = orders.filter(
+        (order) => order.customerId === user.id,
+      );
+    }
+
+    return this.filterOrders(orders, query);
+  }
+
+  private filterOrders(
+    orders: Order[],
+    query?: FindOrdersQuery,
+  ): Page<Order> {
     const {
       status,
       area,
@@ -37,8 +71,6 @@ export class OrderService {
       offset = 0,
       sort = ['-id'],
     } = query ?? {};
-
-    let orders = this.repository.all();
 
     if (status?.length) {
       orders = orders.filter((order) =>
@@ -61,33 +93,11 @@ export class OrderService {
     restaurantId: number,
     query?: FindOrdersQuery,
   ): Page<Order> {
-    let orders = this.repository
+    const orders = this.repository
       .all()
       .filter((order) => order.restaurantId === restaurantId);
 
-    const {
-      status,
-      area,
-      limit = 10,
-      offset = 0,
-      sort = ['-id'],
-    } = query ?? {};
-
-    if (status?.length) {
-      orders = orders.filter((order) =>
-        status.some(
-          (value) =>
-            value.toLowerCase() === order.status.toLowerCase(),
-        ),
-      );
-    }
-
-    if (area?.length) {
-      orders = orders.filter((order) => area.includes(order.area));
-    }
-
-    orders = this.sortOrders(orders, sort);
-    return this.toPage(orders, limit, offset);
+    return this.filterOrders(orders, query);
   }
 
   private sortOrders(
@@ -146,7 +156,7 @@ export class OrderService {
     };
   }
 
-  create(dto: CreateOrderDto): Order {
+  create(dto: CreateOrderDto, customerId: number): Order {
     const orders = this.repository.all();
 
     const nextId =
@@ -158,6 +168,7 @@ export class OrderService {
     const order: Order = {
       id: String(nextId),
       restaurantId: dto.restaurantId,
+      customerId,
       customerName: dto.customerName,
       area: dto.area,
       status: 'pending',
@@ -168,18 +179,19 @@ export class OrderService {
       totalPriceSantim: dto.totalSantim,
     };
 
-   const createdOrder = this.repository.create(order);
+    const createdOrder = this.repository.create(order);
 
-this.logger.info(
-  {
-    orderId: createdOrder.id,
-    restaurantId: createdOrder.restaurantId,
-    area: createdOrder.area,
-  },
-  'Order created',
-);
+    this.logger.info(
+      {
+        orderId: createdOrder.id,
+        restaurantId: createdOrder.restaurantId,
+        customerId: createdOrder.customerId,
+        area: createdOrder.area,
+      },
+      'Order created',
+    );
 
-return createdOrder;
+    return createdOrder;
   }
 
   find(id: number): Order {

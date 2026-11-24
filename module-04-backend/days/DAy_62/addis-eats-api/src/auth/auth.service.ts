@@ -26,6 +26,7 @@ export class AuthService {
     }
 
     const passwordHash = await argon2.hash(dto.password);
+
     const user = this.users.create({
       email: dto.email,
       passwordHash,
@@ -85,6 +86,7 @@ export class AuthService {
       sub: user.id,
       email: user.email,
       roles: user.roles,
+      restaurantId: user.restaurantId,
     };
 
     const [accessToken, refreshToken] = await Promise.all([
@@ -112,6 +114,7 @@ export class AuthService {
       id: user.id,
       email: user.email,
       roles: user.roles,
+      restaurantId: user.restaurantId,
     };
   }
 }

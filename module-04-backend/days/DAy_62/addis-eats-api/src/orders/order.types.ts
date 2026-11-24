@@ -1,30 +1,30 @@
-// Delivery areas
-export const AREAS = ["Bole", "Kazanchis", "Piyassa", "Saris"] as const;
 
-export type Area = typeof AREAS[number];
+export const AREAS = ['Bole', 'Kazanchis', 'Piyassa', 'Saris'] as const;
 
-// Order status
+export type Area = (typeof AREAS)[number];
+
 export type OrderStatus =
-    | "pending"
-    | "preparing"
-    | "ready"
-    | "delivered"
-    | "cancelled";
+  | 'pending'
+  | 'preparing'
+  | 'ready'
+  | 'on_the_way'
+  | 'delivered'
+  | 'cancelled';
 
-// Dish type
 export type Dish = {
-    name: string;
-    priceSantim: number;
+  name: string;
+  priceSantim: number;
 };
 
-// Order type
 export type Order = {
-    readonly id: string;
-    restaurantId: number;
-    customerName: string;
-    area: Area;
-    status: OrderStatus;
-    dishes: Dish[];
-    teleBirrPhone?: string;
-    totalPriceSantim: number;
+  readonly id: string;
+  restaurantId: number;
+  customerId: number;
+  courierId?: number;
+  customerName: string;
+  area: Area;
+  status: OrderStatus;
+  dishes: Dish[];
+  teleBirrPhone?: string;
+  totalPriceSantim: number;
 };
