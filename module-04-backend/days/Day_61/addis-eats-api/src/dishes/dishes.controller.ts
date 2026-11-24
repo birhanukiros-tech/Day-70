@@ -14,7 +14,6 @@ import {
 import {
   ApiOperation,
   ApiResponse,
-  ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
 
@@ -27,7 +26,7 @@ import type { Dish } from './dish.types.js';
 import { Public } from '../common/decorators/public.decorator.js';
 
 @ApiTags('Dishes')
-@ApiSecurity('api-key')
+
 @Public()
 @Controller('dishes')
 export class DishesController {
@@ -95,7 +94,6 @@ export class DishesController {
 }
 
 @ApiTags('Restaurant Dishes')
-@ApiSecurity('api-key')
 @Public()
 @Controller('restaurants')
 export class RestaurantDishesController {

@@ -51,7 +51,6 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
         redact: {
           paths: [
             'req.headers.authorization',
-            'req.headers.x-api-key',
             'req.body.teleBirrPhone',
             'req.body.phone',
             'req.body.phoneNumber',
