@@ -1,15 +1,22 @@
+
 import {
-    Body,
-    Controller,
-    Delete,
-    Get,
-    HttpCode,
-    Param,
-    ParseIntPipe,
-    Post,
-    Query,
-    Res,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseIntPipe,
+  Post,
+  Query,
+  Res,
 } from '@nestjs/common';
+import {
+  ApiOperation,
+  ApiResponse,
+  ApiSecurity,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import type { Response } from 'express';
 
@@ -21,37 +28,57 @@ import type { Area } from './order.types.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
+@ApiTags('Customer Orders')
+@ApiSecurity('api-key')
 @Controller('orders')
 export class OrdersController {
-    constructor(private readonly orderService: OrderService) {}
+  constructor(private readonly orderService: OrderService) {}
 
-    @Get()
-    findAll(
-        @Query() query: FindOrdersQuery,
-        @Query('area', ParseAreaPipe) area?: Area[],
-    ) {
-        return this.orderService.findAll({ ...query, area });
-    }
+  @Get()
+  @ApiOperation({ summary: 'List customer orders with filtering and pagination' })
+  @ApiResponse({ status: 200, description: 'Orders retrieved successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid query parameters or delivery area.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  findAll(
+    @Query() query: FindOrdersQuery,
+    @Query('area', ParseAreaPipe) area?: Area[],
+  ) {
+    return this.orderService.findAll({ ...query, area });
+  }
 
-    @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: number) {
-        return this.orderService.find(id);
-    }
+  @Get(':id')
+  @ApiOperation({ summary: 'Get a customer order by ID' })
+  @ApiResponse({ status: 200, description: 'Order retrieved successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid order ID.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 404, description: 'Order not found.' })
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.orderService.find(id);
+  }
 
-    @Post()
-    async create(
-        @Body() dto: CreateOrderDto,
-        @Res({ passthrough: true }) response: Response,
-    ) {
-        const createdOrder = await this.orderService.create(dto);
-        response.setHeader('Location', `/api/v1/orders/${createdOrder.id}`);
-        return createdOrder;
-    }
+  @Post()
+  @ApiOperation({ summary: 'Create a customer order' })
+  @ApiResponse({ status: 201, description: 'Order created successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid order data.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  async create(
+    @Body() dto: CreateOrderDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const createdOrder = await this.orderService.create(dto);
+    response.setHeader('Location', `/api/v1/orders/${createdOrder.id}`);
+    return createdOrder;
+  }
 
-    @Roles('staff')
-    @Delete(':id')
-    @HttpCode(204)
-    remove(@Param('id', ParseIntPipe) id: number): void {
-        this.orderService.remove(id);
-    }
+  @Roles('staff')
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Delete a customer order (staff only)' })
+  @ApiResponse({ status: 204, description: 'Order deleted successfully.' })
+  @ApiResponse({ status: 400, description: 'Invalid order ID.' })
+  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 403, description: 'Staff role required.' })
+  remove(@Param('id', ParseIntPipe) id: number): void {
+    this.orderService.remove(id);
+  }
 }
