@@ -6,6 +6,7 @@ import type { OrderRepository } from './order.repository.js';
 import type { CreateOrderDto } from './create-order.dto.js';
 import type { FindOrdersQuery } from './find-orders-query.dto.js';
 import type { Page } from './page.js';
+import { PinoLogger } from 'nestjs-pino';
 
 const ALLOWED_TRANSITIONS: Record<
   OrderStatus,
@@ -21,9 +22,12 @@ const ALLOWED_TRANSITIONS: Record<
 @Injectable()
 export class OrderService {
   constructor(
-    @Inject('ORDER_REPOSITORY')
-    private readonly repository: OrderRepository,
-  ) {}
+  @Inject('ORDER_REPOSITORY')
+  private readonly repository: OrderRepository,
+  private readonly logger: PinoLogger,
+) {
+  this.logger.setContext(OrderService.name);
+}
 
   findAll(query?: FindOrdersQuery): Page<Order> {
     const {
@@ -164,7 +168,18 @@ export class OrderService {
       totalPriceSantim: dto.totalSantim,
     };
 
-    return this.repository.create(order);
+   const createdOrder = this.repository.create(order);
+
+this.logger.info(
+  {
+    orderId: createdOrder.id,
+    restaurantId: createdOrder.restaurantId,
+    area: createdOrder.area,
+  },
+  'Order created',
+);
+
+return createdOrder;
   }
 
   find(id: number): Order {
