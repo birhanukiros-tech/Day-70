@@ -12,7 +12,6 @@ import {
 import {
   ApiOperation,
   ApiResponse,
-  ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
 
@@ -21,7 +20,7 @@ import type { Response } from 'express';
 import { RestaurantsService } from './restaurants.service.js';
 import { CreateRestaurantDto } from './create-restaurant.dto.js';
 import { FindRestaurantsQuery } from './find-restaurants-query.dto.js';
-
+import { Public } from '../common/decorators/public.decorator.js';
 import { OrderService } from '../orders/order.service.js';
 import { FindOrdersQuery } from '../orders/find-orders-query.dto.js';
 import type { Area } from '../orders/order.types.js';
@@ -29,7 +28,7 @@ import type { Area } from '../orders/order.types.js';
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
 @ApiTags('Restaurants')
-@ApiSecurity('api-key')
+@Public()
 @Controller('restaurants')
 export class RestaurantsController {
   constructor(
@@ -41,7 +40,7 @@ export class RestaurantsController {
   @ApiOperation({ summary: 'List restaurants with filtering and pagination' })
   @ApiResponse({ status: 200, description: 'Restaurants retrieved successfully.' })
   @ApiResponse({ status: 400, description: 'Invalid query parameters.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
+  @ApiResponse({ status: 401, description: 'Missing or access token.' })
   findAll(@Query() query: FindRestaurantsQuery) {
     return this.restaurantsService.findAll(query);
   }
