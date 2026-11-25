@@ -2,6 +2,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { Logger } from 'nestjs-pino';
+import helmet from 'helmet';
 
 import { AppModule } from './app.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
@@ -13,6 +14,19 @@ async function bootstrap() {
   });
 
   app.useLogger(app.get(Logger));
+
+  app.use(helmet());
+
+  app.enableCors({
+    origin: [
+      'https://addiseats.et',
+      'https://kitchen.addiseats.et',
+    ],
+    credentials: true,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    maxAge: 86400,
+  });
 
   app.setGlobalPrefix('api');
 
@@ -36,8 +50,7 @@ async function bootstrap() {
 
   app.useGlobalFilters(new AllExceptionsFilter());
 
-
-setupSwagger(app);
+  setupSwagger(app);
 
   await app.listen(process.env.PORT ?? 3000);
 }

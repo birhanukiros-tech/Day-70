@@ -4,6 +4,7 @@ import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { randomUUID } from 'node:crypto';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -22,6 +23,19 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+
+    ThrottlerModule.forRoot([
+      {
+        name: 'default',
+        ttl: 60_000,
+        limit: 300,
+      },
+      {
+        name: 'strict',
+        ttl: 900_000,
+        limit: 5,
+      },
+    ]),
 
     LoggerModule.forRoot({
       pinoHttp: {
@@ -76,6 +90,10 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
   controllers: [AppController],
   providers: [
     AppService,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
