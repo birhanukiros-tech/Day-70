@@ -1,4 +1,3 @@
-
 import {
   ArgumentsHost,
   Catch,
@@ -37,7 +36,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
           message?: string | string[];
         };
 
-        error = body.error ?? HttpStatus[statusCode];
+        error =
+          statusCode === HttpStatus.TOO_MANY_REQUESTS
+            ? 'Too Many Requests'
+            : (body.error ?? HttpStatus[statusCode]);
         message = body.message ?? exception.message;
       }
     } else if (exception instanceof RestaurantNotFoundError) {
@@ -60,7 +62,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       );
     }
 
-       const requestId = response.getHeader('x-request-id');
+    const requestId = response.getHeader('x-request-id');
     const normalizedRequestId =
       typeof requestId === 'string' ? requestId : null;
 
