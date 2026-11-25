@@ -1,6 +1,6 @@
-# Addis Eats API — Day 62
+# Addis Eats API — Day 63
 
-A RESTful food delivery API built with **NestJS, TypeScript, and Node.js**. This version extends the Day 61 API with role-based access control and resource-level authorization.
+A RESTful food delivery API built with **NestJS, TypeScript, and Node.js**. This version extends Day 62 with API security hardening, secure HTTP headers, restricted CORS, rate limiting, request body limits, and validation protections.
 
 ## 1. Project Setup
 
@@ -48,6 +48,8 @@ Authentication features include:
 - Logout
 - Protected user profile
 
+Authentication endpoints are protected by strict rate limiting.
+
 ## 4. User Roles
 
 The API supports four roles:
@@ -62,8 +64,6 @@ The API supports four roles:
 Users may also have a `restaurantId` associated with their account.
 
 ## 5. Authorization
-
-Day 62 introduces role-based and resource-level authorization.
 
 ### Role-based authorization
 - `@Roles()` decorator defines the required roles.
@@ -96,7 +96,47 @@ Unauthorized order access returns a not-found response.
 - Restaurants can read orders belonging to their restaurant.
 - Staff can access all orders.
 
-## 7. Test Accounts
+## 7. API Security — Day 63
+
+### Security headers
+- Helmet middleware enabled.
+- `X-Powered-By` header removed.
+- HSTS and additional security headers enabled.
+
+### CORS
+- Restricted to explicitly approved origins.
+- Credentials enabled.
+- Allowed methods: `GET`, `POST`, `PATCH`, `DELETE`.
+- Allowed headers: `Content-Type`, `Authorization`.
+
+### Rate limiting
+- Global limit: 300 requests per minute.
+- Strict rate limiting on registration, login and refresh.
+- Health endpoint exempted from throttling.
+
+### Request protection
+- Request body size limited to 1 MB.
+- DTO whitelist validation enabled.
+- Non-whitelisted properties rejected.
+- Request IDs included in error responses.
+
+### Rate-limit error handling
+- HTTP 429 response for exceeded limits.
+- `Retry-After` response header.
+- Structured error responses containing request ID.
+
+### Security verification
+Security checks were performed locally for:
+- Helmet security headers.
+- Removal of `X-Powered-By`.
+- Restricted CORS origins.
+- Login rate limiting.
+- Health endpoint accessibility.
+- `Retry-After` and request ID on rate-limit errors.
+
+Detailed security check results are documented in `SECURITY.md`.
+
+## 8. Test Accounts
 
 The application seeds the following test accounts:
 
@@ -113,7 +153,7 @@ The application seeds the following test accounts:
 Password123!
 ```
 
-## 8. Main Order Endpoints
+## 9. Main Order Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -124,21 +164,26 @@ Password123!
 | PATCH | `/api/v1/orders/:id/status` | Update an assigned order's status |
 | DELETE | `/api/v1/orders/:id` | Delete an order (staff) |
 
-## 9. Technology Stack
+## 10. Technology Stack
 
 - Node.js
 - NestJS
 - TypeScript
 - JWT Authentication
 - Passport
+- Helmet
+- `@nestjs/throttler`
 - Swagger / OpenAPI
 - In-memory order repository
 
-## 10. Day 62 Learning Outcomes
+## 11. Day 63 Learning Outcomes
 
-- Implement role-based access control.
-- Protect routes using guards and decorators.
-- Implement resource-level authorization.
-- Apply order ownership and assignment rules.
-- Restrict access according to user roles.
-- Document protected API endpoints using Swagger.
+- Harden a NestJS API using Helmet.
+- Configure restrictive CORS policies.
+- Implement global and strict rate limiting.
+- Exempt public health endpoints from throttling.
+- Enforce request body size limits.
+- Configure validation to reject non-whitelisted fields.
+- Handle rate-limit errors with `Retry-After`.
+- Include request IDs in structured error responses.
+- Verify API security protections locally.
