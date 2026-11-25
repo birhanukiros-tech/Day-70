@@ -50,6 +50,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message = exception.message;
     }
 
+    if (statusCode === HttpStatus.TOO_MANY_REQUESTS) {
+      response.setHeader('Retry-After', '60');
+    }
+
     if (statusCode >= 500) {
       this.logger.error(
         exception instanceof Error ? exception.stack : String(exception),
