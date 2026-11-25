@@ -60,10 +60,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
       );
     }
 
-    const requestId = request.headers['x-request-id'];
-    const normalizedRequestId = Array.isArray(requestId)
-      ? requestId[0]
-      : requestId ?? null;
+       const requestId = response.getHeader('x-request-id');
+    const normalizedRequestId =
+      typeof requestId === 'string' ? requestId : null;
 
     response.status(statusCode).json({
       statusCode,
