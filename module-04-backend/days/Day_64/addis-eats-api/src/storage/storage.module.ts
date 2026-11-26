@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common';
 
 import { STORAGE } from './storage.constants.js';
 import { LocalStorageService } from './local-storage.service.js';
+import { ImageProcessingService } from './image-processing/image-processing.service.js';
 
 @Global()
 @Module({
@@ -10,7 +11,8 @@ import { LocalStorageService } from './local-storage.service.js';
       provide: STORAGE,
       useClass: LocalStorageService,
     },
+    ImageProcessingService,
   ],
-  exports: [STORAGE],
+  exports: [STORAGE,  ImageProcessingService],
 })
 export class StorageModule {}
