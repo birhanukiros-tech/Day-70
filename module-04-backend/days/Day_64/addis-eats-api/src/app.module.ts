@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
@@ -17,12 +16,15 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js';
+import { StorageModule } from './storage/storage.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+
+    StorageModule,
 
     ThrottlerModule.forRoot([
       {
