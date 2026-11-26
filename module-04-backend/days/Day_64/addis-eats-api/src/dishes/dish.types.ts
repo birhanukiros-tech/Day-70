@@ -3,4 +3,6 @@ export type Dish = {
     restaurantId: number;
     name: string;
     priceSantim: number;
+    imageKey?: string;
+    thumbnailKey?: string;
 };

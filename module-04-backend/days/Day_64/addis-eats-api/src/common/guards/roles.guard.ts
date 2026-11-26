@@ -8,10 +8,11 @@ import {
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator.js';
 import type { Request } from 'express';
+import type { Role } from '../../users/users.service.js';
 
 interface RequestWithUser extends Request {
   user?: {
-    role?: string;
+    roles?: Role[];
   };
 }
 
@@ -20,7 +21,7 @@ export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
-    const requiredRoles = this.reflector.getAllAndOverride<string[]>(
+    const requiredRoles = this.reflector.getAllAndOverride<Role[]>(
       ROLES_KEY,
       [context.getHandler(), context.getClass()],
     );
@@ -30,9 +31,9 @@ export class RolesGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest<RequestWithUser>();
-    const user = request.user;
+    const userRoles = request.user?.roles ?? [];
 
-    if (!user?.role || !requiredRoles.includes(user.role)) {
+    if (!requiredRoles.some((role) => userRoles.includes(role))) {
       throw new ForbiddenException(
         'You do not have permission to access this resource.',
       );

@@ -5,4 +5,6 @@ export type Restaurant = {
     name: string;
     area: Area;
     isOpen: boolean;
+    imageKey?: string;
+    thumbnailKey?: string;
 };
