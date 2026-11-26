@@ -17,6 +17,8 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js';
 import { StorageModule } from './storage/storage.module.js';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { resolve } from 'node:path';
 
 @Module({
   imports: [
@@ -25,7 +27,10 @@ import { StorageModule } from './storage/storage.module.js';
     }),
 
     StorageModule,
-
+    ServeStaticModule.forRoot({
+  rootPath: resolve(process.cwd(), process.env.UPLOAD_DIR ?? 'uploads'),
+  serveRoot: '/static',
+}),
     ThrottlerModule.forRoot([
       {
         name: 'default',
