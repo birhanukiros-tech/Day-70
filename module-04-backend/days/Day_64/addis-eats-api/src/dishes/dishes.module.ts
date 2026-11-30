@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import {
     DishesController,
@@ -33,5 +32,6 @@ import type { RestaurantRepository } from '../restaurants/restaurant.repository.
             inject: ['DISH_REPOSITORY', 'RESTAURANT_REPOSITORY'],
         },
     ],
+    exports: ['DISH_REPOSITORY'],
 })
 export class DishesModule {}
