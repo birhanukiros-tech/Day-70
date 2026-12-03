@@ -44,7 +44,7 @@ export class ImageUploadController {
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile(imageValidationPipe) file: { buffer: Buffer },
   ) {
-    return this.imageUploadService.uploadRestaurantImage(id, file.buffer)
+    return this.imageUploadService.uploadRestaurantImage(id, file.buffer);
   }
 
   @Post('dishes/:id/image')
@@ -58,6 +58,6 @@ export class ImageUploadController {
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile(imageValidationPipe) file: { buffer: Buffer },
   ) {
-    return this.imageUploadService.uploadDishImage(id, file.buffer)
+    return this.imageUploadService.uploadDishImage(id, file.buffer);
   }
 }

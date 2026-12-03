@@ -10,11 +10,12 @@ import { EmailModule } from '../email/email.module.js';
 
 @Module({
   controllers: [OrdersController],
+  imports:[EmailModule],
   providers: [
     OrderService,
     OrderPolicy,
     OrderPolicyGuard,
-    EmailModule,
+    
     {
       provide: 'ORDER_REPOSITORY',
       useFactory: () => new InMemoryOrderRepository(seedOrders),
