@@ -6,7 +6,17 @@ describe('RestaurantsService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [RestaurantsService],
+      providers: [
+        RestaurantsService,
+        {
+          provide: 'RESTAURANT_REPOSITORY',
+          useValue: {
+            all: () => [],
+            byId: () => undefined,
+            create: (restaurant: unknown) => restaurant,
+          },
+        },
+      ],
     }).compile();
 
     service = module.get<RestaurantsService>(RestaurantsService);

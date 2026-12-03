@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { LocalStorageService } from './local-storage.service.js';
 
 describe('LocalStorageService', () => {
@@ -6,7 +7,19 @@ describe('LocalStorageService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [LocalStorageService],
+      providers: [
+        LocalStorageService,
+        {
+          provide: ConfigService,
+          useValue: {
+            get: vi.fn(),
+            getOrThrow: vi.fn((key: string) => {
+              if (key === 'UPLOAD_DIR') return './uploads';
+              return undefined;
+            }),
+          },
+        },
+      ],
     }).compile();
 
     service = module.get<LocalStorageService>(LocalStorageService);

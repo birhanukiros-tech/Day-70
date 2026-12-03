@@ -1,47 +1,40 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { OrdersController } from './orders.controller.js';
+import { OrderService } from './order.service.js';
+import { NotificationsService } from '../email/notifications.service.js';
+import { OrderPolicy } from '../common/policies/order.policy.js';
 
-import {
-    Body,
-    Controller,
-    Get,
-    Param,
-    ParseIntPipe,
-    Post,
-    Res,
-} from "@nestjs/common";
+describe('OrdersController', () => {
+  let controller: OrdersController;
 
-import type { Response } from "express";
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [OrdersController],
+      providers: [
+        {
+          provide: OrderService,
+          useValue: {
+            findAllForUser: vi.fn(),
+            find: vi.fn(),
+            create: vi.fn(),
+            updateStatus: vi.fn(),
+            remove: vi.fn(),
+          },
+        },
+        {
+          provide: NotificationsService,
+          useValue: {
+            orderPlaced: vi.fn().mockResolvedValue(undefined),
+          },
+        },
+        OrderPolicy,
+      ],
+    }).compile();
 
-import { OrderService } from "./order.service.js";
-import { CreateOrderDto } from "./create-order.dto.js";
+    controller = module.get<OrdersController>(OrdersController);
+  });
 
-@Controller("orders")
-export class OrdersController {
-    constructor(
-        private readonly orderService: OrderService,
-    ) {}
-
-    @Get()
-    findAll() {
-        return this.orderService.findAll();
-    }
-
-    @Get(":id")
-    findOne(@Param("id", ParseIntPipe) id: number) {
-        return this.orderService.find(id);
-    }
-
-    @Post()
-    async create(
-        @Body() dto: CreateOrderDto,
-        @Res({ passthrough: true }) response: Response,
-    ) {
-        const createdOrder = await this.orderService.create(dto);
-
-        response.setHeader(
-            "Location",
-            `/api/v1/orders/${createdOrder.id}`,
-        );
-
-        return createdOrder;
-    }
-}
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+});

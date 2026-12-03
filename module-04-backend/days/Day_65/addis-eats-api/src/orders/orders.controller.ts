@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -14,6 +13,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+
 import {
   ApiOperation,
   ApiResponse,
@@ -33,7 +33,8 @@ import { Roles } from '../common/decorators/roles.decorator.js';
 import { CheckPolicy } from '../common/decorators/check-policy.decorator.js';
 import { OrderPolicyGuard } from '../common/guards/order-policy.guard.js';
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
-import { EmailService } from '../email/email.service.js';
+
+import { NotificationsService } from '../email/notifications.service.js';
 
 interface AuthenticatedRequest extends Request {
   user: {
@@ -50,9 +51,9 @@ interface AuthenticatedRequest extends Request {
 @Controller('orders')
 export class OrdersController {
   constructor(
-  private readonly orderService: OrderService,
-  private readonly emailService: EmailService,
-) {}
+    private readonly orderService: OrderService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: 'List orders with filtering and pagination' })
@@ -93,11 +94,13 @@ export class OrdersController {
       request.user.id,
     );
 
-    await this.emailService.sendOrderConfirmation(
-  request.user.email,
-  createdOrder.id,
-);
-    response.setHeader('Location', `/api/v1/orders/${createdOrder.id}`);
+    await this.notificationsService.orderPlaced(createdOrder);
+
+    response.setHeader(
+      'Location',
+      `/api/v1/orders/${createdOrder.id}`,
+    );
+
     return createdOrder;
   }
 
