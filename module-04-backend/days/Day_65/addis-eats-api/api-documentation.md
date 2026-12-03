@@ -122,25 +122,56 @@ This document records the API tests performed from Day 60 to Day 65, including t
 
 ---
 
-## Day 65 — Order Confirmation Email
+## Day 65 — Order Confirmation Email and Notifications
 
-| Test | Description | Actual Result |
+| Test | Description | Expected / Actual Result |
 |---|---|---|
-| Create Order | Create an order to trigger email notification | `201 Created` |
-| Email Without API Key | Run without configured Resend API key | Email skipped and warning logged |
+| Create Order | Create an order to trigger an order confirmation notification | `201 Created` |
+| Email Generation | Generate the order confirmation email | HTML and plain-text files saved in `./tmp/mail` |
+| Recipient Privacy | Verify notification logging | Email address is masked; full address is not logged |
+| Broken Mailer | Simulate an email service failure during order creation | Order still returns `201 Created`; error is caught and logged |
+| Notification Idempotency | Call `orderPlaced` twice for the same order | Notification is processed only once |
+| Build | Run the NestJS production build | Build successful |
+| Automated Tests | Run the complete Vitest test suite | 8 test files passed; 10 tests passed |
 
-**Observed terminal log:**
+**Implementation notes:**
 
-`Email skipped: no Resend API key configured`
+- `OrderService` triggers the notification after creating an order.
+- `OrdersController` does not directly handle email notifications.
+- `NotificationsService` retrieves the customer's email from the order owner.
+- `ConsoleMailerService` saves HTML and plain-text email files locally for development; no real email is sent.
+- Notification failures are caught and logged without failing order creation.
+- Notification idempotency prevents duplicate processing for the same order.
+- The `/tmp/` directory is excluded from Git through `.gitignore`.
 
-**Status:** Initial email-trigger behavior tested. Full Day 65 notification requirements and email delivery tests remain to be completed.
+**Screenshot Evidence:**
 
----
+- [Create Order and Email Trigger](evidence/Day_65/Day65-Create-Order-Email-Trigger.png)
+- [Broken Mailer — Error Log](evidence/Day_65/day65-broken-mailer-error-log.png)
+- [Broken Mailer — Order Returns 201](evidence/Day_65/day65-broken-mailer-postman-201-created.png)
+- [Generated HTML and Text Email Files](evidence/Day_65/day65-generated-email-files.png)
+- [Notification Idempotency Tests](evidence/Day_65/day65-notifications-idempotency-tests.png)
+
+**Status:** Day 65 backend notification implementation, build, and automated tests completed.
 
 ## Testing Summary
 
-Postman testing covered API health and monitoring, authentication, order management, role-based authorization, image uploads, and the initial order confirmation email trigger.
+Postman and automated testing covered:
+
+- API health and monitoring
+- Authentication and authorization
+- Order management and status transitions
+- Role-based order access
+- Restaurant and dish image uploads
+- Order confirmation email generation and notification handling
+
+Day 65 notification testing verified local HTML and plain-text email generation, recipient privacy, failure handling, and idempotency.
+
+**Automated Test Results:**
+- Production build: Successful
+- Test files: 8 passed
+- Tests: 10 passed
 
 Screenshot evidence is organized by day in the `evidence/` directory.
 
-**Note:** Day 65 documentation will be updated after completing the remaining notification implementation and tests.
+**Note:** Day 65 uses `ConsoleMailerService` for local development. Real email provider integration is not part of this implementation.

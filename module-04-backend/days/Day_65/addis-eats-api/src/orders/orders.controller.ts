@@ -34,8 +34,6 @@ import { CheckPolicy } from '../common/decorators/check-policy.decorator.js';
 import { OrderPolicyGuard } from '../common/guards/order-policy.guard.js';
 import { ParseAreaPipe } from '../common/pipes/parse-area.pipe.js';
 
-import { NotificationsService } from '../email/notifications.service.js';
-
 interface AuthenticatedRequest extends Request {
   user: {
     id: number;
@@ -52,7 +50,6 @@ interface AuthenticatedRequest extends Request {
 export class OrdersController {
   constructor(
     private readonly orderService: OrderService,
-    private readonly notificationsService: NotificationsService,
   ) {}
 
   @Get()
@@ -93,8 +90,6 @@ export class OrdersController {
       dto,
       request.user.id,
     );
-
-    await this.notificationsService.orderPlaced(createdOrder);
 
     response.setHeader(
       'Location',

@@ -8,6 +8,7 @@ import type { FindOrdersQuery } from './find-orders-query.dto.js';
 import type { Page } from './page.js';
 import { PinoLogger } from 'nestjs-pino';
 import type { AuthUser } from '../common/policies/order.policy.js';
+import { NotificationsService } from '../email/notifications.service.js';
 
 const ALLOWED_TRANSITIONS: Record<
   OrderStatus,
@@ -27,6 +28,7 @@ export class OrderService {
     @Inject('ORDER_REPOSITORY')
     private readonly repository: OrderRepository,
     private readonly logger: PinoLogger,
+    private readonly notificationsService: NotificationsService,
   ) {
     this.logger.setContext(OrderService.name);
   }
@@ -190,7 +192,7 @@ export class OrderService {
       },
       'Order created',
     );
-
+    void this.notificationsService.orderPlaced(createdOrder);
     return createdOrder;
   }
 
