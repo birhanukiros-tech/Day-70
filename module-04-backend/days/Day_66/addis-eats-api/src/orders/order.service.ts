@@ -9,6 +9,11 @@ import type { Page } from './page.js';
 import { PinoLogger } from 'nestjs-pino';
 import type { AuthUser } from '../common/policies/order.policy.js';
 import { NotificationsService } from '../email/notifications.service.js';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import {
+  ORDER_STATUS_EVENT,
+  type OrderStatusEvent,
+} from '../../starter/events.js';
 
 const ALLOWED_TRANSITIONS: Record<
   OrderStatus,
@@ -29,6 +34,7 @@ export class OrderService {
     private readonly repository: OrderRepository,
     private readonly logger: PinoLogger,
     private readonly notificationsService: NotificationsService,
+    private readonly eventEmitter: EventEmitter2,
   ) {
     this.logger.setContext(OrderService.name);
   }
@@ -219,7 +225,17 @@ export class OrderService {
       status,
     };
 
-    return this.repository.update(updatedOrder);
+   const savedOrder = this.repository.update(updatedOrder);
+
+const event: OrderStatusEvent = {
+  orderId: savedOrder.id,
+  status: savedOrder.status,
+  at: new Date().toISOString(),
+};
+
+this.eventEmitter.emit(ORDER_STATUS_EVENT, event);
+
+return savedOrder;
   }
 
   remove(id: number): void {
