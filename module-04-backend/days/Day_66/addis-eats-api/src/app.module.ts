@@ -20,12 +20,14 @@ import { StorageModule } from './storage/storage.module.js';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { resolve } from 'node:path';
 import { EmailModule } from './email/email.module.js';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    EventEmitterModule.forRoot(),
 
     StorageModule,
     ServeStaticModule.forRoot({
