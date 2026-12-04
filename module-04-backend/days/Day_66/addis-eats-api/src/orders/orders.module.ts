@@ -9,16 +9,23 @@ import { OrderPolicy } from '../common/policies/order.policy.js';
 import { OrderPolicyGuard } from '../common/guards/order-policy.guard.js';
 
 import { EmailModule } from '../email/email.module.js';
+import { AuthModule } from '../auth/auth.module.js';
+
+import { OrdersGateway } from '../../starter/gateway/orders.gateway.js';
+import { WsAuthService } from '../../starter/gateway/ws-auth.js';
 
 @Module({
   controllers: [OrdersController],
   imports: [
     forwardRef(() => EmailModule),
+    AuthModule,
   ],
   providers: [
     OrderService,
     OrderPolicy,
     OrderPolicyGuard,
+    OrdersGateway,
+    WsAuthService,
     {
       provide: 'ORDER_REPOSITORY',
       useFactory: () => new InMemoryOrderRepository(seedOrders),
