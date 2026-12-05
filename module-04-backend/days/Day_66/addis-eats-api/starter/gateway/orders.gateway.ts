@@ -1,3 +1,4 @@
+
 import {
   ConnectedSocket,
   MessageBody,
@@ -92,10 +93,15 @@ export class OrdersGateway
   async watchOrder(
     @ConnectedSocket() client: Socket,
     @MessageBody() body: { orderId: string },
-  ): Promise<{ event: string; data: { orderId: string; watching: boolean } }> {
+  ): Promise<{ orderId: string; watching: boolean }> {
     const user = client.data.user as AuthUser | undefined;
 
-    if (!user || !body || !/^\d+$/.test(body.orderId)) {
+    if (
+      !user ||
+      !body ||
+      typeof body.orderId !== 'string' ||
+      !/^\d+$/.test(body.orderId)
+    ) {
       throw new WsException('Unauthorized');
     }
 
@@ -105,15 +111,11 @@ export class OrdersGateway
       throw new WsException('Unauthorized');
     }
 
-    const room = `order:${order.id}`;
-    await client.join(room);
+    await client.join(`order:${order.id}`);
 
     return {
-      event: 'watchOrder',
-      data: {
-        orderId: order.id,
-        watching: true,
-      },
+      orderId: order.id,
+      watching: true,
     };
   }
 
