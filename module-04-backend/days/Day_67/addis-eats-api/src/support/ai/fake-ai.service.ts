@@ -13,26 +13,26 @@ export class FakeAiService implements AiService {
 
     let category = 'OTHER';
 
-    if (/payment|paid|refund|money|birr|charged|ክፍያ|ተቆርጧል/.test(message)) {
+        if (/payment|paid|refund|money|birr|charged|ክፍያ|ተቆርጧል/.test(message)) {
       category = 'PAYMENT';
     } else if (/account|password|login|sign in/.test(message)) {
       category = 'ACCOUNT';
     } else if (/delivery|driver|late|arriv|delivered/.test(message)) {
       category = 'DELIVERY';
-    } else if (/order|food|dish|meal|ትዕዛዝ|ምግብ/.test(message)) {
+    } else if (/order|food|dish|meal|ትዕዛዝ|ትዕዛዜ|ምግብ|ምግቤ/.test(message)) {
       category = 'ORDER';
     }
 
     let urgency = 'LOW';
 
     if (
-      /urgent|immediately|asap|emergency|critical|not arrived|missing|twice|unpaid|አልደረሰም/.test(
+      /urgent|immediately|asap|emergency|critical|not arrived|twice|unpaid|አልደረሰም|ተቆርጧል/.test(
         message,
       )
     ) {
       urgency = 'HIGH';
     } else if (
-      /wrong|cold|late|failed|cannot|crash|problem|issue|ቀዝቅ/.test(
+      /wrong|cold|late|failed|cannot|crash|problem|issue|missing|ቀዝቅ/.test(
         message,
       )
     ) {
