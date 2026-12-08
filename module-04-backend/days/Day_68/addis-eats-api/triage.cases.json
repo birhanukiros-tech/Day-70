@@ -1,0 +1,23 @@
+
+[
+  {"message":"My order is missing","category":"ORDER","urgency":"MEDIUM"},
+  {"message":"I received the wrong food","category":"ORDER","urgency":"MEDIUM"},
+  {"message":"Please cancel my food order","category":"ORDER","urgency":"LOW"},
+  {"message":"My meal arrived cold","category":"ORDER","urgency":"MEDIUM"},
+  {"message":"The driver is late","category":"DELIVERY","urgency":"MEDIUM"},
+  {"message":"My delivery has not arrived","category":"DELIVERY","urgency":"HIGH"},
+  {"message":"The driver cannot find my address","category":"DELIVERY","urgency":"MEDIUM"},
+  {"message":"Where is my delivery?","category":"DELIVERY","urgency":"LOW"},
+  {"message":"I was charged twice","category":"PAYMENT","urgency":"HIGH"},
+  {"message":"Please refund my payment","category":"PAYMENT","urgency":"MEDIUM"},
+  {"message":"My payment failed","category":"PAYMENT","urgency":"MEDIUM"},
+  {"message":"I paid but the app says unpaid","category":"PAYMENT","urgency":"HIGH"},
+  {"message":"I cannot log in to my account","category":"ACCOUNT","urgency":"MEDIUM"},
+  {"message":"I forgot my password","category":"ACCOUNT","urgency":"LOW"},
+  {"message":"Please help me update my account","category":"ACCOUNT","urgency":"LOW"},
+  {"message":"The app keeps crashing","category":"OTHER","urgency":"MEDIUM"},
+  {"message":"I want to give feedback","category":"OTHER","urgency":"LOW"},
+  {"message":"ትዕዛዜ አልደረሰም","category":"ORDER","urgency":"HIGH"},
+  {"message":"ምግቤ ቀዝቅዟል","category":"ORDER","urgency":"MEDIUM"},
+  {"message":"ክፍያዬ ሁለት ጊዜ ተቆርጧል","category":"PAYMENT","urgency":"HIGH"}
+]
