@@ -1,10 +1,11 @@
-import { Injectable, Logger } from '@nestjs/common';
+import {  Inject,Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 
+import { AI_SERVICE } from './ai/ai-service.interface.js';
 import type { AiService } from './ai/ai-service.interface.js';
 import {
   TriageCategory,
@@ -27,7 +28,7 @@ export class SupportService {
 
   private readonly messages = new Map<string, SupportMessageRecord>();
 
-  constructor(private readonly aiService: AiService) {
+  constructor( @Inject(AI_SERVICE) private readonly aiService: AiService,) {
     this.systemPrompt = readFileSync(
       join(process.cwd(), 'prompts', 'triage.system.md'),
       'utf8',
