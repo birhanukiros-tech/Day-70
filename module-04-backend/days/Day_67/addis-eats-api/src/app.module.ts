@@ -22,6 +22,8 @@ import { resolve } from 'node:path';
 import { EmailModule } from './email/email.module.js';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 
+import { SupportModule } from './support/support.module.js';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -97,6 +99,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
     DishesModule,
     PaymentsModule,
     EmailModule,
+    SupportModule,
   ],
   controllers: [AppController],
   providers: [
