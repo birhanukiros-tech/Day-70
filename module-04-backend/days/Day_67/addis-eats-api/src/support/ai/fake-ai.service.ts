@@ -1,3 +1,4 @@
+
 import type {
   AiService,
   AiClassificationResponse,
@@ -12,20 +13,31 @@ export class FakeAiService implements AiService {
 
     let category = 'OTHER';
 
-    if (/order|food|dish|meal/.test(message)) {
-      category = 'ORDER';
-    } else if (/delivery|driver|late|arriv/.test(message)) {
-      category = 'DELIVERY';
-    } else if (/payment|paid|refund|money|birr/.test(message)) {
+    if (/payment|paid|refund|money|birr|charged|ክፍያ|ተቆርጧል/.test(message)) {
       category = 'PAYMENT';
     } else if (/account|password|login|sign in/.test(message)) {
       category = 'ACCOUNT';
+    } else if (/delivery|driver|late|arriv|delivered/.test(message)) {
+      category = 'DELIVERY';
+    } else if (/order|food|dish|meal|ትዕዛዝ|ምግብ/.test(message)) {
+      category = 'ORDER';
     }
 
-    const urgency =
-      /urgent|immediately|asap|emergency|critical/.test(message)
-        ? 'HIGH'
-        : 'LOW';
+    let urgency = 'LOW';
+
+    if (
+      /urgent|immediately|asap|emergency|critical|not arrived|missing|twice|unpaid|አልደረሰም/.test(
+        message,
+      )
+    ) {
+      urgency = 'HIGH';
+    } else if (
+      /wrong|cold|late|failed|cannot|crash|problem|issue|ቀዝቅ/.test(
+        message,
+      )
+    ) {
+      urgency = 'MEDIUM';
+    }
 
     return {
       content: JSON.stringify({ category, urgency }),
