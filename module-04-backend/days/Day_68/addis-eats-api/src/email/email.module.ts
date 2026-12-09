@@ -6,7 +6,10 @@ import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 import { ConsoleMailerService } from './console-mailer.service.js';
 import { MAILER_SERVICE } from './mailer.service.js';
 import { NotificationsService } from './notifications.service.js';
+
 import { BullModule } from '@nestjs/bullmq';
+import { NotificationsProcessor } from './notifications.processor.js';
+
 @Module({
   imports: [
     BullModule.registerQueue({
@@ -22,6 +25,7 @@ import { BullModule } from '@nestjs/bullmq';
       useExisting: ConsoleMailerService,
     },
     NotificationsService,
+    NotificationsProcessor,
   ],
   exports: [NotificationsService],
 })
