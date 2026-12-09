@@ -19,4 +19,13 @@ export class AppController {
     delay(): Promise<string> {
         return this.appService.delay();
     }
+    @Get('cpu/blocking')
+blockingTask(): string {
+  return this.appService.blockingTask();
+}
+
+@Get('cpu/worker')
+workerTask(): Promise<string> {
+  return this.appService.workerTask();
+}
 }
