@@ -1,77 +1,89 @@
-
-# Day 67 — AI Model Integration
+# Day 68 – Concurrency & Background Jobs
 
 ## Overview
-Implemented an AI-powered support triage system for Addis Eats. It classifies customer support messages by category and urgency using a replaceable AI service.
 
-## Features
-- `AiService` interface for provider independence.
-- `FakeAiService` works without an API key or network.
-- `ProviderAiService` integrates with OpenAI.
-- AI provider selected through the `AI_SERVICE` injection token.
-- System prompt loaded from `prompts/triage.system.md`.
-- Asynchronous classification; POST responds immediately.
-- DTO validation for categories and urgency.
-- Fallback for invalid JSON, invented categories, and AI failures.
-- Prompt-injection pattern detection.
-- Customer name and phone are excluded from AI input.
-- Provider timeout and maximum token limit.
-- Logging of latency and input/output token counts.
+This project implements background job processing and concurrency management in the Addis Eats API using NestJS, BullMQ, Redis, and Worker Threads.
 
-## API Endpoints
+## 1. Background Jobs with BullMQ
 
-### Create Support Message
-`POST /api/v1/support-messages`
+### Order Notifications
+- Added an order confirmation notification queue.
+- Processes email notifications in the background.
+- Uses 5 attempts with exponential backoff.
+- Uses unique job IDs to prevent duplicate jobs.
+- Tracks notification progress to prevent duplicate sending.
 
-Example request:
+### Support Message Triage
+- Added a support-triage queue.
+- Classifies support messages asynchronously.
+- Uses retry attempts and exponential backoff.
 
-```json
-{
-  "message": "My delivery has not arrived",
-  "customerName": "Test Customer",
-  "phone": "0912345678"
-}
+## 2. Worker Threads
+
+Implemented two CPU endpoints:
+
+- `GET /api/v1/cpu/blocking` – Runs a CPU-intensive task on the main thread.
+- `GET /api/v1/cpu/worker` – Runs the task using a Worker Thread.
+
+The Worker Thread keeps the main event loop more responsive.
+
+## 3. Event Loop Monitoring
+
+- Implemented event-loop delay monitoring.
+- Logs mean and maximum delay every 10 seconds.
+- Enables graceful application shutdown hooks.
+
+## 4. Scheduled Jobs
+
+- Added the weekly `orphan-sweep` scheduled job.
+- Uses the `Africa/Addis_Ababa` timezone.
+- Uses BullMQ for background processing.
+- The cleanup operation is currently a placeholder.
+
+## 5. Failure Handling and Testing
+
+### Scenario 1: Mailer Failure
+- Simulated a mailer failure.
+- Confirmed that the job retried five times.
+- Confirmed exponential backoff and failure logging.
+
+### Scenario 2: Missing Customer
+- Tested notification processing with a missing customer.
+- Confirmed that the worker logs the error and retries the job.
+
+### Scenario 3: Graceful Shutdown
+- Stopped the NestJS application.
+- Restarted the application successfully.
+
+### Normal Notification Test
+- Successfully created an order.
+- Confirmed that the email was saved.
+- Confirmed that the notification job completed.
+
+## 6. Redis Outage Strategy
+
+Redis is required for BullMQ job processing.
+
+If Redis becomes unavailable:
+- Background job operations may fail.
+- Errors should be logged.
+- Redis availability should be monitored.
+- The application should recover when Redis becomes available again.
+
+Redis outage recovery has not been fully tested.
+
+## 7. Running the Project
+
+Start Redis:
+
+```bash
+docker start addis-eats-redis
 ```
 
-Returns HTTP 201 with a pending support record.
-
-### Retrieve Support Message
-`GET /api/v1/support-messages/:id`
-
-Returns the support message and its current classification status.
-
-## Configuration
-
-Optional environment variables:
-
-- `OPENAI_API_KEY`
-- `OPENAI_MODEL` (default: `gpt-4o-mini`)
-
-Without an API key, the application automatically uses `FakeAiService`.
-
-## Evaluation Results
-
-| Check | Result |
-|---|---|
-| Classification cases | 18/20 |
-| Classification accuracy | 90% |
-| Injection cases | 6/6 |
-| Invalid JSON fallback | Passed |
-| Invented category fallback | Passed |
-| Customer data privacy | Passed |
-| Build | Passed |
-| Tests | Passed |
-
-## Running the Project
+Start the NestJS application:
 
 ```bash
 npm run start:dev
-```
-
-Run the build:
-
-```bash
-npm run build
 ```
 
 Run tests:
@@ -79,3 +91,19 @@ Run tests:
 ```bash
 npm test
 ```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+## Technologies
+
+- NestJS
+- Node.js
+- TypeScript
+- BullMQ
+- Redis
+- Worker Threads
+- Vitest
