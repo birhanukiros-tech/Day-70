@@ -1,10 +1,6 @@
+
 import { describe, it, expect, vi } from 'vitest';
-
 import { NotificationsService } from './notifications.service.js';
-import type { MailerService } from './mailer.service.js';
-
-import type { UsersService } from '../users/users.service.js';
-import type { RestaurantsService } from '../restaurants/restaurants.service.js';
 import type { Order } from '../orders/order.types.js';
 
 describe('NotificationsService', () => {
@@ -25,74 +21,55 @@ describe('NotificationsService', () => {
   };
 
   function createService() {
-    const mailer: MailerService = {
-      send: vi.fn().mockResolvedValue(undefined),
-    };
-
-    const usersService = {
-      findById: vi.fn().mockReturnValue({
-        id: 1,
-        email: 'customer@addiseats.com',
-      }),
-    };
-
-    const restaurantsService = {
-      findOne: vi.fn().mockReturnValue({
-        id: 1,
-        name: 'Addis Eats',
-        area: 'Bole',
-        isOpen: true,
-      }),
+    const notificationsQueue = {
+      add: vi.fn().mockResolvedValue({ id: 'order-confirmation-100' }),
     };
 
     const service = new NotificationsService(
-      mailer,
-      usersService as unknown as UsersService,
-      restaurantsService as unknown as RestaurantsService,
+      notificationsQueue as never,
     );
 
-    return {
-      service,
-      mailer,
-      usersService,
-      restaurantsService,
-    };
+    return { service, notificationsQueue };
   }
 
-  it('should send an order confirmation to the order owner', async () => {
-    const {
-      service,
-      mailer,
-      usersService,
-    } = createService();
+  it('should queue an order confirmation', async () => {
+    const { service, notificationsQueue } = createService();
 
     await service.orderPlaced(order);
 
-    expect(usersService.findById).toHaveBeenCalledWith(1);
-    expect(mailer.send).toHaveBeenCalledTimes(1);
-
-    expect(mailer.send).toHaveBeenCalledWith(
+    expect(notificationsQueue.add).toHaveBeenCalledWith(
+      'order-confirmation',
+      { order },
       expect.objectContaining({
-        to: 'customer@addiseats.com',
-        subject: expect.stringContaining('Addis Eats'),
+        jobId: 'order-confirmation-100',
+        attempts: 5,
+        backoff: {
+          type: 'exponential',
+          delay: 1000,
+        },
       }),
     );
   });
 
-  it('should send only once when orderPlaced is called twice', async () => {
-    const { service, mailer } = createService();
+  it('should use the same job ID when the same order is queued twice', async () => {
+    const { service, notificationsQueue } = createService();
 
     await service.orderPlaced(order);
     await service.orderPlaced(order);
 
-    expect(mailer.send).toHaveBeenCalledTimes(1);
+    expect(notificationsQueue.add).toHaveBeenCalledTimes(2);
+
+    const firstCall = notificationsQueue.add.mock.calls[0];
+    const secondCall = notificationsQueue.add.mock.calls[1];
+
+    expect(firstCall[2].jobId).toBe(secondCall[2].jobId);
   });
 
-  it('should not throw if sending the email fails', async () => {
-    const { service, mailer } = createService();
+  it('should not throw if queueing the email fails', async () => {
+    const { service, notificationsQueue } = createService();
 
-    vi.mocked(mailer.send).mockRejectedValue(
-      new Error('Mail storage failed'),
+    notificationsQueue.add.mockRejectedValue(
+      new Error('Redis unavailable'),
     );
 
     await expect(service.orderPlaced(order)).resolves.toBeUndefined();
