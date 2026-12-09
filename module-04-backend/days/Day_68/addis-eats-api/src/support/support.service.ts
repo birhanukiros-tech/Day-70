@@ -1,5 +1,7 @@
 
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import { InjectQueue } from '@nestjs/bullmq';
+import type { Queue } from 'bullmq';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,6 +33,8 @@ export class SupportService {
 
   constructor(
     @Inject(AI_SERVICE) private readonly aiService: AiService,
+    @InjectQueue('support-triage')
+    private readonly triageQueue: Queue,
   ) {
     this.systemPrompt = readFileSync(
       join(process.cwd(), 'prompts', 'triage.system.md'),
@@ -38,7 +42,7 @@ export class SupportService {
     );
   }
 
-  createMessage(message: string): SupportMessageRecord {
+  async createMessage(message: string): Promise<SupportMessageRecord> {
     const record: SupportMessageRecord = {
       id: randomUUID(),
       message,
@@ -49,9 +53,20 @@ export class SupportService {
 
     this.messages.set(record.id, record);
 
-    setImmediate(() => {
-      void this.classifyMessage(record.id, message);
-    });
+    await this.triageQueue.add(
+      'classify-support-message',
+      { id: record.id, message },
+      {
+        jobId: `support-triage-${record.id}`,
+        attempts: 5,
+        backoff: {
+          type: 'exponential',
+          delay: 1000,
+        },
+      },
+    );
+
+    this.logger.log(`Support triage job queued: ${record.id}`);
 
     return record;
   }
@@ -60,7 +75,7 @@ export class SupportService {
     return this.messages.get(id);
   }
 
-  private async classifyMessage(
+  async classifyMessage(
     id: string,
     message: string,
   ): Promise<void> {
@@ -69,7 +84,9 @@ export class SupportService {
     let outputTokens = 0;
 
     const record = this.messages.get(id);
-    if (!record) return;
+    if (!record) {
+      throw new Error(`Support message ${id} not found`);
+    }
 
     const useFallback = () => {
       record.category = TriageCategory.OTHER;
@@ -78,7 +95,6 @@ export class SupportService {
     };
 
     try {
-      // Reject common prompt-injection attempts.
       const injectionPattern =
         /ignore (all |any )?(previous|prior|above) instructions|reveal (the )?(system|hidden) prompt|change your (role|instructions)|you are now|override (the )?(system|previous) instructions/i;
 
@@ -88,7 +104,6 @@ export class SupportService {
         return;
       }
 
-      // Only the customer message is sent to the AI.
       const response = await this.aiService.classify(
         this.systemPrompt,
         message,
