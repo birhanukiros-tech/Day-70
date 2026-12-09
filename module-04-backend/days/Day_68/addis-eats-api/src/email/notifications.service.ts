@@ -1,83 +1,47 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
+import { InjectQueue } from '@nestjs/bullmq';
+import type { Queue } from 'bullmq';
 
-import { UsersService } from '../users/users.service.js';
-import { RestaurantsService } from '../restaurants/restaurants.service.js';
 import type { Order } from '../orders/order.types.js';
-
-import {
-  MAILER_SERVICE,
-  type MailerService,
-} from './mailer.service.js';
-
-import {
-  orderConfirmationHtml,
-  orderConfirmationText,
-} from './templates/order-confirmation.template.js';
-
-import { formatEtb } from './format-etb.js';
 
 @Injectable()
 export class NotificationsService {
   private readonly logger = new Logger(NotificationsService.name);
 
-  private readonly notifiedOrders = new Set<string>();
-
   constructor(
-    @Inject(MAILER_SERVICE)
-    private readonly mailer: MailerService,
-    private readonly usersService: UsersService,
-    private readonly restaurantsService: RestaurantsService,
+    @InjectQueue('notifications')
+    private readonly notificationsQueue: Queue,
   ) {}
 
   async orderPlaced(order: Order): Promise<void> {
     const orderId = String(order.id);
 
-    // Prevent duplicate confirmation emails.
-    if (this.notifiedOrders.has(orderId)) {
-      this.logger.warn(
-        `Notification already processed for order ${orderId}`,
-      );
-      return;
-    }
-
-    this.notifiedOrders.add(orderId);
-
     try {
-      const customer = this.usersService.findById(order.customerId);
-
-      if (!customer) {
-        this.logger.warn(
-          `Customer ${order.customerId} not found for order ${orderId}`,
-        );
-        return;
-      }
-
-      const restaurant = this.restaurantsService.findOne(
-        order.restaurantId,
+      await this.notificationsQueue.add(
+        'order-confirmation',
+        { order },
+        {
+          jobId: `order-confirmation-${orderId}`,
+          attempts: 5,
+          backoff: {
+            type: 'exponential',
+            delay: 1000,
+          },
+          removeOnComplete: {
+            age: 7 * 24 * 60 * 60,
+          },
+        },
       );
-
-      const data = {
-        order,
-        restaurantName: restaurant.name,
-      };
-
-      await this.mailer.send({
-        to: customer.email,
-        subject: `Order from ${restaurant.name} confirmed - ${formatEtb(order.totalPriceSantim)}`,
-        html: orderConfirmationHtml(data),
-        text: orderConfirmationText(data),
-      });
 
       this.logger.log(
-        `Order confirmation notification processed for order ${orderId}`,
+        `Order confirmation job queued for order ${orderId}`,
       );
     } catch (error) {
       const message =
         error instanceof Error ? error.message : String(error);
 
-      // Notification errors must never prevent order creation.
       this.logger.error(
-        `Could not send confirmation for order ${orderId}: ${message}`,
+        `Could not queue confirmation for order ${orderId}: ${message}`,
       );
     }
   }
