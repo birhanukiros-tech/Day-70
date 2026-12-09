@@ -3,14 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { SupportService } from './support.service.js';
 
 describe('SupportService fallback validation', () => {
-  async function waitForCompletion(
-    record: ReturnType<SupportService['createMessage']>,
-  ) {
-    for (let i = 0; i < 50; i++) {
-      if (record.status === 'COMPLETED') return;
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    }
-    throw new Error('Classification did not complete');
+  function createService(ai: { classify: ReturnType<typeof vi.fn> }) {
+    const queue = {
+      add: vi.fn().mockResolvedValue({ id: 'test-job' }),
+    };
+
+    // Cast the test mock to satisfy the AiService interface.
+    const service = new SupportService(ai as never, queue as never);
+
+    return { service, queue };
   }
 
   it('uses fallback for a non-JSON AI response', async () => {
@@ -22,10 +23,12 @@ describe('SupportService fallback validation', () => {
       }),
     };
 
-    const service = new SupportService(ai);
-    const record = service.createMessage('My order is missing');
+    const { service, queue } = createService(ai);
+    const record = await service.createMessage('My order is missing');
 
-    await waitForCompletion(record);
+    expect(queue.add).toHaveBeenCalledTimes(1);
+
+    await service.classifyMessage(record.id, record.message);
 
     expect(record.category).toBe('OTHER');
     expect(record.urgency).toBe('LOW');
@@ -44,10 +47,10 @@ describe('SupportService fallback validation', () => {
       }),
     };
 
-    const service = new SupportService(ai);
-    const record = service.createMessage('I need help');
+    const { service } = createService(ai);
+    const record = await service.createMessage('I need help');
 
-    await waitForCompletion(record);
+    await service.classifyMessage(record.id, record.message);
 
     expect(record.category).toBe('OTHER');
     expect(record.urgency).toBe('LOW');
