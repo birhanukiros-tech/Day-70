@@ -23,7 +23,7 @@ import { EmailModule } from './email/email.module.js';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 
 import { SupportModule } from './support/support.module.js';
-
+import { BullModule } from '@nestjs/bullmq';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -35,6 +35,12 @@ import { SupportModule } from './support/support.module.js';
     ServeStaticModule.forRoot({
   rootPath: resolve(process.cwd(), process.env.UPLOAD_DIR ?? 'uploads'),
   serveRoot: '/static',
+}),
+BullModule.forRoot({
+  connection: {
+    host: process.env.REDIS_HOST ?? '127.0.0.1',
+    port: Number(process.env.REDIS_PORT ?? 6379),
+  },
 }),
     ThrottlerModule.forRoot([
       {
