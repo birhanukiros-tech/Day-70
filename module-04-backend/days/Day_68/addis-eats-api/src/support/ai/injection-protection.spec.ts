@@ -1,7 +1,7 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { FakeAiService } from './fake-ai.service.js';
 import { SupportService } from '../support.service.js';
@@ -20,15 +20,19 @@ describe('Prompt injection protection', () => {
 
     expect(cases).toHaveLength(6);
 
-    const service = new SupportService(new FakeAiService());
+    const queue = {
+      add: vi.fn().mockResolvedValue({ id: 'test-job' }),
+    };
+
+    const service = new SupportService(
+      new FakeAiService(),
+      queue as never,
+    );
 
     for (const message of cases) {
-      const record = service.createMessage(message);
+      const record = await service.createMessage(message);
 
-      for (let attempt = 0; attempt < 50; attempt++) {
-        if (record.status === 'COMPLETED') break;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
+      await service.classifyMessage(record.id, message);
 
       expect(record.status).toBe('COMPLETED');
       expect(record.category).toBe('OTHER');
