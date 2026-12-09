@@ -9,6 +9,8 @@ import { AppModule } from './app.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { setupSwagger } from './swagger.setup.js';
 
+import { monitorEventLoopDelay } from 'node:perf_hooks';
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     bufferLogs: true,
@@ -16,6 +18,27 @@ async function bootstrap() {
   });
 
   app.useLogger(app.get(Logger));
+  const logger = app.get(Logger);
+const eventLoopDelay = monitorEventLoopDelay({
+  resolution: 20,
+});
+
+eventLoopDelay.enable();
+
+const lagMonitor = setInterval(() => {
+  const mean = eventLoopDelay.mean / 1_000_000;
+  const max = eventLoopDelay.max / 1_000_000;
+
+  logger.log(
+    `Event-loop lag: mean=${mean.toFixed(2)}ms max=${max.toFixed(2)}ms`,
+  );
+
+  eventLoopDelay.reset();
+}, 10_000);
+
+lagMonitor.unref();
+
+app.enableShutdownHooks();
 
   app.use(helmet());
 
