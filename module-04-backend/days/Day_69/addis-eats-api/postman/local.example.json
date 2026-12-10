@@ -1,5 +1,5 @@
 {
-  "name": "Addis Eats Local",
+  "name": "Addis Eats - Local",
   "values": [
     {
       "key": "baseUrl",
@@ -7,14 +7,25 @@
       "enabled": true
     },
     {
-      "key": "accessToken",
+      "key": "customerAccessToken",
       "value": "",
       "enabled": true
     },
     {
-      "key": "refreshToken",
+      "key": "customerRefreshToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "staffAccessToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "staffRefreshToken",
       "value": "",
       "enabled": true
     }
-  ]
+  ],
+  "_postman_variable_scope": "environment"
 }

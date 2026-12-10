@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "test:api": "newman run postman/addis-eats-regression.postman_collection.json -e postman/local.postman_environment.json -d postman/data/orders.iteration.json -r cli,htmlextra --reporter-htmlextra-export reports/newman-report.html"
   },
   "dependencies": {
     "@nestjs/bullmq": "^12.0.2",
