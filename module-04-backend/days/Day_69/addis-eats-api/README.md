@@ -1,109 +1,66 @@
-# Day 68 – Concurrency & Background Jobs
+# Day 69 – API Regression Testing
 
-## Overview
+## 1. Overview
 
-This project implements background job processing and concurrency management in the Addis Eats API using NestJS, BullMQ, Redis, and Worker Threads.
+This project focuses on automated API regression testing for the Addis Eats API using Postman and Postman CLI. The goal is to verify that important API endpoints continue working correctly after changes to the application.
 
-## 1. Background Jobs with BullMQ
+## 2. Tools and Technologies
 
-### Order Notifications
-- Added an order confirmation notification queue.
-- Processes email notifications in the background.
-- Uses 5 attempts with exponential backoff.
-- Uses unique job IDs to prevent duplicate jobs.
-- Tracks notification progress to prevent duplicate sending.
+- **NestJS:** Backend API
+- **Postman:** API request creation and organization
+- **Postman CLI:** Automated collection execution
+- **Redis:** Supporting asynchronous operations
+- **Node.js:** Runtime environment
 
-### Support Message Triage
-- Added a support-triage queue.
-- Classifies support messages asynchronously.
-- Uses retry attempts and exponential backoff.
+## 3. Test Environment
 
-## 2. Worker Threads
+- Environment: Addis Eats – Local
+- Base URL: `http://localhost:3000/api/v1`
+- API Documentation: `http://localhost:3000/api/docs`
+- Iterations: 1
 
-Implemented two CPU endpoints:
+## 4. Test Coverage
 
-- `GET /api/v1/cpu/blocking` – Runs a CPU-intensive task on the main thread.
-- `GET /api/v1/cpu/worker` – Runs the task using a Worker Thread.
+The regression tests cover:
 
-The Worker Thread keeps the main event loop more responsive.
+- Staff login and customer login
+- Restaurant filtering by area
+- Handling nonexistent restaurants
+- Listing restaurant dishes
+- Creating customer orders
+- Submitting support messages
+- Checking asynchronous support message status
 
-## 3. Event Loop Monitoring
+## 5. Running the Tests
 
-- Implemented event-loop delay monitoring.
-- Logs mean and maximum delay every 10 seconds.
-- Enables graceful application shutdown hooks.
+Start the API server and ensure Redis is running.
 
-## 4. Scheduled Jobs
+Run the selected regression tests using Postman CLI:
 
-- Added the weekly `orphan-sweep` scheduled job.
-- Uses the `Africa/Addis_Ababa` timezone.
-- Uses BullMQ for background processing.
-- The cleanup operation is currently a placeholder.
-
-## 5. Failure Handling and Testing
-
-### Scenario 1: Mailer Failure
-- Simulated a mailer failure.
-- Confirmed that the job retried five times.
-- Confirmed exponential backoff and failure logging.
-
-### Scenario 2: Missing Customer
-- Tested notification processing with a missing customer.
-- Confirmed that the worker logs the error and retries the job.
-
-### Scenario 3: Graceful Shutdown
-- Stopped the NestJS application.
-- Restarted the application successfully.
-
-### Normal Notification Test
-- Successfully created an order.
-- Confirmed that the email was saved.
-- Confirmed that the notification job completed.
-
-## 6. Redis Outage Strategy
-
-Redis is required for BullMQ job processing.
-
-If Redis becomes unavailable:
-- Background job operations may fail.
-- Errors should be logged.
-- Redis availability should be monitored.
-- The application should recover when Redis becomes available again.
-
-Redis outage recovery has not been fully tested.
-
-## 7. Running the Project
-
-Start Redis:
-
-```bash
-docker start addis-eats-redis
+```powershell
+postman collection run "C:/Users/Birght/IBT/postman/collections/Addis Eats API — Regression Tests" -e "C:/Users/Birght/IBT/postman/environments/Addis Eats — Local.environment.yaml" -i "00 Setup/Staff Login" -i "00 Setup/Customer Login" -i "01 Restaurants/Filter Restaurants by Area" -i "01 Restaurants/Get Nonexistent Restaurant" -i "01 Restaurants/List All Dishes" -i "02 Orders/Create Order" -i "05 Async/Submit Support Message" -i "05 Async/Check Support Message Status" --output reports
 ```
 
-Start the NestJS application:
+## 6. Test Results
 
-```bash
-npm run start:dev
-```
+Latest successful execution:
 
-Run tests:
+| Metric | Result |
+|---|---:|
+| Requests executed | 8 |
+| Assertions passed | 10 |
+| Failed assertions | 0 |
+| Iterations | 1 |
 
-```bash
-npm test
-```
+All 8 selected requests completed successfully, and all 10 assertions passed.
 
-Build the application:
+## 7. Test Reports
 
-```bash
-npm run build
-```
+Postman CLI generated execution reports in the `reports/` directory:
 
-## Technologies
+- Collection run summary
+- Collection run execution details
 
-- NestJS
-- Node.js
-- TypeScript
-- BullMQ
-- Redis
-- Worker Threads
-- Vitest
+## 8. Conclusion
+
+The selected Addis Eats API endpoints were successfully tested using Postman CLI. All executed requests and assertions passed, confirming that the tested API functionality is working as expected.
