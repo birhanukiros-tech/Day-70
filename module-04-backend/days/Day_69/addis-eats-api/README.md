@@ -64,3 +64,21 @@ Postman CLI generated execution reports in the `reports/` directory:
 ## 8. Conclusion
 
 The selected Addis Eats API endpoints were successfully tested using Postman CLI. All executed requests and assertions passed, confirming that the tested API functionality is working as expected.
+## Day 69 — Postman API Regression Testing
+
+The Addis Eats API regression collection is located at:
+
+`postman/collections/Addis Eats API — Regression Tests.postman_collection.json`
+
+### Run the tests
+
+1. Start the API using `npm run start:dev`.
+2. In another terminal, run:
+
+`npm run test:api`
+
+The Newman HTML report is generated at:
+
+`day69_test_report/newman-report.html`
+
+Use the example environment files in `postman/` as templates. Never commit real credentials, access tokens, or passwords.
