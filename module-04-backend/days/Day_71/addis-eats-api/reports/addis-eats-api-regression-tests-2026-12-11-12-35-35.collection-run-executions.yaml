@@ -1,0 +1,973 @@
+---
+kind: postman-cli-collection-run-executions
+schemaVersion: 1
+runId: ce44a61e-6e01-483c-b84e-190d432a3657
+summaryFile: addis-eats-api-regression-tests-2026-12-11-12-35-35.collection-run-summary.yaml
+collection:
+  id: acea89c9c4c3dce1c6105c52
+  name: Addis Eats API — Regression Tests
+generatedAt: '2026-12-11T09:35:35.769Z'
+---
+iteration: 0
+cursorRef: 93aa79e5-89d4-419b-b33a-d521ea6200e4
+protocol: http
+item:
+  id: ff927269bf964a3187a8448a
+  name: Staff Login
+  folders:
+    - 00 Setup
+  fullName: 00 Setup / Staff Login
+  parent:
+    id: 2ad53264ca0d0e9e1ec6fb30
+    name: 00 Setup
+    folders:
+      - 00 Setup
+request:
+  method: POST
+  url: http://localhost:3000/api/v1/auth/login
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: c32aab9c-8154-44b0-9c80-23773712ee1a
+      system: true
+    - key: Content-Type
+      value: application/json
+      system: true
+    - key: Content-Length
+      value: '66'
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "staff@addiseats.com",
+        "password": "Password123!"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      }
+response:
+  id: null
+  code: 201
+  status: Created
+  responseTime: 395.91229999999996
+  responseSize: 378
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: cac43421-39a5-4833-be0e-9071fdb60e3a
+    - key: X-RateLimit-Limit
+      value: '5'
+    - key: X-RateLimit-Remaining
+      value: '2'
+    - key: X-RateLimit-Reset
+      value: '717'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '2'
+    - key: X-RateLimit-Reset-strict
+      value: '717'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '378'
+    - key: ETag
+      value: W/"17a-+gFiJcamPFRVqY8Ai8H2Prs+VFU"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:36 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsImVtYWlsIjoic3RhZmZAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbInN0YWZmIl0sImlhdCI6MTc5Njk4MTczNiwiZXhwIjoxNzk2OTgyNjM2fQ.aDmYwCaRT3pI77lrAf9p63_wa7pW37jNWAmPlKvhrPs","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsImlhdCI6MTc5Njk4MTczNiwiZXhwIjoxNzk3NTg2NTM2fQ.qps89mvNxq_wq7PWi2bWOjVPmXpyul2iGwN8I7w6M3M"}'
+tests:
+  - name: Staff login successful
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 88d28d3f-cbfa-4652-8228-37ee844ed121
+protocol: http
+item:
+  id: 1c073064828c07bf0528de2d
+  name: Customer Login
+  folders:
+    - 00 Setup
+  fullName: 00 Setup / Customer Login
+  parent:
+    id: 2ad53264ca0d0e9e1ec6fb30
+    name: 00 Setup
+    folders:
+      - 00 Setup
+request:
+  method: POST
+  url: http://localhost:3000/api/v1/auth/login
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: c4e3a53a-9826-43a9-8259-b88b7ed7030f
+      system: true
+    - key: Content-Type
+      value: application/json
+      system: true
+    - key: Content-Length
+      value: '69'
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "customer@addiseats.com",
+        "password": "Password123!"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      }
+response:
+  id: null
+  code: 201
+  status: Created
+  responseTime: 457.0852
+  responseSize: 386
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: be41df7d-b92d-4967-836b-a507ea050ff7
+    - key: X-RateLimit-Limit
+      value: '5'
+    - key: X-RateLimit-Remaining
+      value: '1'
+    - key: X-RateLimit-Reset
+      value: '716'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '1'
+    - key: X-RateLimit-Reset-strict
+      value: '716'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '386'
+    - key: ETag
+      value: W/"182-1omocJ8WvRpzlIRmZiL9c7xXbqM"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:37 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk3NTg2NTM3fQ.EuEjy0URIYUxVWy_kyUi5c01Ng34ODr-hNC3U8BDrEU"}'
+tests:
+  - name: Customer login successful
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 7a5583f2-3cdb-4df5-b226-3fbf038c4ee5
+protocol: http
+item:
+  id: 0713b76477f261aba7568a17
+  name: Filter Restaurants by Area
+  folders:
+    - 01 Restaurants
+  fullName: 01 Restaurants / Filter Restaurants by Area
+  parent:
+    id: 2c4248d69ccceb8ec88de83d
+    name: 01 Restaurants
+    folders:
+      - 01 Restaurants
+request:
+  method: GET
+  url: http://localhost:3000/api/v1/restaurants?area=Bole
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 3b75443f-ce03-4c85-afd7-a0263ac2d29b
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: none
+response:
+  id: null
+  code: 200
+  status: OK
+  responseTime: 9.201400000000376
+  responseSize: 160
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: a0649d3b-d0b2-4c51-ab81-d9ad315b2b17
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '717'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '160'
+    - key: ETag
+      value: W/"a0-qVQKQJRhF6sWb+Tozbb7wwglYNQ"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:37 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"items":[{"id":1,"name":"Addis Eats","area":"Bole","isOpen":true},{"id":2,"name":"Habesha 2000","area":"Bole","isOpen":false}],"total":2,"limit":10,"offset":0}'
+tests:
+  - name: Area filter returns 200
+    status: passed
+  - name: All restaurants belong to Bole
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 9c95e6b3-0cbd-4dec-9d2b-daec62c442b2
+protocol: http
+item:
+  id: fe4ec717b4ad9c3cb239e9c0
+  name: Get Nonexistent Restaurant
+  folders:
+    - 01 Restaurants
+  fullName: 01 Restaurants / Get Nonexistent Restaurant
+  parent:
+    id: 2c4248d69ccceb8ec88de83d
+    name: 01 Restaurants
+    folders:
+      - 01 Restaurants
+request:
+  method: GET
+  url: http://localhost:3000/api/v1/restaurants/9999
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: b3dd9ff4-9dde-45f0-be77-3d40a476ee10
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: none
+response:
+  id: null
+  code: 404
+  status: Not Found
+  responseTime: 8.513500000000022
+  responseSize: 213
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: 8fdc4dd0-2c09-4576-8e66-7def3538edf1
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '717'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '213'
+    - key: ETag
+      value: W/"d5-F8B+RqX2sORzppcEFoxWntA/tZw"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:37 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"statusCode":404,"error":"Not Found","message":"Restaurant with ID 9999 was not found.","path":"/api/v1/restaurants/9999","timestamp":"2026-12-11T09:35:37.806Z","requestId":"8fdc4dd0-2c09-4576-8e66-7def3538edf1"}'
+tests: []
+errors: []
+---
+iteration: 0
+cursorRef: f56070c7-9954-4077-b611-8cf759b92998
+protocol: http
+item:
+  id: 6851340ca81669902f9b2e88
+  name: List All Dishes
+  folders:
+    - 01 Restaurants
+  fullName: 01 Restaurants / List All Dishes
+  parent:
+    id: 2c4248d69ccceb8ec88de83d
+    name: 01 Restaurants
+    folders:
+      - 01 Restaurants
+request:
+  method: GET
+  url: http://localhost:3000/api/v1/dishes
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 8da15156-e974-44dd-9cb0-92314d316a7c
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: none
+response:
+  id: null
+  code: 200
+  status: OK
+  responseTime: 9.123099999999795
+  responseSize: 569
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: 09e08736-f34a-4f52-97c5-147c1af9f411
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '716'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '569'
+    - key: ETag
+      value: W/"239-9YjDWWJOk5mr7xvbEkIcbSHocOE"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:37 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"items":[{"id":1,"restaurantId":1,"name":"Doro Wot","priceSantim":35000},{"id":2,"restaurantId":1,"name":"Special Tibs","priceSantim":42000},{"id":3,"restaurantId":2,"name":"Beyaynet","priceSantim":25000},{"id":4,"restaurantId":2,"name":"Kitfo","priceSantim":45000},{"id":5,"restaurantId":3,"name":"Shiro Wot","priceSantim":18000},{"id":6,"restaurantId":3,"name":"Lega Tibs","priceSantim":38000},{"id":7,"restaurantId":4,"name":"Fasting Beyaynet","priceSantim":22000},{"id":8,"restaurantId":4,"name":"Gored Gored","priceSantim":40000}],"total":8,"limit":10,"offset":0}'
+tests: []
+errors: []
+---
+iteration: 0
+cursorRef: 63b0c9c5-7e40-4381-90c5-2c5ffb722159
+protocol: http
+item:
+  id: 637f080b3d0b8e196c82ca77
+  name: Create Order
+  folders:
+    - 02 Orders
+  fullName: 02 Orders / Create Order
+  parent:
+    id: 973debbb29e39f49ce377eb9
+    name: 02 Orders
+    folders:
+      - 02 Orders
+request:
+  method: POST
+  url: http://localhost:3000/api/v1/orders
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 970f972f-b31a-48ee-b4e2-3a469c950859
+      system: true
+    - key: Content-Type
+      value: application/json
+      system: true
+    - key: Content-Length
+      value: '104'
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: json
+    content: "{\r\n  \"customerName\": \"Abebe Kebede\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"totalSantim\": 25000\r\n}"
+response:
+  id: null
+  code: 201
+  status: Created
+  responseTime: 14.190699999999197
+  responseSize: 143
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: eb80f74e-ce25-4a1a-b07b-e93aae716116
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '716'
+    - key: Location
+      value: /api/v1/orders/15
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '143'
+    - key: ETag
+      value: W/"8f-xW3klGNDOd0lmFT8Q4LlQhMcVqU"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:37 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"id":"15","restaurantId":1,"customerId":1,"customerName":"Abebe Kebede","area":"Bole","status":"pending","dishes":[],"totalPriceSantim":25000}'
+tests:
+  - name: Create order returns 201
+    status: passed
+  - name: Created order has an ID
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: c7846a24-294f-454d-a2ca-f3206ae6098b
+protocol: http
+item:
+  id: ea5008c81cc6ee27558578db
+  name: Submit Support Message
+  folders:
+    - 05 Async
+  fullName: 05 Async / Submit Support Message
+  parent:
+    id: e7277c9b940cc120285083e2
+    name: 05 Async
+    folders:
+      - 05 Async
+request:
+  method: POST
+  url: http://localhost:3000/api/v1/support-messages
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 82bad1cf-cdc9-4553-91e0-0a3d2bc3c48f
+      system: true
+    - key: Content-Type
+      value: application/json
+      system: true
+    - key: Content-Length
+      value: '130'
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: json
+    content: "{\r\n  \"message\": \"My food delivery is taking longer than expected.\",\r\n  \"customerName\": \"Abebe Kebede\",\r\n  \"phone\": \"0912345678\"\r\n}"
+response:
+  id: null
+  code: 201
+  status: Created
+  responseTime: 15.72399999999925
+  responseSize: 160
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: 11f1b121-0e7c-4e14-846a-5a1f9d917c9b
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '717'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '160'
+    - key: ETag
+      value: W/"a0-NV3eg4E5YdznruPkRs3CvcA5S/E"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:38 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"id":"4234bfa0-8533-4643-aae1-e755b432e41d","message":"My food delivery is taking longer than expected.","category":"OTHER","urgency":"LOW","status":"PENDING"}'
+tests:
+  - name: Support message created successfully
+    status: passed
+  - name: Support message has an ID
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 551c8e2d-bab2-43c8-8e07-f43549257dc3
+protocol: http
+item:
+  id: 2bfcb0ef8a2ed0bafae787b3
+  name: Check Support Message Status
+  folders:
+    - 05 Async
+  fullName: 05 Async / Check Support Message Status
+  parent:
+    id: e7277c9b940cc120285083e2
+    name: 05 Async
+    folders:
+      - 05 Async
+request:
+  method: GET
+  url: http://localhost:3000/api/v1/support-messages/4234bfa0-8533-4643-aae1-e755b432e41d
+  headers:
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: 8cdb723e-7e47-44a7-afd0-20a0d819bc15
+      system: true
+    - key: Host
+      value: localhost:3000
+      system: true
+    - key: User-Agent
+      value: PostmanRuntime/2.18.0
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY3VzdG9tZXJAYWRkaXNlYXRzLmNvbSIsInJvbGVzIjpbImN1c3RvbWVyIl0sImlhdCI6MTc5Njk4MTczNywiZXhwIjoxNzk2OTgyNjM3fQ.bW7cHG1ftG1PeC_6h1rMavFQx0j-mUYXJYIUu3GDjPs
+      system: true
+  body:
+    type: none
+response:
+  id: null
+  code: 200
+  status: OK
+  responseTime: 8.6212000000005
+  responseSize: 165
+  headers:
+    - key: Content-Security-Policy
+      value: 'default-src ''self'';base-uri ''self'';font-src ''self'' https: data:;form-action ''self'';frame-ancestors ''self'';img-src ''self'' data:;object-src ''none'';script-src ''self'';script-src-attr ''none'';style-src ''self'' https: ''unsafe-inline'';upgrade-insecure-requests'
+    - key: Cross-Origin-Opener-Policy
+      value: same-origin
+    - key: Cross-Origin-Resource-Policy
+      value: same-origin
+    - key: Origin-Agent-Cluster
+      value: '?1'
+    - key: Referrer-Policy
+      value: no-referrer
+    - key: Strict-Transport-Security
+      value: max-age=31536000; includeSubDomains
+    - key: X-Content-Type-Options
+      value: nosniff
+    - key: X-DNS-Prefetch-Control
+      value: 'off'
+    - key: X-Download-Options
+      value: noopen
+    - key: X-Frame-Options
+      value: SAMEORIGIN
+    - key: X-Permitted-Cross-Domain-Policies
+      value: none
+    - key: X-XSS-Protection
+      value: '0'
+    - key: Vary
+      value: Origin
+    - key: Access-Control-Allow-Credentials
+      value: 'true'
+    - key: x-request-id
+      value: cfd5bda2-fdde-4ee2-88bb-7fda148b659f
+    - key: X-RateLimit-Limit
+      value: '300'
+    - key: X-RateLimit-Remaining
+      value: '299'
+    - key: X-RateLimit-Reset
+      value: '60'
+    - key: X-RateLimit-Limit-strict
+      value: '5'
+    - key: X-RateLimit-Remaining-strict
+      value: '3'
+    - key: X-RateLimit-Reset-strict
+      value: '717'
+    - key: Content-Type
+      value: application/json; charset=utf-8
+    - key: Content-Length
+      value: '165'
+    - key: ETag
+      value: W/"a5-8PrJ9EwQ7GpooIwN5bVQgCOnuVU"
+    - key: Date
+      value: Fri, 11 Dec 2026 09:35:38 GMT
+    - key: Connection
+      value: keep-alive
+    - key: Keep-Alive
+      value: timeout=5
+  body: '{"id":"4234bfa0-8533-4643-aae1-e755b432e41d","message":"My food delivery is taking longer than expected.","category":"DELIVERY","urgency":"LOW","status":"COMPLETED"}'
+tests:
+  - name: Support status request returns 200
+    status: passed
+  - name: Support message processing completed
+    status: passed
+errors: []
