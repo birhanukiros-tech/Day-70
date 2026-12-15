@@ -32,10 +32,11 @@ describe('OrderService - Day 72 order creation', () => {
   } satisfies OrderRepository;
 
   const dishRepository = {
-    byId: vi.fn((id: number) => dishes.find((dish) => dish.id === id)),
-    all: vi.fn(() => dishes),
-    create: vi.fn(),
-  } satisfies DishRepository;
+  byId: vi.fn((id: number) => dishes.find((dish) => dish.id === id)),
+  all: vi.fn(() => dishes),
+  create: vi.fn((dish) => dish),
+  update: vi.fn((dish) => dish),
+} satisfies DishRepository;
 
   const logger = {
     setContext: vi.fn(),
