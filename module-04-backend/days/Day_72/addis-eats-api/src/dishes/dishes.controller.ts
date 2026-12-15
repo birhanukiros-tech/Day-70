@@ -10,7 +10,10 @@ import {
   NotFoundException,
   BadRequestException,
   Res,
+  Patch,
+  UseGuards,
 } from '@nestjs/common';
+
 import {
   ApiOperation,
   ApiResponse,
@@ -21,31 +24,31 @@ import type { Response } from 'express';
 
 import { DishesService } from './dishes.service.js';
 import { CreateDishDto } from './create-dish.dto.js';
+import { UpdateDishDto } from './update-dish.dto.js';
 import { FindDishesQuery } from './find-dishes-query.dto.js';
 import type { Dish } from './dish.types.js';
+
 import { Public } from '../common/decorators/public.decorator.js';
+import { DishPolicyGuard } from '../common/guards/dish-policy.guard.js';
+import { CheckDishPolicy } from '../common/decorators/check-dish-policy.decorator.js';
 
 @ApiTags('Dishes')
-
-@Public()
 @Controller('dishes')
 export class DishesController {
   constructor(private readonly dishesService: DishesService) {}
 
+  @Public()
   @Get()
   @ApiOperation({ summary: 'List dishes with filtering and pagination' })
   @ApiResponse({ status: 200, description: 'Dishes retrieved successfully.' })
-  @ApiResponse({ status: 400, description: 'Invalid query parameters.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
   findAll(@Query() query: FindDishesQuery) {
     return this.dishesService.findAll(query);
   }
 
+  @Public()
   @Get(':id')
   @ApiOperation({ summary: 'Get a dish by ID' })
   @ApiResponse({ status: 200, description: 'Dish retrieved successfully.' })
-  @ApiResponse({ status: 400, description: 'Invalid dish ID.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
   @ApiResponse({ status: 404, description: 'Dish not found.' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     const dish = this.dishesService.findOne(id);
@@ -57,11 +60,10 @@ export class DishesController {
     return dish;
   }
 
+  @Public()
   @Post()
   @ApiOperation({ summary: 'Create a new dish' })
   @ApiResponse({ status: 201, description: 'Dish created successfully.' })
-  @ApiResponse({ status: 400, description: 'Invalid dish data or restaurant reference.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
   create(
     @Body() dto: CreateDishDto,
     @Res({ passthrough: true }) response: Response,
@@ -91,6 +93,19 @@ export class DishesController {
       throw error;
     }
   }
+
+  @Patch(':id')
+  @UseGuards(DishPolicyGuard)
+  @CheckDishPolicy()
+  @ApiOperation({ summary: 'Update a dish' })
+  @ApiResponse({ status: 200, description: 'Dish updated successfully.' })
+  @ApiResponse({ status: 404, description: 'Dish not found or unauthorized.' })
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateDishDto,
+  ) {
+    return this.dishesService.update(id, dto);
+  }
 }
 
 @ApiTags('Restaurant Dishes')
@@ -102,8 +117,6 @@ export class RestaurantDishesController {
   @Get(':id/dishes')
   @ApiOperation({ summary: 'List dishes belonging to a restaurant' })
   @ApiResponse({ status: 200, description: 'Restaurant dishes retrieved successfully.' })
-  @ApiResponse({ status: 400, description: 'Invalid restaurant ID or query parameters.' })
-  @ApiResponse({ status: 401, description: 'Missing or invalid API key.' })
   @ApiResponse({ status: 404, description: 'Restaurant not found.' })
   findByRestaurant(
     @Param('id', ParseIntPipe) id: number,
