@@ -1,0 +1,129 @@
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BadRequestException } from '@nestjs/common';
+
+import { OrderService } from './order.service.js';
+import type { Order } from './order.types.js';
+import type { OrderRepository } from './order.repository.js';
+import type { DishRepository } from '../dishes/dish.repository.js';
+import type { PinoLogger } from 'nestjs-pino';
+import type { NotificationsService } from '../email/notifications.service.js';
+import type { EventEmitter2 } from '@nestjs/event-emitter';
+
+describe('OrderService - Day 72 order creation', () => {
+  let service: OrderService;
+  let createdOrder: Order | undefined;
+
+  const dishes = [
+    { id: 1, restaurantId: 1, name: 'Doro Wot', priceSantim: 35000 },
+    { id: 2, restaurantId: 1, name: 'Special Tibs', priceSantim: 42000 },
+    { id: 3, restaurantId: 2, name: 'Kitfo', priceSantim: 45000 },
+  ];
+
+  const orderRepository = {
+    byId: vi.fn(),
+    all: vi.fn(() => []),
+    create: vi.fn((order: Order) => {
+      createdOrder = order;
+      return order;
+    }),
+    update: vi.fn((order: Order) => order),
+    delete: vi.fn(() => true),
+  } satisfies OrderRepository;
+
+  const dishRepository = {
+    byId: vi.fn((id: number) => dishes.find((dish) => dish.id === id)),
+    all: vi.fn(() => dishes),
+    create: vi.fn(),
+  } satisfies DishRepository;
+
+  const logger = {
+    setContext: vi.fn(),
+    info: vi.fn(),
+  };
+
+  const notificationsService = {
+    orderPlaced: vi.fn().mockResolvedValue(undefined),
+  };
+
+  const eventEmitter = {
+    emit: vi.fn(),
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    createdOrder = undefined;
+
+    service = new OrderService(
+      orderRepository,
+      logger as unknown as PinoLogger,
+      notificationsService as unknown as NotificationsService,
+      eventEmitter as unknown as EventEmitter2,
+      dishRepository,
+    );
+  });
+
+  it('calculates the total from actual dish prices', () => {
+    const order = service.create(
+      {
+        customerName: 'Birhanu',
+        area: 'Bole',
+        restaurantId: 1,
+        dishIds: [1, 2],
+      },
+      10,
+    );
+
+    expect(order.totalPriceSantim).toBe(77000);
+    expect(order.dishes).toHaveLength(2);
+    expect(order.dishes[0].priceSantim).toBe(35000);
+    expect(order.dishes[1].priceSantim).toBe(42000);
+  });
+
+  it('rejects a dish that does not exist', () => {
+    expect(() =>
+      service.create(
+        {
+          customerName: 'Birhanu',
+          area: 'Bole',
+          restaurantId: 1,
+          dishIds: [999],
+        },
+        10,
+      ),
+    ).toThrow(BadRequestException);
+  });
+
+  it('rejects dishes from another restaurant', () => {
+    expect(() =>
+      service.create(
+        {
+          customerName: 'Birhanu',
+          area: 'Bole',
+          restaurantId: 1,
+          dishIds: [3],
+        },
+        10,
+      ),
+    ).toThrow(BadRequestException);
+  });
+
+  it('stores dish prices as an order-time snapshot', () => {
+    const order = service.create(
+      {
+        customerName: 'Birhanu',
+        area: 'Bole',
+        restaurantId: 1,
+        dishIds: [1],
+      },
+      10,
+    );
+
+    dishes[0].priceSantim = 50000;
+
+    expect(order.dishes[0].priceSantim).toBe(35000);
+    expect(createdOrder?.totalPriceSantim).toBe(35000);
+
+    dishes[0].priceSantim = 35000;
+  });
+});

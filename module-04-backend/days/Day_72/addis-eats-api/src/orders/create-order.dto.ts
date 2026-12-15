@@ -6,13 +6,12 @@ import {
   IsString,
   IsInt,
   Min,
+  IsArray,
+  ArrayNotEmpty,
 } from 'class-validator';
 
 import { AREAS } from './order.types.js';
-import {
-  IsSantimAmount,
-  IsTeleBirrNumber,
-} from '../common/validators/custom-validators.js';
+import { IsTeleBirrNumber } from '../common/validators/custom-validators.js';
 
 export class CreateOrderDto {
   @IsString()
@@ -26,8 +25,11 @@ export class CreateOrderDto {
   @Min(1)
   restaurantId!: number;
 
-  @IsSantimAmount()
-  totalSantim!: number;
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsInt({ each: true })
+  @Min(1, { each: true })
+  dishIds!: number[];
 
   @IsOptional()
   @IsString()

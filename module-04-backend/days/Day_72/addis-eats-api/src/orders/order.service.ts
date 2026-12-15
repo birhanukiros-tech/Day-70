@@ -1,15 +1,27 @@
 
-import { Inject, Injectable } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  BadRequestException,
+} from '@nestjs/common';
+
 import type { Area, Order, OrderStatus } from './order.types.js';
-import { OrderNotFoundError, InvalidTransitionError } from './order.errors.js';
+import {
+  OrderNotFoundError,
+  InvalidTransitionError,
+} from './order.errors.js';
+
 import type { OrderRepository } from './order.repository.js';
 import type { CreateOrderDto } from './create-order.dto.js';
 import type { FindOrdersQuery } from './find-orders-query.dto.js';
 import type { Page } from './page.js';
-import { PinoLogger } from 'nestjs-pino';
 import type { AuthUser } from '../common/policies/order.policy.js';
+import type { DishRepository } from '../dishes/dish.repository.js';
+
+import { PinoLogger } from 'nestjs-pino';
 import { NotificationsService } from '../email/notifications.service.js';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+
 import {
   ORDER_STATUS_EVENT,
   type OrderStatusEvent,
@@ -35,6 +47,8 @@ export class OrderService {
     private readonly logger: PinoLogger,
     private readonly notificationsService: NotificationsService,
     private readonly eventEmitter: EventEmitter2,
+    @Inject('DISH_REPOSITORY')
+    private readonly dishRepository: DishRepository,
   ) {
     this.logger.setContext(OrderService.name);
   }
@@ -165,6 +179,32 @@ export class OrderService {
   }
 
   create(dto: CreateOrderDto, customerId: number): Order {
+    const selectedDishes = dto.dishIds.map((dishId) => {
+      const dish = this.dishRepository.byId(dishId);
+
+      if (!dish) {
+        throw new BadRequestException(
+          `Dish ${dishId} does not exist`,
+        );
+      }
+
+      if (dish.restaurantId !== dto.restaurantId) {
+        throw new BadRequestException(
+          `Dish ${dishId} does not belong to restaurant ${dto.restaurantId}`,
+        );
+      }
+
+      return {
+        name: dish.name,
+        priceSantim: dish.priceSantim,
+      };
+    });
+
+    const totalPriceSantim = selectedDishes.reduce(
+      (total, dish) => total + dish.priceSantim,
+      0,
+    );
+
     const orders = this.repository.all();
 
     const nextId =
@@ -180,11 +220,11 @@ export class OrderService {
       customerName: dto.customerName,
       area: dto.area,
       status: 'pending',
-      dishes: [],
+      dishes: selectedDishes,
       ...(dto.teleBirrPhone
         ? { teleBirrPhone: dto.teleBirrPhone }
         : {}),
-      totalPriceSantim: dto.totalSantim,
+      totalPriceSantim,
     };
 
     const createdOrder = this.repository.create(order);
@@ -198,7 +238,9 @@ export class OrderService {
       },
       'Order created',
     );
+
     void this.notificationsService.orderPlaced(createdOrder);
+
     return createdOrder;
   }
 
@@ -225,17 +267,17 @@ export class OrderService {
       status,
     };
 
-   const savedOrder = this.repository.update(updatedOrder);
+    const savedOrder = this.repository.update(updatedOrder);
 
-const event: OrderStatusEvent = {
-  orderId: savedOrder.id,
-  status: savedOrder.status,
-  at: new Date().toISOString(),
-};
+    const event: OrderStatusEvent = {
+      orderId: savedOrder.id,
+      status: savedOrder.status,
+      at: new Date().toISOString(),
+    };
 
-this.eventEmitter.emit(ORDER_STATUS_EVENT, event);
+    this.eventEmitter.emit(ORDER_STATUS_EVENT, event);
 
-return savedOrder;
+    return savedOrder;
   }
 
   remove(id: number): void {
