@@ -4,6 +4,7 @@ export interface DishRepository {
     byId(id: number): Dish | undefined;
     all(): Dish[];
     create(dish: Dish): Dish;
+    update(dish: Dish): Dish;
 }
 
 export class InMemoryDishRepository implements DishRepository {
@@ -27,4 +28,8 @@ export class InMemoryDishRepository implements DishRepository {
         this.dishes.set(dish.id, dish);
         return dish;
     }
+    update(dish: Dish): Dish {
+    this.dishes.set(dish.id, dish);
+    return dish;
+}
 }
