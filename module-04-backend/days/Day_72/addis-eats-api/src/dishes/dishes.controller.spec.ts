@@ -1,6 +1,9 @@
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { DishesController } from './dishes.controller.js';
 import { DishesService } from './dishes.service.js';
+import { DishPolicy } from '../common/policies/dish.policy.js';
+import { DishPolicyGuard } from '../common/guards/dish-policy.guard.js';
 
 describe('DishesController', () => {
   let controller: DishesController;
@@ -16,7 +19,13 @@ describe('DishesController', () => {
             findOne: vi.fn(),
             findByRestaurant: vi.fn(),
             create: vi.fn(),
+            update: vi.fn(),
           },
+        },
+        DishPolicy,
+        {
+          provide: DishPolicyGuard,
+          useValue: { canActivate: vi.fn(() => true) },
         },
       ],
     }).compile();
