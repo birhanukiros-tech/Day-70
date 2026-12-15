@@ -1,0 +1,433 @@
+﻿{
+  "name": "Addis Eats API ΓÇö Regression Tests",
+  "description": "REST API for Addis Eats, a food delivery platform serving Addis Ababa.",
+  "$kind": "collection",
+  "variables": [
+    {
+      "key": "baseUrl",
+      "value": "/"
+    }
+  ],
+  "auth": [
+    {
+      "id": "619a5c82-62d4-4949-a2d5-66b79487ef66",
+      "name": "Bearer Token",
+      "rules": [
+        {
+          "key": "url",
+          "value": "localhost:3000/*"
+        }
+      ],
+      "credentials": [
+        {
+          "key": "token",
+          "value": "{{customerAccessToken}}"
+        }
+      ],
+      "type": "bearer"
+    }
+  ],
+  "items": [
+    {
+      "name": "00 Setup",
+      "$kind": "collection",
+      "auth": [
+        {
+          "id": "d70024f3-b6dd-4dc6-8d2f-cc61faa197d3",
+          "name": "No Auth",
+          "type": "noauth"
+        }
+      ],
+      "items": [
+        {
+          "name": "Staff Login",
+          "description": "",
+          "url": "{{baseUrl}}/auth/login",
+          "method": "POST",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"email\": \"staff@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
+            "$type": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"password\": {\n      \"type\": \"string\",\n      \"minLength\": 8\n    }\n  },\n  \"required\": [\n    \"email\",\n    \"password\"\n  ]\n}"
+          },
+          "auth": {
+            "credentials": [
+              {
+                "key": "id",
+                "value": "619a5c82-62d4-4949-a2d5-66b79487ef66"
+              }
+            ],
+            "type": "inherit"
+          },
+          "$kind": "http-request",
+          "examples": [],
+          "settings": {},
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "const response = pm.response.json();\r\n\r\npm.test(\"Staff login successful\", () => {\r\n    pm.response.to.have.status(201);\r\n    pm.expect(response.accessToken).to.be.a(\"string\");\r\n    pm.expect(response.refreshToken).to.be.a(\"string\");\r\n});\r\n\r\npm.environment.set(\"staffAccessToken\", response.accessToken);\r\npm.environment.set(\"staffRefreshToken\", response.refreshToken);",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Customer Login",
+          "description": "",
+          "url": "{{baseUrl}}/auth/login",
+          "method": "POST",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
+            "$type": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"password\": {\n      \"type\": \"string\",\n      \"minLength\": 8\n    }\n  },\n  \"required\": [\n    \"email\",\n    \"password\"\n  ]\n}"
+          },
+          "$kind": "http-request",
+          "settings": {},
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "const response = pm.response.json();\r\n\r\npm.test(\"Customer login successful\", () => {\r\n    pm.response.to.have.status(201);\r\n    pm.expect(response.accessToken).to.be.a(\"string\");\r\n    pm.expect(response.refreshToken).to.be.a(\"string\");\r\n});\r\n\r\npm.environment.set(\"customerAccessToken\", response.accessToken);\r\npm.environment.set(\"customerRefreshToken\", response.refreshToken);",
+              "language": "text/javascript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 Customer Token",
+      "$kind": "collection",
+      "auth": [
+        {
+          "id": "6093bde4-1394-42ac-b4a8-d32826a2fc8a",
+          "name": "Bearer Token",
+          "credentials": [
+            {
+              "key": "token",
+              "value": "{{customerAccessToken}}"
+            }
+          ],
+          "type": "bearer"
+        }
+      ],
+      "items": [
+        {
+          "name": "List Restaurants",
+          "url": "{{baseUrl}}/restaurants",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Restaurants endpoint returns 200\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Restaurants response is an object\", () => {\r\n    pm.expect(pm.response.json()).to.be.an(\"object\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Filter Restaurants by Area",
+          "url": "{{baseUrl}}/restaurants?area=Bole",
+          "method": "GET",
+          "queryParams": [
+            {
+              "key": "area",
+              "value": "Bole"
+            }
+          ],
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 200 OK\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Shape: filtered restaurant list\", () => {\r\n    pm.expect(pm.response.json()).to.exist;\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Get Nonexistent Restaurant",
+          "url": "{{baseUrl}}/restaurants/9999",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 404 Not Found\", () => {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Shape: standard error response\", () => {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"statusCode\", 404);\r\n    pm.expect(body).to.have.property(\"requestId\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "List All Dishes",
+          "url": "{{baseUrl}}/dishes",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 200 OK\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Shape: paginated dishes\", () => {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"items\");\r\n    pm.expect(body.items).to.be.an(\"array\");\r\n    pm.expect(body).to.have.property(\"total\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Create Order",
+          "url": "{{baseUrl}}/orders",
+          "method": "POST",
+          "body": {
+            "type": "json",
+            "content": "{\r\n  \"customerName\": \"Abebe Kebede\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"totalSantim\": 25000\r\n}"
+          },
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "const response = pm.response.json();\r\n\r\npm.test(\"Status: 201 Created\", () => {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Shape: created order\", () => {\r\n    pm.expect(response).to.have.property(\"id\");\r\n    pm.expect(response).to.have.property(\"status\", \"pending\");\r\n});\r\n\r\npm.environment.set(\"orderId\", response.id);",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "List Orders",
+          "url": "{{baseUrl}}/orders",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 200 OK\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Shape: order list\", () => {\r\n    pm.expect(pm.response.json()).to.exist;\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Get Oredr by ID",
+          "url": "{{baseUrl}}/orders/13",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 200 OK\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Shape: order details\", () => {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"id\");\r\n    pm.expect(body).to.have.property(\"status\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Get Restaurant by Id",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Get Dish by ID",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "List Restaurant Dishes",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Cancel Order",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Refresh Customer Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        }
+      ]
+    },
+    {
+      "name": "02 Staff Token",
+      "$kind": "collection",
+      "auth": [
+        {
+          "id": "2c9244b2-fd38-4edf-a19c-b9f5bc76d243",
+          "name": "Bearer Token",
+          "credentials": [
+            {
+              "key": "token",
+              "value": "{{staffAccessToken}}"
+            }
+          ],
+          "type": "bearer"
+        }
+      ],
+      "items": [
+        {
+          "name": "Update Order Status",
+          "url": "{{baseUrl}}/orders/13/status",
+          "method": "PATCH",
+          "body": {
+            "type": "json",
+            "content": "{\r\n  \"status\": \"preparing\"\r\n}"
+          },
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 200 OK\", () => {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Shape: updated order\", () => {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"id\");\r\n    pm.expect(body).to.have.property(\"status\", \"preparing\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "List Resturant Orders",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Create Resturant",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Create Dish",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Delete Order",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Upload Restaurant Image",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        }
+      ]
+    },
+    {
+      "name": "03 Invalid Token",
+      "$kind": "collection",
+      "auth": [
+        {
+          "id": "d2fb78a5-0f8e-4546-97d7-05ed674d80d4",
+          "name": "No Auth",
+          "type": "noauth"
+        }
+      ],
+      "items": [
+        {
+          "name": "Access With Invalid Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Invalid Bearer Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        }
+      ]
+    },
+    {
+      "name": "04 No Token",
+      "$kind": "collection",
+      "items": [
+        {
+          "name": "Access Without Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Missing Bearer Token",
+          "url": "{{baseUrl}}/users/me",
+          "method": "GET",
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 401 Unauthorized\", () => {\r\n    pm.response.to.have.status(401);\r\n});\r\n\r\npm.test(\"Shape: unauthorized error\", () => {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"statusCode\", 401);\r\n    pm.expect(body).to.have.property(\"requestId\");\r\n});",
+              "language": "text/javascript"
+            }
+          ]
+        },
+        {
+          "name": "Register New User",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Aceess User Profile Without Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Access Order without Token",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        }
+      ]
+    },
+    {
+      "name": "05 Async",
+      "$kind": "collection",
+      "auth": [
+        {
+          "id": "fcb631aa-efa1-4c54-9e7e-f0b95fbb6314",
+          "name": "No Auth",
+          "type": "noauth"
+        }
+      ],
+      "items": [
+        {
+          "name": "Submit Support Message",
+          "url": "",
+          "method": "GET",
+          "$kind": "http-request"
+        },
+        {
+          "name": "Check Support Message Status",
+          "url": "{{baseUrl}}/support-messages",
+          "method": "GET",
+          "body": {
+            "type": "json",
+            "content": "{\r\n  \"message\": \"My food delivery is taking longer than expected.\",\r\n  \"customerName\": \"Abebe Kebede\",\r\n  \"phone\": \"0912345678\"\r\n}"
+          },
+          "$kind": "http-request",
+          "scripts": [
+            {
+              "type": "afterResponse",
+              "code": "pm.test(\"Status: 201 Created\", () => {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\nconst data = pm.response.json();\r\n\r\npm.test(\"Shape: support message created\", () => {\r\n    pm.expect(data).to.have.property(\"id\");\r\n});\r\n\r\npm.environment.set(\"supportMessageId\", data.id);\r\npm.environment.set(\"supportPollCount\", \"0\");",
+              "language": "text/javascript"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
