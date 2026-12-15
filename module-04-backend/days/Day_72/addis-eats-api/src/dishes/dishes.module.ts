@@ -11,6 +11,8 @@ import {
 import { SEED_DISHES } from './seed-dishes.js';
 import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 import type { RestaurantRepository } from '../restaurants/restaurant.repository.js';
+import { DishPolicy } from '../common/policies/dish.policy.js';
+import { DishPolicyGuard } from '../common/guards/dish-policy.guard.js';
 
 @Module({
     imports: [RestaurantsModule],
@@ -19,6 +21,8 @@ import type { RestaurantRepository } from '../restaurants/restaurant.repository.
         RestaurantDishesController,
     ],
     providers: [
+        DishPolicy,
+        DishPolicyGuard,
         {
             provide: 'DISH_REPOSITORY',
             useFactory: () => new InMemoryDishRepository(SEED_DISHES),
