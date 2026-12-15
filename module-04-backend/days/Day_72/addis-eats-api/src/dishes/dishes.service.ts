@@ -1,11 +1,13 @@
 import { NotFoundException } from '@nestjs/common';
 
+
 import type { Dish } from './dish.types.js';
 import type { DishRepository } from './dish.repository.js';
 import type { RestaurantRepository } from '../restaurants/restaurant.repository.js';
 import type { FindDishesQuery } from './find-dishes-query.dto.js';
 import type { Page } from '../orders/page.js';
 
+import type { UpdateDishDto } from './update-dish.dto.js';
 export class DishesService {
     constructor(
         private readonly dishRepository: DishRepository,
@@ -150,4 +152,20 @@ export class DishesService {
 
         return this.dishRepository.create(dish);
     }
+    update(id: number, dto: UpdateDishDto): Dish {
+    const existingDish = this.dishRepository.byId(id);
+
+    if (!existingDish) {
+        throw new NotFoundException(
+            `Dish with ID ${id} was not found.`,
+        );
+    }
+
+    const updatedDish: Dish = {
+        ...existingDish,
+        ...dto,
+    };
+
+    return this.dishRepository.update(updatedDish);
+}
 }
