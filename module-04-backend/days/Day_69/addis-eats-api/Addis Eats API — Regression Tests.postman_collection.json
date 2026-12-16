@@ -2982,6 +2982,63 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "pm.test(\"Login returns 201\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const data = pm.response.json();",
+                  "",
+                  "pm.test(\"Access token exists\", () => {",
+                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerAccessToken\", data.accessToken);",
+                  "});",
+                  "",
+                  "pm.test(\"Refresh token exists\", () => {",
+                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerRefreshToken\", data.refreshToken);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Staff Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
                   "pm.test(\"Staff login returns 201\", () => {",
                   "    pm.response.to.have.status(201);",
                   "});",
@@ -3012,63 +3069,6 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"staff@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Staff Login",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Login returns 201\", () => {",
-                  "    pm.response.to.have.status(201);",
-                  "});",
-                  "",
-                  "pm.test(\"Access token exists\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerAccessToken\", data.accessToken);",
-                  "});",
-                  "",
-                  "pm.test(\"Refresh token exists\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerRefreshToken\", data.refreshToken);",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3237,7 +3237,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"totalSantim\": 25000,\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
+              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"dishIds\": [1, 2],\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3442,17 +3442,6 @@
                 "orders",
                 "13"
               ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "New Request",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": ""
             }
           },
           "response": []
