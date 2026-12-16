@@ -92,13 +92,14 @@ All routes use the `/api/v1` prefix. Auth means the actual access rule in the cu
 | /restaurants/:id | GET | Public | 200 RestaurantDto | 404 |
 | /restaurants | POST | Public | 201 RestaurantDto | 400 |
 | /restaurants/:id/image | POST | Restaurant or staff | 201 | 401, 403, 404, 413 |
-| /restaurants/:id/orders | GET | Public | 200 Order list | 404 |
-| /restaurants/:id/dishes | GET | Public | 200 Dish list | 404 |
-| /dishes | GET | Public | 200 Dish array | — |
+| /restaurants/:id/orders | GET | Public | 200 Page<Order> | 404 |
+| /restaurants/:id/dishes | GET | Public | 200 Page<Dish> | 404 |
+| /dishes | GET | Public | 200 Page<Dish> | — |
 | /dishes/:id | GET | Public | 200 DishDto | 404 |
 | /dishes | POST | Public | 201 DishDto | 400 |
+| /dishes/:id | PATCH | DishPolicy | 200 DishDto | 401, 403, 404 |
 | /dishes/:id/image | POST | Restaurant or staff | 201 | 401, 403, 404, 413 |
-| /orders | GET | Bearer token | 200 Order page | 401 |
+| /orders | GET | Bearer token | 200 Page<Order> | 401 |
 | /orders | POST | Customer role | 201 OrderDto | 400, 401, 403, 409 |
 | /orders/:id | GET | OrderPolicy.read | 200 OrderDto | 401, 404 |
 | /orders/:id/cancel | PATCH | OrderPolicy.cancel | 200 OrderDto | 401, 404, 409 |
@@ -197,16 +198,16 @@ OrdersModule depends on AuthModule, RestaurantsModule, and EmailModule. EmailMod
 
 ## 7. Known Divergences
 
-These are differences between the documented target and the current code. They are recorded for the Day 72–74 implementation plan, not silently corrected in this design document.
+These are differences between the documented target and the current code. Completed items are marked Done.
 
 | # | Intended design | Current code | Planned day |
 |---|---|---|---|
 | 1 | Each order has OrderLine records with quantity and unitPriceSantim. | Order currently stores dishes in an embedded array without a separate OrderLine entity. | Day 72 |
-| 2 | The server calculates the order total from its lines. | Order creation currently accepts the supplied totalSantim instead of deriving it from saved line snapshots. | Day 72 |
-| 3 | The documented status machine has six transitions. | Current code also includes READY and additional transitions around that state. | Day 72 |
-| 4 | Every collection endpoint returns a paginated Page response. | GET /dishes currently returns a bare array. | Day 72 |
-| 5 | Dishes can be edited through an update endpoint. | No PATCH /dishes/:id route currently exists. | Day 73 |
+| 2 | The server calculates the order total from its lines. | Order creation calculates the total from actual dish prices and stores order-time price snapshots. | Day 72 — Done |
+| 3 | The documented status machine is enforced by one transition map. | TRANSITIONS defines the allowed transitions, and tests cover all 36 pairs in the six-status workflow. | Day 72 — Done |
+| 4 | Every collection endpoint returns a paginated Page response. | All collection routes return Page responses. | Day 72 — Done |
+| 5 | Dishes can be edited through an update endpoint. | PATCH /dishes/:id is protected by DishPolicy. | Day 72 — Done |
 | 6 | Order cancellation is governed by the order ownership policy. | DELETE /orders/:id is currently restricted to the staff role. | Day 73 |
 | 7 | A support message is linked to the user who sent it. | SupportMessageRecord currently has no userId field. | Day 74 |
 
-The divergences above are a prioritized plan for the next capstone days. The document describes the current system honestly and separates it from the intended relational design.
+The remaining divergences are planned for the next capstone days. The document describes the current system honestly and separates it from the intended relational design.

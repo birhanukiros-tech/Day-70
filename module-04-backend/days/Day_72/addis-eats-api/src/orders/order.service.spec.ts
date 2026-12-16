@@ -129,6 +129,7 @@ describe('OrderService - Day 72 order creation', () => {
     });
 });
 
+
 describe('Order status transitions - Day 72', () => {
     const statuses: OrderStatus[] = [
         'pending',
@@ -140,17 +141,47 @@ describe('Order status transitions - Day 72', () => {
     ];
 
     const statusPairs = statuses.flatMap((from) =>
-        statuses.map((to) => ({
-            from,
-            to,
-            allowed: TRANSITIONS[from].includes(to),
-        })),
+        statuses.map((to) => ({ from, to })),
     );
 
     it.each(statusPairs)(
-        '$from -> $to is $allowed',
-        ({ from, to, allowed }) => {
-            expect(TRANSITIONS[from].includes(to)).toBe(allowed);
+        '$from -> $to is enforced by OrderService',
+        ({ from, to }) => {
+            const order: Order = {
+                id: '1',
+                restaurantId: 1,
+                customerId: 10,
+                customerName: 'Test Customer',
+                area: 'Bole',
+                status: from,
+                dishes: [{ name: 'Doro Wot', priceSantim: 35000 }],
+                totalPriceSantim: 35000,
+            };
+
+            const repository = {
+                byId: vi.fn().mockReturnValue(order),
+                update: vi.fn((updated: Order) => updated),
+            };
+
+            const service = new OrderService(
+                repository as unknown as OrderRepository,
+                { setContext: vi.fn(), info: vi.fn() } as unknown as PinoLogger,
+                { orderPlaced: vi.fn() } as unknown as NotificationsService,
+                { emit: vi.fn() } as unknown as EventEmitter2,
+                {} as DishRepository,
+            );
+
+            const allowed = TRANSITIONS[from].includes(to);
+
+            if (allowed) {
+                const result = service.updateStatus(1, to);
+
+                expect(result.status).toBe(to);
+                expect(repository.update).toHaveBeenCalled();
+            } else {
+                expect(() => service.updateStatus(1, to)).toThrow();
+                expect(repository.update).not.toHaveBeenCalled();
+            }
         },
     );
 
