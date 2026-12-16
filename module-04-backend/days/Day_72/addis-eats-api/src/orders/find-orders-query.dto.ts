@@ -20,7 +20,14 @@ export class FindOrdersQuery {
     )
     @IsArray()
     @IsIn(
-        ['pending', 'preparing', 'ready', 'delivered', 'cancelled'],
+        [
+            'pending',
+            'preparing',
+            'ready',
+            'on_the_way',
+            'delivered',
+            'cancelled',
+        ],
         { each: true },
     )
     status?: OrderStatus[];
