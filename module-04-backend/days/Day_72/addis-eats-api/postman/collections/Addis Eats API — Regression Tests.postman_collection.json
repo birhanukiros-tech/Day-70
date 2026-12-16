@@ -1,11 +1,11 @@
 {
   "info": {
-    "_postman_id": "0e12f42c-77ca-402a-b872-d9cbed355ebb",
+    "_postman_id": "fa6c61f2-887e-44d4-a5b8-90b629aae5e1",
     "name": "Addis Eats API — Regression Tests",
     "description": "REST API for Addis Eats, a food delivery platform serving Addis Ababa.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60452939",
-    "_collection_link": "https://go.postman.co/collection/60452939-0e12f42c-77ca-402a-b872-d9cbed355ebb?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/60452939-fa6c61f2-887e-44d4-a5b8-90b629aae5e1?source=collection_link"
   },
   "item": [
     {
@@ -318,7 +318,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -435,7 +435,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Invalid restaurant ID or query parameters.",
@@ -487,7 +487,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Missing or invalid API key.",
@@ -539,7 +539,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Restaurant not found.",
@@ -591,7 +591,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -700,7 +700,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Invalid restaurant ID or query parameters.",
@@ -752,7 +752,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Missing or invalid API key.",
@@ -804,7 +804,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     },
                     {
                       "name": "Restaurant not found.",
@@ -856,7 +856,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -912,7 +912,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Invalid restaurant ID.",
@@ -941,7 +941,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Missing or invalid API key.",
@@ -970,7 +970,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Restaurant not found.",
@@ -999,7 +999,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -1097,7 +1097,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Invalid query parameters.",
@@ -1141,7 +1141,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Missing or access token.",
@@ -1185,7 +1185,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         },
@@ -1255,7 +1255,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Invalid restaurant data.",
@@ -1292,7 +1292,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Missing or invalid API key.",
@@ -1329,7 +1329,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         }
@@ -1396,7 +1396,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -1452,7 +1452,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Invalid dish ID.",
@@ -1481,7 +1481,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Missing or invalid API key.",
@@ -1510,7 +1510,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Dish not found.",
@@ -1539,7 +1539,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -1629,7 +1629,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Invalid query parameters.",
@@ -1673,7 +1673,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Missing or invalid API key.",
@@ -1717,7 +1717,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         },
@@ -1787,7 +1787,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Invalid dish data or restaurant reference.",
@@ -1824,7 +1824,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Missing or invalid API key.",
@@ -1861,7 +1861,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         }
@@ -1944,7 +1944,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -2021,7 +2021,7 @@
                       "_postman_previewlanguage": "text",
                       "header": [],
                       "cookie": [],
-                      "body": null
+                      "body": ""
                     }
                   ]
                 }
@@ -2091,7 +2091,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Order not found.",
@@ -2125,7 +2125,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             },
@@ -2195,7 +2195,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 },
                 {
                   "name": "Staff role required.",
@@ -2230,7 +2230,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2344,7 +2344,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         },
@@ -2429,7 +2429,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             },
             {
               "name": "Invalid order data.",
@@ -2471,7 +2471,7 @@
               "_postman_previewlanguage": "text",
               "header": [],
               "cookie": [],
-              "body": null
+              "body": ""
             }
           ]
         }
@@ -2551,7 +2551,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2628,7 +2628,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2675,7 +2675,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2738,7 +2738,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2801,7 +2801,7 @@
                   "_postman_previewlanguage": "text",
                   "header": [],
                   "cookie": [],
-                  "body": null
+                  "body": ""
                 }
               ]
             }
@@ -2982,20 +2982,20 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Staff login returns 201\", () => {",
+                  "pm.test(\"Login returns 201\", () => {",
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "var CustomerLoginResponseData = pm.response.json();",
                   "",
-                  "pm.test(\"Staff access token exists\", () => {",
-                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"staffAccessToken\", data.accessToken);",
+                  "pm.test(\"Access token exists\", () => {",
+                  "    pm.expect(CustomerLoginResponseData.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerAccessToken\", CustomerLoginResponseData.accessToken);",
                   "});",
                   "",
-                  "pm.test(\"Staff refresh token exists\", () => {",
-                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"staffRefreshToken\", data.refreshToken);",
+                  "pm.test(\"Refresh token exists\", () => {",
+                  "    pm.expect(CustomerLoginResponseData.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerRefreshToken\", CustomerLoginResponseData.refreshToken);",
                   "});"
                 ]
               }
@@ -3011,7 +3011,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"staff@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
+              "raw": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3039,20 +3039,20 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Login returns 201\", () => {",
+                  "pm.test(\"Staff login returns 201\", () => {",
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "pm.test(\"Access token exists\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerAccessToken\", data.accessToken);",
+                  "var StaffLoginResponseData = pm.response.json();",
+                  "",
+                  "pm.test(\"Staff access token exists\", () => {",
+                  "    pm.expect(StaffLoginResponseData.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"staffAccessToken\", StaffLoginResponseData.accessToken);",
                   "});",
                   "",
-                  "pm.test(\"Refresh token exists\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerRefreshToken\", data.refreshToken);",
+                  "pm.test(\"Staff refresh token exists\", () => {",
+                  "    pm.expect(StaffLoginResponseData.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"staffRefreshToken\", StaffLoginResponseData.refreshToken);",
                   "});"
                 ]
               }
@@ -3068,7 +3068,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
+              "raw": "{\n  \"email\": \"staff@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3106,9 +3106,9 @@
                   "});",
                   "",
                   "pm.test(\"Returns user information\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data).to.be.an(\"object\");",
-                  "    pm.expect(data).to.have.property(\"email\");",
+                  "    var GetCurrentUserResponseData = pm.response.json();",
+                  "    pm.expect(GetCurrentUserResponseData).to.be.an(\"object\");",
+                  "    pm.expect(GetCurrentUserResponseData).to.have.property(\"email\");",
                   "});"
                 ]
               }
@@ -3157,7 +3157,7 @@
                   "});",
                   "",
                   "pm.test(\"Request ID is present\", () => {",
-                  "    pm.expect(pm.request.headers.get(\"x-request-id\")).to.be.ok;",
+                  "   pm.expect(pm.response.headers.get(\"x-request-id\")).to.be.ok;",
                   "});"
                 ]
               }
@@ -3212,7 +3212,14 @@
                   "",
                   "pm.test(\"Response is an object\", () => {",
                   "    pm.expect(pm.response.json()).to.be.an(\"object\");",
-                  "});"
+                  "});",
+                  "const orderData = pm.response.json();",
+                  "",
+                  "pm.test(\"Order ID exists\", () => {",
+                  "    pm.expect(orderData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.environment.set(\"customerOrderId\", String(orderData.id));"
                 ]
               }
             }
@@ -3237,7 +3244,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"totalSantim\": 25000,\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
+              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"dishIds\": [1, 2],\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3289,13 +3296,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/orders/13",
+              "raw": "{{baseUrl}}/orders/{{customerOrderId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "orders",
-                "13"
+                "{{customerOrderId}}"
               ]
             }
           },
@@ -3334,13 +3341,13 @@
             "method": "PATCH",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/orders/13/cancel",
+              "raw": "{{baseUrl}}/orders/{{customerOrderId}}/cancel",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "orders",
-                "13",
+                "{{customerOrderId}}",
                 "cancel"
               ]
             }
@@ -3445,17 +3452,6 @@
             }
           },
           "response": []
-        },
-        {
-          "name": "New Request",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": ""
-            }
-          },
-          "response": []
         }
       ]
     },
@@ -3475,9 +3471,9 @@
                   "});",
                   "",
                   "pm.test(\"Returns user information\", () => {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data).to.be.an(\"object\");",
-                  "    pm.expect(data).to.have.property(\"email\");",
+                  "    var GetCurrentUserStaffResponseData = pm.response.json();",
+                  "    pm.expect(GetCurrentUserStaffResponseData).to.be.an(\"object\");",
+                  "    pm.expect(GetCurrentUserStaffResponseData).to.have.property(\"email\");",
                   "});"
                 ]
               }
@@ -3494,22 +3490,8 @@
                 }
               ]
             },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"customer@addiseats.com\",\n  \"password\": \"Password123!\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "method": "GET",
+            "header": [],
             "url": {
               "raw": "{{baseUrl}}/auth/me",
               "host": [
@@ -3598,7 +3580,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{auth_secret_194n}}",
+                  "value": "{{staffAccessToken}}",
                   "type": "string"
                 }
               ]
@@ -3615,6 +3597,15 @@
                 "1",
                 "status"
               ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"preparing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
@@ -3635,6 +3626,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{staffAccessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -3719,10 +3720,27 @@
         {
           "name": "Get Order Details (Staff)",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{staffAccessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/orders/13",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "13"
+              ]
             }
           },
           "response": []
@@ -3880,10 +3898,27 @@
         {
           "name": "Reject Invalid Token on Order Deletion",
           "request": {
-            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid-token",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/orders/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
             }
           },
           "response": []
@@ -3934,7 +3969,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
             }
           },
           "response": []
@@ -3978,10 +4019,17 @@
         {
           "name": "Reject Order Deletion Without Token",
           "request": {
-            "method": "GET",
+            "method": "DELETE",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/orders/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
             }
           },
           "response": []
@@ -4166,11 +4214,69 @@
         },
         {
           "name": "Reject Repeated Failed Logins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Fourth login attempt is rejected\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "const loginRequest = {",
+                  "    url: pm.environment.get(\"baseUrl\") + \"/auth/login\",",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\" },",
+                  "    body: {",
+                  "        mode: \"raw\",",
+                  "        raw: JSON.stringify({",
+                  "            email: \"wrong@example.com\",",
+                  "            password: \"WrongPassword123!\"",
+                  "        })",
+                  "    }",
+                  "};",
+                  "",
+                  "pm.sendRequest(loginRequest, (error5, response5) => {",
+                  "    pm.test(\"Fifth attempt is allowed\", () => {",
+                  "        pm.expect(error5).to.equal(null);",
+                  "        pm.expect(response5 && response5.code).to.eql(401);",
+                  "    });",
+                  "",
+                  "    if (error5 || !response5 || response5.code !== 401) return;",
+                  "",
+                  "    pm.sendRequest(loginRequest, (error6, response6) => {",
+                  "        pm.test(\"Sixth attempt is rate-limited\", () => {",
+                  "            pm.expect(error6).to.equal(null);",
+                  "            pm.expect(response6 && response6.code).to.eql(429);",
+                  "        });",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"wrong@example.com\",\n  \"password\": \"WrongPassword123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
           },
           "response": []
@@ -4192,15 +4298,15 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "const data = pm.response.json();",
+                  "var SubmitSupportMessageResponseData = pm.response.json();",
                   "",
                   "pm.test(\"Support message ID exists\", () => {",
-                  "    pm.expect(data.id).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"supportMessageId\", data.id);",
+                  "    pm.expect(SubmitSupportMessageResponseData.id).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"supportMessageId\", SubmitSupportMessageResponseData.id);",
                   "});",
                   "",
                   "pm.test(\"Support message has a status\", () => {",
-                  "    pm.expect(data.status).to.be.oneOf([\"PENDING\", \"COMPLETED\"]);",
+                  "    pm.expect(SubmitSupportMessageResponseData.status).to.be.oneOf([\"PENDING\", \"COMPLETED\"]);",
                   "});"
                 ]
               }
@@ -4236,7 +4342,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/support-messages/{{supportMessageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "support-messages",
+                "{{supportMessageId}}"
+              ]
             }
           },
           "response": []
@@ -4247,7 +4360,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/support-messages/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "support-messages",
+                "999999"
+              ]
             }
           },
           "response": []
@@ -4261,16 +4381,13 @@
       "value": "/"
     },
     {
-      "key": "auth_secret_194n",
-      "secret": true
+      "key": "auth_secret_194n"
     },
     {
-      "key": "auth_secret_0hgt",
-      "secret": true
+      "key": "auth_secret_0hgt"
     },
     {
-      "key": "auth_secret_0ldc",
-      "secret": true
+      "key": "auth_secret_0ldc"
     }
   ]
 }
