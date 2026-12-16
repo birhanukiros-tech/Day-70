@@ -27,7 +27,7 @@ import {
   type OrderStatusEvent,
 } from '../../starter/events.js';
 
-const ALLOWED_TRANSITIONS: Record<
+export const TRANSITIONS: Record<
   OrderStatus,
   readonly OrderStatus[]
 > = {
@@ -256,7 +256,7 @@ export class OrderService {
 
   updateStatus(id: number, status: OrderStatus): Order {
     const order = this.find(id);
-    const allowed = ALLOWED_TRANSITIONS[order.status];
+    const allowed = TRANSITIONS[order.status];
 
     if (!allowed.includes(status)) {
       throw new InvalidTransitionError(order.status, status);
