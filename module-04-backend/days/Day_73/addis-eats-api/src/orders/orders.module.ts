@@ -1,4 +1,4 @@
-
+import { OrderStatusListener } from '../email/order-status.listener.js';
 import { Module } from '@nestjs/common';
 
 import { OrdersController } from './orders.controller.js';
@@ -35,6 +35,7 @@ import { WsAuthService } from '../../starter/gateway/ws-auth.js';
     OrderPolicyGuard,
     OrdersGateway,
     WsAuthService,
+     OrderStatusListener,
     {
       provide: 'ORDER_REPOSITORY',
       useFactory: () => new InMemoryOrderRepository(seedOrders),
