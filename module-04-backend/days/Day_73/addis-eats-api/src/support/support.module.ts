@@ -2,7 +2,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { BullModule, getQueueToken } from '@nestjs/bullmq';
-
+import { isTestEnvironment } from '../config/env.validation.js';
 import { SupportController } from './support.controller.js';
 import { SupportService } from './support.service.js';
 import { SupportProcessor } from './support.processor.js';
@@ -11,18 +11,17 @@ import type { AiService } from './ai/ai-service.interface.js';
 import { FakeAiService } from './ai/fake-ai.service.js';
 import { ProviderAiService } from './ai/provider-ai.service.js';
 
-const isTest = process.env.NODE_ENV === 'test';
 
 @Module({
   imports: [
-    ...(!isTest
+    ...(!isTestEnvironment
       ? [BullModule.registerQueue({ name: 'support-triage' })]
       : []),
   ],
   controllers: [SupportController],
   providers: [
     SupportService,
-    ...(!isTest
+    ...(!isTestEnvironment
       ? [SupportProcessor]
       : [
           {

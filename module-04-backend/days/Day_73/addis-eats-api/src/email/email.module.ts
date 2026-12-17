@@ -1,7 +1,7 @@
 
 import { Module } from '@nestjs/common';
 import { BullModule, getQueueToken } from '@nestjs/bullmq';
-
+import { isTestEnvironment } from '../config/env.validation.js';
 import { UsersModule } from '../users/users.module.js';
 import { RestaurantsModule } from '../restaurants/restaurants.module.js';
 
@@ -10,11 +10,11 @@ import { MAILER_SERVICE } from './mailer.service.js';
 import { NotificationsService } from './notifications.service.js';
 import { NotificationsProcessor } from './notifications.processor.js';
 
-const isTest = process.env.NODE_ENV === 'test';
+
 
 @Module({
   imports: [
-    ...(!isTest
+    ...(!isTestEnvironment
       ? [BullModule.registerQueue({ name: 'notifications' })]
       : []),
     UsersModule,
@@ -24,7 +24,7 @@ const isTest = process.env.NODE_ENV === 'test';
     ConsoleMailerService,
     { provide: MAILER_SERVICE, useExisting: ConsoleMailerService },
     NotificationsService,
-    ...(!isTest
+    ...(!isTestEnvironment
       ? [NotificationsProcessor]
       : [
           {
