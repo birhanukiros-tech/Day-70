@@ -24,6 +24,11 @@ import {
   type OrderStatusEvent,
 } from '../events.js';
 
+import {
+  DISH_UPDATED_EVENT,
+  type DishUpdatedEvent,
+} from '../events.js';
+
 @WebSocketGateway({
   namespace: '/orders',
   cors: {
@@ -121,8 +126,15 @@ export class OrdersGateway
 
   @OnEvent(ORDER_STATUS_EVENT)
   handleOrderStatus(event: OrderStatusEvent): void {
+    
     this.server
       .to(`order:${event.orderId}`)
       .emit(ORDER_STATUS_EVENT, event);
   }
+  @OnEvent(DISH_UPDATED_EVENT)
+handleDishUpdated(event: DishUpdatedEvent): void {
+  this.server
+    .to(`restaurant:${event.restaurantId}`)
+    .emit(DISH_UPDATED_EVENT, event);
+}
 }
