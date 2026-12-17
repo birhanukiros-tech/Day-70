@@ -18,3 +18,4 @@ export const envValidationSchema = Joi.object({
   RESEND_API_KEY: Joi.string().allow('').optional(),
   EMAIL_FROM: Joi.string().default('Addis Eats <onboarding@resend.dev>'),
 });
+export const isTestEnvironment = process.env.NODE_ENV === 'test';

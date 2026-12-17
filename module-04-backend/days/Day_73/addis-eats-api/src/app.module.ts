@@ -20,7 +20,10 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { StorageModule } from './storage/storage.module.js';
 import { EmailModule } from './email/email.module.js';
 import { SupportModule } from './support/support.module.js';
-import { envValidationSchema } from './config/env.validation.js';
+import {
+  envValidationSchema,
+  isTestEnvironment,
+} from './config/env.validation.js';
 
 import { OrphanSweepScheduler } from './scheduler/orphan-sweep.scheduler.js';
 import { OrphanSweepProcessor } from './scheduler/orphan-sweep.processor.js';
@@ -31,7 +34,6 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
-const isTest = process.env.NODE_ENV === 'test';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -41,7 +43,7 @@ const isTest = process.env.NODE_ENV === 'test';
 
    EventEmitterModule.forRoot(),
 
-...(!isTest
+...(!isTestEnvironment
   ? [
       ScheduleModule.forRoot(),
 
@@ -77,8 +79,8 @@ const isTest = process.env.NODE_ENV === 'test';
     }),
 
     ThrottlerModule.forRoot([
-  { name: 'default', ttl: 60_000, limit: isTest ? 1000 : 300 },
-  { name: 'strict', ttl: 900_000, limit: isTest ? 1000 : 5 },
+  { name: 'default', ttl: 60_000, limit: isTestEnvironment ? 1000 : 300 },
+  { name: 'strict', ttl: 900_000, limit: isTestEnvironment ? 1000 : 5 },
 ]),
 
     LoggerModule.forRootAsync({
@@ -141,7 +143,7 @@ const isTest = process.env.NODE_ENV === 'test';
 
   providers: [
     AppService,
-   ...(!isTest
+   ...(!isTestEnvironment
   ? [OrphanSweepScheduler, OrphanSweepProcessor]
   : []),
     { provide: APP_GUARD, useClass: ThrottlerGuard },
