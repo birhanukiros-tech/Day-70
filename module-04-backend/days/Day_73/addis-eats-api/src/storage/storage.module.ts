@@ -1,5 +1,5 @@
 import { Global, Module } from '@nestjs/common';
-
+import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 import { STORAGE } from './storage.constants.js';
 import { LocalStorageService } from './local-storage.service.js';
 import { ImageProcessingService } from './image-processing/image-processing.service.js';
@@ -19,6 +19,7 @@ import { DishesModule } from '../dishes/dishes.module.js';
     ImageProcessingService,
     ImageValidationService,
     ImageUploadService,
+    RestaurantPolicy,
   ],
   exports: [STORAGE, ImageProcessingService, ImageUploadService],
 })

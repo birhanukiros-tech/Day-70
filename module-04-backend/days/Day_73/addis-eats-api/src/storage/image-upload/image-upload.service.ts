@@ -14,6 +14,11 @@ import type { StorageService } from '../storage.interface.js';
 import type { RestaurantRepository } from '../../restaurants/restaurant.repository.js';
 import type { DishRepository } from '../../dishes/dish.repository.js';
 
+import {
+  RestaurantPolicy,
+  type RestaurantUser,
+} from '../../common/policies/restaurant.policy.js';
+
 @Injectable()
 export class ImageUploadService {
   constructor(
@@ -25,12 +30,21 @@ export class ImageUploadService {
     private readonly restaurantRepository: RestaurantRepository,
     @Inject('DISH_REPOSITORY')
     private readonly dishRepository: DishRepository,
+    private readonly restaurantPolicy: RestaurantPolicy,
   ) {}
 
-  async uploadRestaurantImage(id: number, buffer: Buffer) {
+  async uploadRestaurantImage(
+    id: number,
+    buffer: Buffer,
+    user: RestaurantUser,
+  ) {
     const restaurant = this.restaurantRepository.byId(id);
 
     if (!restaurant) {
+      throw new NotFoundException(`Restaurant ${id} not found`);
+    }
+
+    if (!this.restaurantPolicy.canManage(user, { id: restaurant.id })) {
       throw new NotFoundException(`Restaurant ${id} not found`);
     }
 
@@ -56,10 +70,18 @@ export class ImageUploadService {
     };
   }
 
-  async uploadDishImage(id: number, buffer: Buffer) {
+  async uploadDishImage(
+    id: number,
+    buffer: Buffer,
+    user: RestaurantUser,
+  ) {
     const dish = this.dishRepository.byId(id);
 
     if (!dish) {
+      throw new NotFoundException(`Dish ${id} not found`);
+    }
+
+    if (!this.restaurantPolicy.canManage(user, { id: dish.restaurantId })) {
       throw new NotFoundException(`Dish ${id} not found`);
     }
 

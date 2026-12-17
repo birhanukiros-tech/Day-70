@@ -1,5 +1,6 @@
+
 import { Module } from '@nestjs/common';
-import { BullModule } from '@nestjs/bullmq';
+import { BullModule, getQueueToken } from '@nestjs/bullmq';
 
 import { UsersModule } from '../users/users.module.js';
 import { RestaurantsModule } from '../restaurants/restaurants.module.js';
@@ -9,9 +10,13 @@ import { MAILER_SERVICE } from './mailer.service.js';
 import { NotificationsService } from './notifications.service.js';
 import { NotificationsProcessor } from './notifications.processor.js';
 
+const isTest = process.env.NODE_ENV === 'test';
+
 @Module({
   imports: [
-    BullModule.registerQueue({ name: 'notifications' }),
+    ...(!isTest
+      ? [BullModule.registerQueue({ name: 'notifications' })]
+      : []),
     UsersModule,
     RestaurantsModule,
   ],
@@ -19,7 +24,14 @@ import { NotificationsProcessor } from './notifications.processor.js';
     ConsoleMailerService,
     { provide: MAILER_SERVICE, useExisting: ConsoleMailerService },
     NotificationsService,
-    NotificationsProcessor,
+    ...(!isTest
+      ? [NotificationsProcessor]
+      : [
+          {
+            provide: getQueueToken('notifications'),
+            useValue: { add: async () => ({ id: 'test-job' }) },
+          },
+        ]),
   ],
   exports: [NotificationsService],
 })

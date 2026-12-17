@@ -20,7 +20,7 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+   "test:e2e": "cross-env NODE_ENV=test vitest run --config ./vitest.config.e2e.ts",
     "test:api": "newman run \"postman/collections/Addis Eats API — Regression Tests.postman_collection.json\" -e postman/local.example.json -r cli,htmlextra --reporter-htmlextra-export day69_test_report/newman-report.html",
     "seed": "npm run build && node dist/src/seed/seed.js"
   },

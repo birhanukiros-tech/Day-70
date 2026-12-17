@@ -1,4 +1,4 @@
-
+import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DishesController } from './dishes.controller.js';
 import { DishesService } from './dishes.service.js';
@@ -23,6 +23,7 @@ describe('DishesController', () => {
           },
         },
         DishPolicy,
+        RestaurantPolicy,
         {
           provide: DishPolicyGuard,
           useValue: { canActivate: vi.fn(() => true) },

@@ -31,6 +31,7 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
+const isTest = process.env.NODE_ENV === 'test';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -38,22 +39,27 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
       validationSchema: envValidationSchema,
     }),
 
-    EventEmitterModule.forRoot(),
-    ScheduleModule.forRoot(),
+   EventEmitterModule.forRoot(),
 
-    BullModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        connection: {
-          host: config.get<string>('REDIS_HOST'),
-          port: config.get<number>('REDIS_PORT'),
-        },
+...(!isTest
+  ? [
+      ScheduleModule.forRoot(),
+
+      BullModule.forRootAsync({
+        inject: [ConfigService],
+        useFactory: (config: ConfigService) => ({
+          connection: {
+            host: config.get<string>('REDIS_HOST'),
+            port: config.get<number>('REDIS_PORT'),
+          },
+        }),
       }),
-    }),
 
-    BullModule.registerQueue({
-      name: 'orphan-sweep',
-    }),
+      BullModule.registerQueue({
+        name: 'orphan-sweep',
+      }),
+    ]
+  : []),
 
     StorageModule,
 
@@ -71,9 +77,9 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
     }),
 
     ThrottlerModule.forRoot([
-      { name: 'default', ttl: 60_000, limit: 300 },
-      { name: 'strict', ttl: 900_000, limit: 5 },
-    ]),
+  { name: 'default', ttl: 60_000, limit: isTest ? 1000 : 300 },
+  { name: 'strict', ttl: 900_000, limit: isTest ? 1000 : 5 },
+]),
 
     LoggerModule.forRootAsync({
       inject: [ConfigService],
@@ -135,8 +141,9 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
   providers: [
     AppService,
-    OrphanSweepScheduler,
-    OrphanSweepProcessor,
+   ...(!isTest
+  ? [OrphanSweepScheduler, OrphanSweepProcessor]
+  : []),
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },

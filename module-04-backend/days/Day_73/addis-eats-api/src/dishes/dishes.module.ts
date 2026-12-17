@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { RestaurantPolicy } from '../common/policies/restaurant.policy.js';
 import {
     DishesController,
     RestaurantDishesController,
@@ -23,6 +24,7 @@ import { DishPolicyGuard } from '../common/guards/dish-policy.guard.js';
     providers: [
         DishPolicy,
         DishPolicyGuard,
+        RestaurantPolicy,
         {
             provide: 'DISH_REPOSITORY',
             useFactory: () => new InMemoryDishRepository(SEED_DISHES),

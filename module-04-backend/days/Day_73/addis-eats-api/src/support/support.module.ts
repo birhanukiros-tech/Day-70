@@ -1,6 +1,7 @@
+
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { BullModule } from '@nestjs/bullmq';
+import { BullModule, getQueueToken } from '@nestjs/bullmq';
 
 import { SupportController } from './support.controller.js';
 import { SupportService } from './support.service.js';
@@ -10,14 +11,25 @@ import type { AiService } from './ai/ai-service.interface.js';
 import { FakeAiService } from './ai/fake-ai.service.js';
 import { ProviderAiService } from './ai/provider-ai.service.js';
 
+const isTest = process.env.NODE_ENV === 'test';
+
 @Module({
   imports: [
-    BullModule.registerQueue({ name: 'support-triage' }),
+    ...(!isTest
+      ? [BullModule.registerQueue({ name: 'support-triage' })]
+      : []),
   ],
   controllers: [SupportController],
   providers: [
     SupportService,
-    SupportProcessor,
+    ...(!isTest
+      ? [SupportProcessor]
+      : [
+          {
+            provide: getQueueToken('support-triage'),
+            useValue: { add: async () => ({ id: 'test-job' }) },
+          },
+        ]),
     {
       provide: AI_SERVICE,
       inject: [ConfigService],

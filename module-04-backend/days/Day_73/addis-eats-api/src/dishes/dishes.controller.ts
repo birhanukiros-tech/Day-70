@@ -12,6 +12,8 @@ import {
   Res,
   Patch,
   UseGuards,
+  ForbiddenException,
+  Req,
 } from '@nestjs/common';
 
 import {
@@ -20,7 +22,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
-import type { Response } from 'express';
+import type { Response, Request } from 'express';
 
 import { DishesService } from './dishes.service.js';
 import { CreateDishDto } from './create-dish.dto.js';
@@ -29,13 +31,26 @@ import { FindDishesQuery } from './find-dishes-query.dto.js';
 import type { Dish } from './dish.types.js';
 
 import { Public } from '../common/decorators/public.decorator.js';
+import { Roles } from '../common/decorators/roles.decorator.js';
 import { DishPolicyGuard } from '../common/guards/dish-policy.guard.js';
 import { CheckDishPolicy } from '../common/decorators/check-dish-policy.decorator.js';
+
+import {
+  RestaurantPolicy,
+  type RestaurantUser,
+} from '../common/policies/restaurant.policy.js';
+
+interface AuthenticatedRequest extends Request {
+  user: RestaurantUser;
+}
 
 @ApiTags('Dishes')
 @Controller('dishes')
 export class DishesController {
-  constructor(private readonly dishesService: DishesService) {}
+  constructor(
+    private readonly dishesService: DishesService,
+    private readonly restaurantPolicy: RestaurantPolicy,
+  ) {}
 
   @Public()
   @Get()
@@ -60,14 +75,25 @@ export class DishesController {
     return dish;
   }
 
-  @Public()
   @Post()
+  @Roles('restaurant', 'staff')
   @ApiOperation({ summary: 'Create a new dish' })
   @ApiResponse({ status: 201, description: 'Dish created successfully.' })
   create(
     @Body() dto: CreateDishDto,
     @Res({ passthrough: true }) response: Response,
+    @Req() request: AuthenticatedRequest,
   ) {
+    if (
+      !this.restaurantPolicy.canManage(request.user, {
+        id: dto.restaurantId,
+      })
+    ) {
+      throw new ForbiddenException(
+        'You cannot create dishes for this restaurant.',
+      );
+    }
+
     const dish: Dish = {
       id: Date.now(),
       ...dto,
@@ -116,7 +142,10 @@ export class RestaurantDishesController {
 
   @Get(':id/dishes')
   @ApiOperation({ summary: 'List dishes belonging to a restaurant' })
-  @ApiResponse({ status: 200, description: 'Restaurant dishes retrieved successfully.' })
+  @ApiResponse({
+    status: 200,
+    description: 'Restaurant dishes retrieved successfully.',
+  })
   @ApiResponse({ status: 404, description: 'Restaurant not found.' })
   findByRestaurant(
     @Param('id', ParseIntPipe) id: number,
