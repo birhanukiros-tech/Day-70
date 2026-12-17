@@ -4,6 +4,7 @@ run_check() {
   count=$(printf '%s\n' "$result" | sed '/^$/d' | wc -l)
   echo "===== $1 | COUNT: $count ====="
   [ -n "$result" ] && printf '%s\n' "$result"
+  return 0
 }
 run_check "process.env outside config" "grep -rn 'process\.env' src/ | grep -v config"
 run_check "localhost" "grep -rn 'localhost' src/"
