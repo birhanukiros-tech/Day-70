@@ -37,18 +37,18 @@ export class RestaurantsController {
 
   @Public()
   @Get()
-  @ApiOperation({ summary: 'Get all restaurants with filtering and pagination' })
+  @ApiOperation({ summary: 'Get restaurants with filtering and pagination' })
   @ApiQuery({
     name: 'area',
     required: false,
     example: 'Bole,Kazanchis',
-    description: 'Filter by one or more restaurant areas',
+    description: 'Filter by restaurant area',
   })
   @ApiQuery({
     name: 'sort',
     required: false,
     example: 'name,-id',
-    description: 'Sort by comma-separated fields; prefix with - for descending',
+    description: 'Sort by fields; use - for descending order',
   })
   @ApiQuery({
     name: 'fields',
@@ -56,9 +56,36 @@ export class RestaurantsController {
     example: 'id,name,area',
     description: 'Select response fields',
   })
-  @ApiQuery({ name: 'limit', required: false, example: 10 })
-  @ApiQuery({ name: 'offset', required: false, example: 0 })
-  @ApiOkResponse({ description: 'Restaurants retrieved successfully' })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    example: 10,
+    description: 'Maximum number of results (1–100)',
+  })
+  @ApiQuery({
+    name: 'offset',
+    required: false,
+    example: 0,
+    description: 'Number of results to skip',
+  })
+  @ApiOkResponse({
+    description: 'Restaurants retrieved successfully',
+    schema: {
+      example: {
+        items: [
+          {
+            id: 1,
+            name: 'Addis Eats Bole',
+            area: 'Bole',
+            isOpen: true,
+          },
+        ],
+        total: 1,
+        limit: 10,
+        offset: 0,
+      },
+    },
+  })
   @ApiBadRequestResponse({ description: 'Invalid query parameters' })
   findAll(@Query() query: FindRestaurantsQuery) {
     return this.restaurantsService.findAll(query);
@@ -67,7 +94,17 @@ export class RestaurantsController {
   @Public()
   @Get(':id')
   @ApiOperation({ summary: 'Get a restaurant by ID' })
-  @ApiOkResponse({ description: 'Restaurant retrieved successfully' })
+  @ApiOkResponse({
+    description: 'Restaurant retrieved successfully',
+    schema: {
+      example: {
+        id: 1,
+        name: 'Addis Eats Bole',
+        area: 'Bole',
+        isOpen: true,
+      },
+    },
+  })
   @ApiBadRequestResponse({ description: 'Invalid restaurant ID' })
   @ApiNotFoundResponse({ description: 'Restaurant not found' })
   findOne(@Param('id', ParseIntPipe) id: number) {
@@ -91,7 +128,17 @@ export class RestaurantsController {
       },
     },
   })
-  @ApiCreatedResponse({ description: 'Restaurant created successfully' })
+  @ApiCreatedResponse({
+    description: 'Restaurant created successfully',
+    schema: {
+      example: {
+        id: 1,
+        name: 'Addis Eats Bole',
+        area: 'Bole',
+        isOpen: true,
+      },
+    },
+  })
   @ApiBadRequestResponse({ description: 'Invalid restaurant data' })
   @ApiUnauthorizedResponse({ description: 'Authentication required' })
   @ApiResponse({ status: 403, description: 'Staff role required' })
