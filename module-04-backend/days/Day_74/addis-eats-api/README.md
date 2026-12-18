@@ -1,6 +1,6 @@
-# Addis Eats API — Day 72
+# Addis Eats API — Day 74
 
-A versioned REST API built with **NestJS and Node.js** for the Addis Eats food ordering platform. It supports restaurant discovery, dish management, customer orders, authentication, authorization, and order status management.
+A versioned REST API built with **NestJS and Node.js** for the Addis Eats food ordering platform. It supports restaurant discovery, dish management, customer orders, authentication, authorization, background notifications, and order status management.
 
 ## Features
 
@@ -15,8 +15,11 @@ A versioned REST API built with **NestJS and Node.js** for the Addis Eats food o
 - Order status transitions with centralized business rules.
 - Order ownership and access policies.
 - Structured logging and request tracking.
-- API documentation with Swagger.
+- Request ID propagation into background notification jobs.
+- Background order notification processing.
+- API documentation with Swagger and OpenAPI.
 - Standardized error responses.
+- Input validation and security controls.
 
 ## Technologies
 
@@ -37,8 +40,6 @@ A versioned REST API built with **NestJS and Node.js** for the Addis Eats food o
 - npm
 
 ### Installation
-
-Clone the repository and navigate to the project folder:
 
 ```bash
 npm install
@@ -86,6 +87,22 @@ All API routes use the versioned prefix:
 
 For local development, the API uses the port configured in the application environment.
 
+## API Documentation
+
+Swagger documentation is available at:
+
+```text
+http://localhost:3000/api/docs
+```
+
+The exported OpenAPI specification is available in:
+
+```text
+openapi.json
+```
+
+The specification can be imported into Postman for API testing.
+
 ## Main API Endpoints
 
 | Method | Endpoint | Description |
@@ -112,16 +129,21 @@ For local development, the API uses the port configured in the application envir
 | POST | `/support-messages` | Submit a support message |
 | GET | `/support-messages/:id` | Get a support message |
 
-## Day 72 Improvements
+All endpoints are accessed under the `/api/v1` prefix.
 
-This version includes several important improvements:
+## Capstone Improvements — Day 72 to Day 74
 
-1. **Server-side order calculation:** Order totals are calculated using actual dish prices instead of trusting a total supplied by the client.
-2. **Price snapshots:** Dish prices are saved with the order at creation time.
+1. **Server-side order calculation:** Order totals are calculated using actual dish prices.
+2. **Price snapshots:** Dish prices are saved with orders at creation time.
 3. **Restaurant validation:** Orders cannot contain dishes belonging to another restaurant.
-4. **Dish update endpoint:** Added `PATCH /dishes/:id` with dish ownership policy protection.
-5. **Order status transitions:** Centralized allowed transitions in the `TRANSITIONS` object and tested all 36 possible combinations across six statuses.
+4. **Dish updates:** Added `PATCH /dishes/:id` with policy protection.
+5. **Order status transitions:** Centralized allowed transitions in the `TRANSITIONS` object and tested all 36 combinations across six statuses.
 6. **Pagination:** Collection endpoints return paginated `Page<T>` responses.
+7. **Structured logging:** Application events are recorded using structured Pino logs.
+8. **Request tracking:** Request IDs are included in HTTP request logging and propagated into background notification job data.
+9. **Background notifications:** Order confirmation jobs are processed by the notification processor.
+10. **API documentation:** Swagger documentation and an exported OpenAPI specification support API exploration and testing.
+11. **Security review:** Authentication, authorization, validation, and sensitive-data logging considerations are documented.
 
 ## Order Statuses
 
@@ -138,7 +160,7 @@ Only permitted status transitions are accepted. Delivered and cancelled orders a
 
 ## Testing
 
-Run the complete unit test suite:
+Run the complete test suite:
 
 ```bash
 npm test
@@ -152,12 +174,14 @@ npm run build
 
 API regression testing can also be performed using the project's Postman collection and Newman.
 
-## Documentation
+## Project Documentation
 
 - `DESIGN.md` — Data model, endpoint contracts, architecture, design decisions, and known divergences.
+- `GAPS.md` — Outstanding implementation gaps and limitations.
+- `SECURITY.md` — Security controls and considerations.
+- `demo.md` — Capstone demonstration steps.
 - `openapi.json` — Exported OpenAPI specification.
-- Swagger documentation — Available at `/docs` when the application is running.
 
 ## Project Goal
 
-Addis Eats is developed as part of the IBT Qiyas Full-Stack Academy backend training. The project applies practical backend development concepts, including REST API design, authentication, authorization, validation, business logic, testing, and application architecture.
+Addis Eats is developed as part of the IBT Qiyas Full-Stack Academy backend training. The project demonstrates practical backend development concepts, including REST API design, authentication, authorization, validation, business logic, background processing, logging, testing, documentation, and application architecture.

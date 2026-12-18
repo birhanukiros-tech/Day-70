@@ -94,3 +94,12 @@
 6. Add support message ownership.
 7. Verify regression tests and integration coverage.
 8. Address infrastructure and production-readiness gaps when applicable.
+
+## Day 74 — Remaining Gaps
+
+1. **Order request tracing:** Request IDs are propagated from the HTTP request into notification queue data and processor logs. Full end-to-end verification with valid authentication credentials remains pending.
+2. **Order cancellation policy:** DELETE /orders/:id currently uses staff-role authorization rather than the intended order-ownership policy.
+3. **Support message ownership:** SupportMessageRecord does not yet include a userId field.
+4. **Relational order lines:** Orders still store dishes in an embedded array instead of separate OrderLine records.
+
+These items are documented as remaining work. They should not be considered completed until implemented and verified.
