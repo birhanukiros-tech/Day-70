@@ -6,6 +6,8 @@ import {
   Post,
   Req,
   UnauthorizedException,
+  HttpCode,
+HttpStatus,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
@@ -14,9 +16,11 @@ import {
   ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
+  ApiOkResponse,
   ApiOperation,
   ApiTags,
   ApiTooManyRequestsResponse,
+  ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
 import { AuthService } from './auth.service.js';
@@ -39,6 +43,7 @@ export class AuthController {
 
   @Public()
   @Throttle({ default: { limit: 5, ttl: 900_000 } })
+  @HttpCode(HttpStatus.OK)
   @Post('register')
   @ApiOperation({ summary: 'Register a new user' })
   @ApiCreatedResponse({ description: 'User registered successfully' })
@@ -53,6 +58,12 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 900_000 } })
   @Post('login')
   @ApiOperation({ summary: 'Log in and receive access and refresh tokens' })
+  @ApiOkResponse({
+    description: 'Login successful; access and refresh tokens returned',
+  })
+  @ApiBadRequestResponse({ description: 'Invalid login data' })
+  @ApiUnauthorizedResponse({ description: 'Invalid credentials' })
+  @ApiTooManyRequestsResponse({ description: 'Too many login attempts' })
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto);
   }
