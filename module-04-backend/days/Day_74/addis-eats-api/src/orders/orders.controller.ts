@@ -46,6 +46,7 @@ interface AuthenticatedRequest extends Request {
     restaurantId?: number;
   };
   order?: Order;
+  requestId?: string;
 }
 
 @ApiTags('Customer Orders')
@@ -63,38 +64,21 @@ export class OrdersController {
     required: false,
     isArray: true,
     enum: ['pending', 'preparing', 'ready', 'on_the_way', 'delivered', 'cancelled'],
-    description: 'Filter orders by status.',
-    example: 'pending,preparing',
   })
   @ApiQuery({
     name: 'area',
     required: false,
     isArray: true,
     enum: ['Bole', 'Kazanchis', 'Piyassa', 'Saris'],
-    description: 'Filter orders by delivery area.',
-    example: 'Bole,Kazanchis',
   })
-  @ApiQuery({
-    name: 'limit',
-    required: false,
-    type: Number,
-    example: 10,
-    description: 'Maximum number of orders to return.',
-  })
-  @ApiQuery({
-    name: 'offset',
-    required: false,
-    type: Number,
-    example: 0,
-    description: 'Number of orders to skip.',
-  })
+  @ApiQuery({ name: 'limit', required: false, type: Number, example: 10 })
+  @ApiQuery({ name: 'offset', required: false, type: Number, example: 0 })
   @ApiQuery({
     name: 'sort',
     required: false,
     isArray: true,
     type: String,
-    example: 'createdAt,-id',
-    description: 'Sort fields. Prefix a field with - for descending order.',
+    example: 'id,-totalSantim',
   })
   @ApiResponse({ status: 200, description: 'Orders retrieved successfully.' })
   @ApiResponse({ status: 401, description: 'Authentication required.' })
@@ -115,11 +99,7 @@ export class OrdersController {
   @ApiOperation({ summary: 'Get an authorized order by ID' })
   @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 200, description: 'Order retrieved successfully.' })
-  @ApiResponse({ status: 400, description: 'Invalid order ID.' })
-  @ApiResponse({
-    status: 404,
-    description: 'Order not found or access not permitted.',
-  })
+  @ApiResponse({ status: 404, description: 'Order not found or access not permitted.' })
   findOne(@Req() request: AuthenticatedRequest): Order {
     return request.order!;
   }
@@ -129,7 +109,6 @@ export class OrdersController {
   @ApiOperation({ summary: 'Create a customer order' })
   @ApiBody({
     type: CreateOrderDto,
-    description: 'Customer order details.',
     examples: {
       customerOrder: {
         summary: 'Example customer order',
@@ -155,6 +134,7 @@ export class OrdersController {
     const createdOrder = await this.orderService.create(
       dto,
       request.user.id,
+      request.requestId,
     );
 
     response.setHeader(
@@ -171,11 +151,7 @@ export class OrdersController {
   @ApiOperation({ summary: 'Cancel an authorized pending order' })
   @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 200, description: 'Order cancelled successfully.' })
-  @ApiResponse({ status: 400, description: 'Order cannot be cancelled.' })
-  @ApiResponse({
-    status: 404,
-    description: 'Order not found or access not permitted.',
-  })
+  @ApiResponse({ status: 404, description: 'Order not found or access not permitted.' })
   cancel(@Param('id', ParseIntPipe) id: number) {
     return this.orderService.updateStatus(id, 'cancelled');
   }
@@ -200,10 +176,7 @@ export class OrdersController {
   })
   @ApiResponse({ status: 200, description: 'Order status updated.' })
   @ApiResponse({ status: 400, description: 'Invalid status or transition.' })
-  @ApiResponse({
-    status: 404,
-    description: 'Order not found or access not permitted.',
-  })
+  @ApiResponse({ status: 404, description: 'Order not found or access not permitted.' })
   updateStatus(
     @Param('id', ParseIntPipe) id: number,
     @Body('status') status: OrderStatus,
@@ -217,7 +190,6 @@ export class OrdersController {
   @ApiOperation({ summary: 'Delete an order (staff only)' })
   @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 204, description: 'Order deleted successfully.' })
-  @ApiResponse({ status: 401, description: 'Authentication required.' })
   @ApiResponse({ status: 403, description: 'Staff role required.' })
   remove(@Param('id', ParseIntPipe) id: number): void {
     this.orderService.remove(id);

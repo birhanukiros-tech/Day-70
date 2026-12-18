@@ -15,13 +15,19 @@ export class NotificationsService {
     private readonly notificationsQueue: Queue,
   ) {}
 
-  async orderPlaced(order: Order): Promise<void> {
+  async orderPlaced(
+    order: Order,
+    requestId?: string,
+  ): Promise<void> {
     const orderId = String(order.id);
 
     try {
       await this.notificationsQueue.add(
         'order-confirmation',
-        { order },
+        {
+          order,
+          ...(requestId ? { requestId } : {}),
+        },
         {
           jobId: `order-confirmation-${orderId}`,
           attempts: 5,
@@ -29,10 +35,15 @@ export class NotificationsService {
           removeOnComplete: { age: 7 * 24 * 60 * 60 },
         },
       );
-      this.logger.log(`Order confirmation job queued for order ${orderId}`);
+
+      this.logger.log(
+        `Order confirmation job queued orderId=${orderId} requestId=${requestId ?? 'unknown'}`,
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      this.logger.error(`Could not queue confirmation for order ${orderId}: ${message}`);
+      this.logger.error(
+        `Could not queue confirmation for order ${orderId}: ${message}`,
+      );
     }
   }
 

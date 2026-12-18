@@ -178,7 +178,11 @@ export class OrderService {
     };
   }
 
-  create(dto: CreateOrderDto, customerId: number): Order {
+  create(
+    dto: CreateOrderDto,
+    customerId: number,
+    requestId?: string,
+  ): Order {
     const selectedDishes = dto.dishIds.map((dishId) => {
       const dish = this.dishRepository.byId(dishId);
 
@@ -235,11 +239,15 @@ export class OrderService {
         restaurantId: createdOrder.restaurantId,
         customerId: createdOrder.customerId,
         area: createdOrder.area,
+        requestId: requestId ?? 'unknown',
       },
       'Order created',
     );
 
-    void this.notificationsService.orderPlaced(createdOrder);
+    void this.notificationsService.orderPlaced(
+      createdOrder,
+      requestId,
+    );
 
     return createdOrder;
   }

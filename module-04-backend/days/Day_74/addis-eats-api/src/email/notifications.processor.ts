@@ -24,8 +24,13 @@ import {
 import { formatEtb } from './format-etb.js';
 
 type NotificationJob =
-  | { order: Order }
-  | { order: Order; status: Order['status']; at: string };
+  | { order: Order; requestId?: string }
+  | {
+      order: Order;
+      status: Order['status'];
+      at: string;
+      requestId?: string;
+    };
 
 @Processor('notifications')
 export class NotificationsProcessor extends WorkerHost {
@@ -59,6 +64,11 @@ export class NotificationsProcessor extends WorkerHost {
   ): Promise<void> {
     const { order } = job.data;
     const orderId = String(order.id);
+    const requestId = job.data.requestId ?? 'unknown';
+
+    this.logger.log(
+      `Processing order confirmation orderId=${orderId} requestId=${requestId}`,
+    );
 
     const progress = job.progress;
 
@@ -68,7 +78,9 @@ export class NotificationsProcessor extends WorkerHost {
       'notificationSent' in progress &&
       progress.notificationSent === true
     ) {
-      this.logger.warn(`Duplicate notification skipped for order ${orderId}`);
+      this.logger.warn(
+        `Duplicate notification skipped orderId=${orderId} requestId=${requestId}`,
+      );
       return;
     }
 
@@ -97,7 +109,9 @@ export class NotificationsProcessor extends WorkerHost {
       sentAt: new Date().toISOString(),
     });
 
-    this.logger.log(`Order confirmation sent for order ${orderId}`);
+    this.logger.log(
+      `Order confirmation sent orderId=${orderId} requestId=${requestId}`,
+    );
   }
 
   private async processOrderStatusChanged(
