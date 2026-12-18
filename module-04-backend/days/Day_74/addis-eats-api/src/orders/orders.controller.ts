@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -19,6 +20,9 @@ import {
   ApiResponse,
   ApiBearerAuth,
   ApiTags,
+  ApiQuery,
+  ApiBody,
+  ApiParam,
 } from '@nestjs/swagger';
 
 import type { Request, Response } from 'express';
@@ -54,7 +58,46 @@ export class OrdersController {
 
   @Get()
   @ApiOperation({ summary: 'List orders with filtering and pagination' })
+  @ApiQuery({
+    name: 'status',
+    required: false,
+    isArray: true,
+    enum: ['pending', 'preparing', 'ready', 'on_the_way', 'delivered', 'cancelled'],
+    description: 'Filter orders by status.',
+    example: 'pending,preparing',
+  })
+  @ApiQuery({
+    name: 'area',
+    required: false,
+    isArray: true,
+    enum: ['Bole', 'Kazanchis', 'Piyassa', 'Saris'],
+    description: 'Filter orders by delivery area.',
+    example: 'Bole,Kazanchis',
+  })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: Number,
+    example: 10,
+    description: 'Maximum number of orders to return.',
+  })
+  @ApiQuery({
+    name: 'offset',
+    required: false,
+    type: Number,
+    example: 0,
+    description: 'Number of orders to skip.',
+  })
+  @ApiQuery({
+    name: 'sort',
+    required: false,
+    isArray: true,
+    type: String,
+    example: 'createdAt,-id',
+    description: 'Sort fields. Prefix a field with - for descending order.',
+  })
   @ApiResponse({ status: 200, description: 'Orders retrieved successfully.' })
+  @ApiResponse({ status: 401, description: 'Authentication required.' })
   findAll(
     @Req() request: AuthenticatedRequest,
     @Query() query: FindOrdersQuery,
@@ -70,8 +113,13 @@ export class OrdersController {
   @UseGuards(OrderPolicyGuard)
   @CheckPolicy('read')
   @ApiOperation({ summary: 'Get an authorized order by ID' })
+  @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 200, description: 'Order retrieved successfully.' })
-  @ApiResponse({ status: 404, description: 'Order not found.' })
+  @ApiResponse({ status: 400, description: 'Invalid order ID.' })
+  @ApiResponse({
+    status: 404,
+    description: 'Order not found or access not permitted.',
+  })
   findOne(@Req() request: AuthenticatedRequest): Order {
     return request.order!;
   }
@@ -79,8 +127,26 @@ export class OrdersController {
   @Post()
   @Roles('customer')
   @ApiOperation({ summary: 'Create a customer order' })
+  @ApiBody({
+    type: CreateOrderDto,
+    description: 'Customer order details.',
+    examples: {
+      customerOrder: {
+        summary: 'Example customer order',
+        value: {
+          customerName: 'Abebe Kebede',
+          area: 'Bole',
+          restaurantId: 1,
+          dishIds: [1],
+          teleBirrPhone: '0912345678',
+        },
+      },
+    },
+  })
   @ApiResponse({ status: 201, description: 'Order created successfully.' })
   @ApiResponse({ status: 400, description: 'Invalid order data.' })
+  @ApiResponse({ status: 401, description: 'Authentication required.' })
+  @ApiResponse({ status: 403, description: 'Customer role required.' })
   async create(
     @Body() dto: CreateOrderDto,
     @Req() request: AuthenticatedRequest,
@@ -103,7 +169,13 @@ export class OrdersController {
   @UseGuards(OrderPolicyGuard)
   @CheckPolicy('cancel')
   @ApiOperation({ summary: 'Cancel an authorized pending order' })
+  @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 200, description: 'Order cancelled successfully.' })
+  @ApiResponse({ status: 400, description: 'Order cannot be cancelled.' })
+  @ApiResponse({
+    status: 404,
+    description: 'Order not found or access not permitted.',
+  })
   cancel(@Param('id', ParseIntPipe) id: number) {
     return this.orderService.updateStatus(id, 'cancelled');
   }
@@ -112,7 +184,26 @@ export class OrdersController {
   @UseGuards(OrderPolicyGuard)
   @CheckPolicy('updateStatus')
   @ApiOperation({ summary: 'Update an assigned delivery order status' })
+  @ApiParam({ name: 'id', type: Number, example: 1 })
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        status: {
+          type: 'string',
+          enum: ['pending', 'preparing', 'ready', 'on_the_way', 'delivered', 'cancelled'],
+          example: 'on_the_way',
+        },
+      },
+      required: ['status'],
+    },
+  })
   @ApiResponse({ status: 200, description: 'Order status updated.' })
+  @ApiResponse({ status: 400, description: 'Invalid status or transition.' })
+  @ApiResponse({
+    status: 404,
+    description: 'Order not found or access not permitted.',
+  })
   updateStatus(
     @Param('id', ParseIntPipe) id: number,
     @Body('status') status: OrderStatus,
@@ -124,7 +215,9 @@ export class OrdersController {
   @Delete(':id')
   @HttpCode(204)
   @ApiOperation({ summary: 'Delete an order (staff only)' })
+  @ApiParam({ name: 'id', type: Number, example: 1 })
   @ApiResponse({ status: 204, description: 'Order deleted successfully.' })
+  @ApiResponse({ status: 401, description: 'Authentication required.' })
   @ApiResponse({ status: 403, description: 'Staff role required.' })
   remove(@Param('id', ParseIntPipe) id: number): void {
     this.orderService.remove(id);
