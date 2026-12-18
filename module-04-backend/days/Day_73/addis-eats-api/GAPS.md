@@ -30,17 +30,18 @@
 - Impact: The endpoint does not follow the documented collection response standard.
 - Planned: Day 72.
 
-### 5. Missing dish update endpoint
+### 5. Dish update endpoint
 - Intended: Clients can update an existing dish.
-- Current: PATCH /dishes/:id is not implemented.
-- Impact: Dish updates are not available through the API.
-- Planned: Day 73.
+- Previous gap: PATCH /dishes/:id was missing.
+- Current: PATCH /dishes/:id is implemented with DishPolicyGuard and ownership verification.
+- Impact: Cross-restaurant updates are restricted.
+- Status: IMPLEMENTED — Day 73.
 
 ### 6. Order deletion authorization
-- Intended: Order actions follow the ownership and order policy rules.
+- Intended: Order actions follow defined ownership and role policies.
 - Current: DELETE /orders/:id is restricted to staff.
-- Impact: The deletion rule differs from the intended order policy.
-- Planned: Day 73.
+- Impact: The deletion rule should be reviewed against the intended order policy.
+- Status: IMPLEMENTED — policy design review remains.
 
 ### 7. Support message ownership
 - Intended: Each support message is associated with its sender.
@@ -51,17 +52,16 @@
 ## Priority 3 — Reliability and verification
 
 ### 8. Newman regression suite
-- Missing: A verified passing full API regression run.
-- Why: The Day 69 run reported failed requests and assertions.
-- Impact: Full API behavior is not yet proven by automation.
-- Planned: Fix remaining collection issues before final review.
+- Previous Newman run: 60 requests, 51 assertions passed, zero failures.
+- Day 73 authorization collection: 10 requests prepared and individually exercised.
+- Current: Full collection execution still has failures involving rate limiting, reused order data, and courier authentication.
+- Impact: A clean full API regression run is not yet verified.
 
 ### 9. Integration-test coverage
-- Missing: A verified end-to-end test run covering the complete application.
-- Why: Unit tests do not prove every module works together.
-- Impact: Cross-module regressions may go undetected.
-- Planned: During the capstone build and review.
-
+- Previous E2E run: 119 tests passed across 3 files.
+- Later test suite: 69 tests passed across 15 files.
+- Current: Automated tests have passed, but complete cross-module regression verification remains outstanding.
+- Planned: Final capstone review.
 ### 10. Multi-instance rate-limit storage
 - Missing: Shared Redis-backed throttler counters.
 - Why: The current throttler configuration uses its default storage.

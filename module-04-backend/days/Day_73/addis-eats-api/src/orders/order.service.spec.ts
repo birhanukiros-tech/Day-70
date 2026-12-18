@@ -9,6 +9,7 @@ import type { DishRepository } from '../dishes/dish.repository.js';
 import type { PinoLogger } from 'nestjs-pino';
 import type { NotificationsService } from '../email/notifications.service.js';
 import type { EventEmitter2 } from '@nestjs/event-emitter';
+import { ORDER_STATUS_EVENT } from '../../starter/events.js';
 
 describe('OrderService - Day 72 order creation', () => {
     let service: OrderService;
@@ -129,7 +130,6 @@ describe('OrderService - Day 72 order creation', () => {
     });
 });
 
-
 describe('Order status transitions - Day 72', () => {
     const statuses: OrderStatus[] = [
         'pending',
@@ -187,5 +187,80 @@ describe('Order status transitions - Day 72', () => {
 
     it('covers all 36 possible status combinations', () => {
         expect(statusPairs).toHaveLength(36);
+    });
+
+    it('emits the order status event exactly once after a successful update', () => {
+        const order: Order = {
+            id: '1',
+            restaurantId: 1,
+            customerId: 10,
+            customerName: 'Test Customer',
+            area: 'Bole',
+            status: 'pending',
+            dishes: [{ name: 'Doro Wot', priceSantim: 35000 }],
+            totalPriceSantim: 35000,
+        };
+
+        const repository = {
+            byId: vi.fn().mockReturnValue(order),
+            update: vi.fn((updated: Order) => updated),
+        };
+
+        const eventEmitter = {
+            emit: vi.fn(),
+        };
+
+        const service = new OrderService(
+            repository as unknown as OrderRepository,
+            { setContext: vi.fn(), info: vi.fn() } as unknown as PinoLogger,
+            { orderPlaced: vi.fn() } as unknown as NotificationsService,
+            eventEmitter as unknown as EventEmitter2,
+            {} as DishRepository,
+        );
+
+        service.updateStatus(1, 'preparing');
+
+        expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
+        expect(eventEmitter.emit).toHaveBeenCalledWith(
+            ORDER_STATUS_EVENT,
+            expect.objectContaining({
+                orderId: '1',
+                status: 'preparing',
+                at: expect.any(String),
+            }),
+        );
+    });
+
+    it('does not emit an event for an invalid status transition', () => {
+        const order: Order = {
+            id: '1',
+            restaurantId: 1,
+            customerId: 10,
+            customerName: 'Test Customer',
+            area: 'Bole',
+            status: 'pending',
+            dishes: [{ name: 'Doro Wot', priceSantim: 35000 }],
+            totalPriceSantim: 35000,
+        };
+
+        const repository = {
+            byId: vi.fn().mockReturnValue(order),
+            update: vi.fn((updated: Order) => updated),
+        };
+
+        const eventEmitter = {
+            emit: vi.fn(),
+        };
+
+        const service = new OrderService(
+            repository as unknown as OrderRepository,
+            { setContext: vi.fn(), info: vi.fn() } as unknown as PinoLogger,
+            { orderPlaced: vi.fn() } as unknown as NotificationsService,
+            eventEmitter as unknown as EventEmitter2,
+            {} as DishRepository,
+        );
+
+        expect(() => service.updateStatus(1, 'delivered')).toThrow();
+        expect(eventEmitter.emit).not.toHaveBeenCalled();
     });
 });

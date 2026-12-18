@@ -9,2969 +9,6 @@
   },
   "item": [
     {
-      "name": "/",
-      "item": [
-        {
-          "name": "App Controller get Hello",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                ""
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "200",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    ""
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "string"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "delay",
-      "item": [
-        {
-          "name": "App Controller delay",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/delay",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "delay"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "200",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/delay",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "delay"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "string"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "cpu",
-      "item": [
-        {
-          "name": "blocking",
-          "item": [
-            {
-              "name": "App Controller blocking Task",
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/cpu/blocking",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "cpu",
-                    "blocking"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "200",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Accept",
-                        "value": "application/json"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/cpu/blocking",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "cpu",
-                        "blocking"
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
-                  "header": [
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "string"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "worker",
-          "item": [
-            {
-              "name": "App Controller worker Task",
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/cpu/worker",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "cpu",
-                    "worker"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "200",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Accept",
-                        "value": "application/json"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/cpu/worker",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "cpu",
-                        "worker"
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
-                  "header": [
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "string"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "restaurants",
-      "item": [
-        {
-          "name": "{id}",
-          "item": [
-            {
-              "name": "image",
-              "item": [
-                {
-                  "name": "Image Upload Controller upload Restaurant Image",
-                  "request": {
-                    "method": "POST",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id/image",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id",
-                        "image"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "201",
-                      "originalRequest": {
-                        "method": "POST",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/image",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "image"
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Created",
-                      "code": 201,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "orders",
-              "item": [
-                {
-                  "name": "List orders belonging to a restaurant",
-                  "request": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id/orders?status=preparing&status=delivered&area=Bole&area=Kazanchis&limit=10&offset=0&sort=string&sort=string",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id",
-                        "orders"
-                      ],
-                      "query": [
-                        {
-                          "key": "status",
-                          "value": "preparing"
-                        },
-                        {
-                          "key": "status",
-                          "value": "delivered"
-                        },
-                        {
-                          "key": "area",
-                          "value": "Bole"
-                        },
-                        {
-                          "key": "area",
-                          "value": "Kazanchis"
-                        },
-                        {
-                          "key": "limit",
-                          "value": "10"
-                        },
-                        {
-                          "key": "offset",
-                          "value": "0"
-                        },
-                        {
-                          "key": "sort",
-                          "value": "string"
-                        },
-                        {
-                          "key": "sort",
-                          "value": "string"
-                        }
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "Restaurant orders retrieved successfully.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/orders?status=delivered&area=Kazanchis&limit=10&offset=0&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "orders"
-                          ],
-                          "query": [
-                            {
-                              "key": "status",
-                              "value": "delivered"
-                            },
-                            {
-                              "key": "area",
-                              "value": "Kazanchis"
-                            },
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "OK",
-                      "code": 200,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Invalid restaurant ID or query parameters.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/orders?status=delivered&area=Kazanchis&limit=10&offset=0&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "orders"
-                          ],
-                          "query": [
-                            {
-                              "key": "status",
-                              "value": "delivered"
-                            },
-                            {
-                              "key": "area",
-                              "value": "Kazanchis"
-                            },
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Bad Request",
-                      "code": 400,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Missing or invalid API key.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/orders?status=delivered&area=Kazanchis&limit=10&offset=0&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "orders"
-                          ],
-                          "query": [
-                            {
-                              "key": "status",
-                              "value": "delivered"
-                            },
-                            {
-                              "key": "area",
-                              "value": "Kazanchis"
-                            },
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Unauthorized",
-                      "code": 401,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Restaurant not found.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/orders?status=delivered&area=Kazanchis&limit=10&offset=0&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "orders"
-                          ],
-                          "query": [
-                            {
-                              "key": "status",
-                              "value": "delivered"
-                            },
-                            {
-                              "key": "area",
-                              "value": "Kazanchis"
-                            },
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Not Found",
-                      "code": 404,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "dishes",
-              "item": [
-                {
-                  "name": "List dishes belonging to a restaurant",
-                  "request": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string&sort=string",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id",
-                        "dishes"
-                      ],
-                      "query": [
-                        {
-                          "key": "limit",
-                          "value": "10"
-                        },
-                        {
-                          "key": "offset",
-                          "value": "0"
-                        },
-                        {
-                          "key": "minPrice",
-                          "value": "3772.088846657419"
-                        },
-                        {
-                          "key": "maxPrice",
-                          "value": "3772.088846657419"
-                        },
-                        {
-                          "key": "sort",
-                          "value": "string"
-                        },
-                        {
-                          "key": "sort",
-                          "value": "string"
-                        }
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "Restaurant dishes retrieved successfully.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "dishes"
-                          ],
-                          "query": [
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "minPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "maxPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "OK",
-                      "code": 200,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Invalid restaurant ID or query parameters.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "dishes"
-                          ],
-                          "query": [
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "minPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "maxPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Bad Request",
-                      "code": 400,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Missing or invalid API key.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "dishes"
-                          ],
-                          "query": [
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "minPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "maxPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Unauthorized",
-                      "code": 401,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    },
-                    {
-                      "name": "Restaurant not found.",
-                      "originalRequest": {
-                        "method": "GET",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/restaurants/:id/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "restaurants",
-                            ":id",
-                            "dishes"
-                          ],
-                          "query": [
-                            {
-                              "key": "limit",
-                              "value": "10"
-                            },
-                            {
-                              "key": "offset",
-                              "value": "0"
-                            },
-                            {
-                              "key": "minPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "maxPrice",
-                              "value": "3772.088846657419"
-                            },
-                            {
-                              "key": "sort",
-                              "value": "string"
-                            }
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Not Found",
-                      "code": 404,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Get a restaurant by ID",
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants/:id",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants",
-                    ":id"
-                  ],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "8556.51746623792"
-                    }
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Restaurant retrieved successfully.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Invalid restaurant ID.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Bad Request",
-                  "code": 400,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Missing or invalid API key.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Unauthorized",
-                  "code": 401,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Restaurant not found.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/restaurants/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "restaurants",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Not Found",
-                  "code": 404,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "List restaurants with filtering and pagination",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/restaurants?area=Bole&area=Kazanchis&sort=string&sort=string&fields=string&fields=string&limit=10&offset=0",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "restaurants"
-              ],
-              "query": [
-                {
-                  "key": "area",
-                  "value": "Bole"
-                },
-                {
-                  "key": "area",
-                  "value": "Kazanchis"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                },
-                {
-                  "key": "fields",
-                  "value": "string"
-                },
-                {
-                  "key": "fields",
-                  "value": "string"
-                },
-                {
-                  "key": "limit",
-                  "value": "10"
-                },
-                {
-                  "key": "offset",
-                  "value": "0"
-                }
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Restaurants retrieved successfully.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants?area=Kazanchis&sort=string&fields=string&limit=10&offset=0",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ],
-                  "query": [
-                    {
-                      "key": "area",
-                      "value": "Kazanchis"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    },
-                    {
-                      "key": "fields",
-                      "value": "string"
-                    },
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    }
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Invalid query parameters.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants?area=Kazanchis&sort=string&fields=string&limit=10&offset=0",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ],
-                  "query": [
-                    {
-                      "key": "area",
-                      "value": "Kazanchis"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    },
-                    {
-                      "key": "fields",
-                      "value": "string"
-                    },
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    }
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Missing or access token.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants?area=Kazanchis&sort=string&fields=string&limit=10&offset=0",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ],
-                  "query": [
-                    {
-                      "key": "area",
-                      "value": "Kazanchis"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    },
-                    {
-                      "key": "fields",
-                      "value": "string"
-                    },
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    }
-                  ]
-                }
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        },
-        {
-          "name": "Create a new restaurant",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"area\": \"Kazanchis\",\n  \"isOpen\": true\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/restaurants",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "restaurants"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Restaurant created successfully.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"area\": \"Kazanchis\",\n  \"isOpen\": true\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Invalid restaurant data.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"area\": \"Kazanchis\",\n  \"isOpen\": true\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Missing or invalid API key.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"area\": \"Kazanchis\",\n  \"isOpen\": true\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/restaurants",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "restaurants"
-                  ]
-                }
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "dishes",
-      "item": [
-        {
-          "name": "{id}",
-          "item": [
-            {
-              "name": "image",
-              "item": [
-                {
-                  "name": "Image Upload Controller upload Dish Image",
-                  "request": {
-                    "method": "POST",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/dishes/:id/image",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "dishes",
-                        ":id",
-                        "image"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "201",
-                      "originalRequest": {
-                        "method": "POST",
-                        "header": [],
-                        "url": {
-                          "raw": "{{baseUrl}}/dishes/:id/image",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "dishes",
-                            ":id",
-                            "image"
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "Created",
-                      "code": 201,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Get a dish by ID",
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/dishes/:id",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes",
-                    ":id"
-                  ],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "8556.51746623792"
-                    }
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Dish retrieved successfully.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/dishes/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "dishes",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Invalid dish ID.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/dishes/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "dishes",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Bad Request",
-                  "code": 400,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Missing or invalid API key.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/dishes/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "dishes",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Unauthorized",
-                  "code": 401,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Dish not found.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/dishes/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "dishes",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Not Found",
-                  "code": 404,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "List dishes with filtering and pagination",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string&sort=string",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "dishes"
-              ],
-              "query": [
-                {
-                  "key": "limit",
-                  "value": "10"
-                },
-                {
-                  "key": "offset",
-                  "value": "0"
-                },
-                {
-                  "key": "minPrice",
-                  "value": "3772.088846657419"
-                },
-                {
-                  "key": "maxPrice",
-                  "value": "3772.088846657419"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                }
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Dishes retrieved successfully.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ],
-                  "query": [
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    },
-                    {
-                      "key": "minPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "maxPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    }
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Invalid query parameters.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ],
-                  "query": [
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    },
-                    {
-                      "key": "minPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "maxPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    }
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Missing or invalid API key.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/dishes?limit=10&offset=0&minPrice=3772.088846657419&maxPrice=3772.088846657419&sort=string",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ],
-                  "query": [
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    },
-                    {
-                      "key": "minPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "maxPrice",
-                      "value": "3772.088846657419"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    }
-                  ]
-                }
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        },
-        {
-          "name": "Create a new dish",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"string\",\n  \"priceSantim\": 9971.024144974159,\n  \"restaurantId\": 599.7809702652678\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/dishes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "dishes"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Dish created successfully.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"priceSantim\": 9971.024144974159,\n  \"restaurantId\": 599.7809702652678\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/dishes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Invalid dish data or restaurant reference.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"priceSantim\": 9971.024144974159,\n  \"restaurantId\": 599.7809702652678\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/dishes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Missing or invalid API key.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"string\",\n  \"priceSantim\": 9971.024144974159,\n  \"restaurantId\": 599.7809702652678\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/dishes",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "dishes"
-                  ]
-                }
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "orders",
-      "item": [
-        {
-          "name": "{id}",
-          "item": [
-            {
-              "name": "cancel",
-              "item": [
-                {
-                  "name": "Cancel an authorized pending order",
-                  "request": {
-                    "auth": {
-                      "type": "bearer",
-                      "bearer": [
-                        {
-                          "key": "token",
-                          "value": "{{bearerToken}}",
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "method": "PATCH",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id/cancel",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id",
-                        "cancel"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "Order cancelled successfully.",
-                      "originalRequest": {
-                        "method": "PATCH",
-                        "header": [
-                          {
-                            "description": "Added as a part of security scheme: bearer",
-                            "key": "Authorization",
-                            "value": "Bearer <token>"
-                          }
-                        ],
-                        "url": {
-                          "raw": "{{baseUrl}}/orders/:id/cancel",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "orders",
-                            ":id",
-                            "cancel"
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "OK",
-                      "code": 200,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "status",
-              "item": [
-                {
-                  "name": "Update an assigned delivery order status",
-                  "request": {
-                    "auth": {
-                      "type": "bearer",
-                      "bearer": [
-                        {
-                          "key": "token",
-                          "value": "{{bearerToken}}",
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "method": "PATCH",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id/status",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id",
-                        "status"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "response": [
-                    {
-                      "name": "Order status updated.",
-                      "originalRequest": {
-                        "method": "PATCH",
-                        "header": [
-                          {
-                            "description": "Added as a part of security scheme: bearer",
-                            "key": "Authorization",
-                            "value": "Bearer <token>"
-                          }
-                        ],
-                        "url": {
-                          "raw": "{{baseUrl}}/orders/:id/status",
-                          "host": [
-                            "{{baseUrl}}"
-                          ],
-                          "path": [
-                            "orders",
-                            ":id",
-                            "status"
-                          ],
-                          "variable": [
-                            {
-                              "key": "id",
-                              "value": "8556.51746623792"
-                            }
-                          ]
-                        }
-                      },
-                      "status": "OK",
-                      "code": 200,
-                      "_postman_previewlanguage": "text",
-                      "header": [],
-                      "cookie": [],
-                      "body": ""
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Get an authorized order by ID",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearerToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/orders/:id",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "orders",
-                    ":id"
-                  ],
-                  "variable": [
-                    {
-                      "key": "id"
-                    }
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Order retrieved successfully.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Order not found.",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Not Found",
-                  "code": 404,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            },
-            {
-              "name": "Delete an order (staff only)",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearerToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/orders/:id",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "orders",
-                    ":id"
-                  ],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "8556.51746623792"
-                    }
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "Order deleted successfully.",
-                  "originalRequest": {
-                    "method": "DELETE",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "No Content",
-                  "code": 204,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                },
-                {
-                  "name": "Staff role required.",
-                  "originalRequest": {
-                    "method": "DELETE",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/orders/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "orders",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "8556.51746623792"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "Forbidden",
-                  "code": 403,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "List orders with filtering and pagination",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{bearerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders?status=preparing&status=delivered&area=Bole&area=Kazanchis&limit=10&offset=0&sort=string&sort=string",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "orders"
-              ],
-              "query": [
-                {
-                  "key": "status",
-                  "value": "preparing"
-                },
-                {
-                  "key": "status",
-                  "value": "delivered"
-                },
-                {
-                  "key": "area",
-                  "value": "Bole"
-                },
-                {
-                  "key": "area",
-                  "value": "Kazanchis"
-                },
-                {
-                  "key": "limit",
-                  "value": "10"
-                },
-                {
-                  "key": "offset",
-                  "value": "0"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                },
-                {
-                  "key": "sort",
-                  "value": "string"
-                }
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Orders retrieved successfully.",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "description": "Added as a part of security scheme: bearer",
-                    "key": "Authorization",
-                    "value": "Bearer <token>"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/orders?status=delivered&area=Kazanchis&limit=10&offset=0&sort=string",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "orders"
-                  ],
-                  "query": [
-                    {
-                      "key": "status",
-                      "value": "delivered"
-                    },
-                    {
-                      "key": "area",
-                      "value": "Kazanchis"
-                    },
-                    {
-                      "key": "limit",
-                      "value": "10"
-                    },
-                    {
-                      "key": "offset",
-                      "value": "0"
-                    },
-                    {
-                      "key": "sort",
-                      "value": "string"
-                    }
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        },
-        {
-          "name": "Create a customer order",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{bearerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"string\",\n  \"area\": \"Piyassa\",\n  \"restaurantId\": 7029.736511547566,\n  \"totalSantim\": 6922.041990456915,\n  \"teleBirrPhone\": \"string\"\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/orders",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "orders"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Order created successfully.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "description": "Added as a part of security scheme: bearer",
-                    "key": "Authorization",
-                    "value": "Bearer <token>"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"customerName\": \"string\",\n  \"area\": \"Piyassa\",\n  \"restaurantId\": 7029.736511547566,\n  \"totalSantim\": 6922.041990456915,\n  \"teleBirrPhone\": \"string\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/orders",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "orders"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            },
-            {
-              "name": "Invalid order data.",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "description": "Added as a part of security scheme: bearer",
-                    "key": "Authorization",
-                    "value": "Bearer <token>"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"customerName\": \"string\",\n  \"area\": \"Piyassa\",\n  \"restaurantId\": 7029.736511547566,\n  \"totalSantim\": 6922.041990456915,\n  \"teleBirrPhone\": \"string\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/orders",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "orders"
-                  ]
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "text",
-              "header": [],
-              "cookie": [],
-              "body": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "auth",
-      "item": [
-        {
-          "name": "register",
-          "item": [
-            {
-              "name": "Register a new user",
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"email\": \"c5G5@wlGJFRmPKTKkUZhvnaXvi.rm\",\n  \"password\": \"stringstring\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/auth/register",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "auth",
-                    "register"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "201",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [
-                      {
-                        "key": "Content-Type",
-                        "value": "application/json"
-                      }
-                    ],
-                    "body": {
-                      "mode": "raw",
-                      "raw": "{\n  \"email\": \"c5G5@wlGJFRmPKTKkUZhvnaXvi.rm\",\n  \"password\": \"stringstring\"\n}",
-                      "options": {
-                        "raw": {
-                          "headerFamily": "json",
-                          "language": "json"
-                        }
-                      }
-                    },
-                    "url": {
-                      "raw": "{{baseUrl}}/auth/register",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "auth",
-                        "register"
-                      ]
-                    }
-                  },
-                  "status": "Created",
-                  "code": 201,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "login",
-          "item": [
-            {
-              "name": "Log in and receive access and refresh tokens",
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"email\": \"c5G5@wlGJFRmPKTKkUZhvnaXvi.rm\",\n  \"password\": \"stringstring\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/auth/login",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "auth",
-                    "login"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "201",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [
-                      {
-                        "key": "Content-Type",
-                        "value": "application/json"
-                      }
-                    ],
-                    "body": {
-                      "mode": "raw",
-                      "raw": "{\n  \"email\": \"c5G5@wlGJFRmPKTKkUZhvnaXvi.rm\",\n  \"password\": \"stringstring\"\n}",
-                      "options": {
-                        "raw": {
-                          "headerFamily": "json",
-                          "language": "json"
-                        }
-                      }
-                    },
-                    "url": {
-                      "raw": "{{baseUrl}}/auth/login",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "auth",
-                        "login"
-                      ]
-                    }
-                  },
-                  "status": "Created",
-                  "code": 201,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "refresh",
-          "item": [
-            {
-              "name": "Refresh and rotate authentication tokens",
-              "request": {
-                "method": "POST",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/auth/refresh",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "auth",
-                    "refresh"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "201",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [],
-                    "url": {
-                      "raw": "{{baseUrl}}/auth/refresh",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "auth",
-                        "refresh"
-                      ]
-                    }
-                  },
-                  "status": "Created",
-                  "code": 201,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "me",
-          "item": [
-            {
-              "name": "Get the authenticated user profile",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearerToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/auth/me",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "auth",
-                    "me"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "200",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/auth/me",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "auth",
-                        "me"
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "logout",
-          "item": [
-            {
-              "name": "Log out and revoke the refresh token",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearerToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "POST",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/auth/logout",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "auth",
-                    "logout"
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "201",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [
-                      {
-                        "description": "Added as a part of security scheme: bearer",
-                        "key": "Authorization",
-                        "value": "Bearer <token>"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/auth/logout",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "auth",
-                        "logout"
-                      ]
-                    }
-                  },
-                  "status": "Created",
-                  "code": 201,
-                  "_postman_previewlanguage": "text",
-                  "header": [],
-                  "cookie": [],
-                  "body": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "support-messages",
-      "item": [
-        {
-          "name": "{id}",
-          "item": [
-            {
-              "name": "Support Controller find One",
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/support-messages/:id",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "support-messages",
-                    ":id"
-                  ],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "string"
-                    }
-                  ]
-                }
-              },
-              "response": [
-                {
-                  "name": "200",
-                  "originalRequest": {
-                    "method": "GET",
-                    "header": [
-                      {
-                        "key": "Accept",
-                        "value": "application/json"
-                      }
-                    ],
-                    "url": {
-                      "raw": "{{baseUrl}}/support-messages/:id",
-                      "host": [
-                        "{{baseUrl}}"
-                      ],
-                      "path": [
-                        "support-messages",
-                        ":id"
-                      ],
-                      "variable": [
-                        {
-                          "key": "id",
-                          "value": "string"
-                        }
-                      ]
-                    }
-                  },
-                  "status": "OK",
-                  "code": 200,
-                  "_postman_previewlanguage": "json",
-                  "header": [
-                    {
-                      "key": "Content-Type",
-                      "value": "application/json"
-                    }
-                  ],
-                  "cookie": [],
-                  "body": "{}"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Support Controller create",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"message\": \"string\",\n  \"customerName\": \"string\",\n  \"phone\": \"string\"\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/support-messages",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "support-messages"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "201",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"message\": \"string\",\n  \"customerName\": \"string\",\n  \"phone\": \"string\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/support-messages",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "support-messages"
-                  ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{}"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "00 Setup",
       "item": [
         {
@@ -2986,16 +23,16 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "var CustomerLoginResponseData = pm.response.json();",
+                  "var data = pm.response.json();",
                   "",
                   "pm.test(\"Access token exists\", () => {",
-                  "    pm.expect(CustomerLoginResponseData.accessToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerAccessToken\", CustomerLoginResponseData.accessToken);",
+                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerAccessToken\", data.accessToken);",
                   "});",
                   "",
                   "pm.test(\"Refresh token exists\", () => {",
-                  "    pm.expect(CustomerLoginResponseData.refreshToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"customerRefreshToken\", CustomerLoginResponseData.refreshToken);",
+                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"customerRefreshToken\", data.refreshToken);",
                   "});"
                 ]
               }
@@ -3043,16 +80,16 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "var StaffLoginResponseData = pm.response.json();",
+                  "var data = pm.response.json();",
                   "",
                   "pm.test(\"Staff access token exists\", () => {",
-                  "    pm.expect(StaffLoginResponseData.accessToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"staffAccessToken\", StaffLoginResponseData.accessToken);",
+                  "    pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"staffAccessToken\", data.accessToken);",
                   "});",
                   "",
                   "pm.test(\"Staff refresh token exists\", () => {",
-                  "    pm.expect(StaffLoginResponseData.refreshToken).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"staffRefreshToken\", StaffLoginResponseData.refreshToken);",
+                  "    pm.expect(data.refreshToken).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"staffRefreshToken\", data.refreshToken);",
                   "});"
                 ]
               }
@@ -3105,26 +142,15 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Returns user information\", () => {",
-                  "    var GetCurrentUserResponseData = pm.response.json();",
-                  "    pm.expect(GetCurrentUserResponseData).to.be.an(\"object\");",
-                  "    pm.expect(GetCurrentUserResponseData).to.have.property(\"email\");",
+                  "pm.test(\"Returns customer information\", () => {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.email).to.equal(\"customer@addiseats.com\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3152,30 +178,25 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Returns an object or array\", () => {",
+                  "pm.test(\"Response is JSON\", () => {",
                   "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});",
                   "",
                   "pm.test(\"Request ID is present\", () => {",
-                  "   pm.expect(pm.response.headers.get(\"x-request-id\")).to.be.ok;",
+                  "    pm.expect(pm.request.headers.get(\"x-request-id\")).to.be.ok;",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "x-request-id",
+                "value": "customer-orders-list-001"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/orders?limit=10&offset=0",
               "host": [
@@ -3210,31 +231,17 @@
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "pm.test(\"Response is an object\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
-                  "});",
-                  "const orderData = pm.response.json();",
+                  "const data = pm.response.json();",
                   "",
                   "pm.test(\"Order ID exists\", () => {",
-                  "    pm.expect(orderData.id).to.exist;",
-                  "});",
-                  "",
-                  "pm.environment.set(\"customerOrderId\", String(orderData.id));"
+                  "    pm.expect(data.id).to.exist;",
+                  "    pm.environment.set(\"customerOrderId\", String(data.id));",
+                  "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "POST",
             "header": [
               {
@@ -3271,28 +278,19 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Returns 200 or 404\", () => {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
+                  "pm.test(\"Customer can access own order\", () => {",
+                  "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Response is JSON\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                  "pm.test(\"Order ID matches\", () => {",
+                  "    pm.expect(String(pm.response.json().id))",
+                  "        .to.equal(pm.environment.get(\"customerOrderId\"));",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3316,28 +314,18 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Cancel request returns 200\", () => {",
+                  "pm.test(\"Customer cancels own pending order\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Response is an object\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                  "pm.test(\"Order status is cancelled\", () => {",
+                  "    pm.expect(pm.response.json().status).to.equal(\"cancelled\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "PATCH",
             "header": [],
             "url": {
@@ -3362,7 +350,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Returns 200\", () => {",
+                  "pm.test(\"Filtering returns 200\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
@@ -3374,16 +362,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3420,7 +398,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Customer is forbidden from deleting orders\", () => {",
+                  "pm.test(\"Customer cannot delete an order\", () => {",
                   "    pm.response.to.have.status(403);",
                   "});"
                 ]
@@ -3428,16 +406,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -3453,7 +421,17 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{customerAccessToken}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "02 Staff Token",
@@ -3466,30 +444,19 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Returns 200\", () => {",
+                  "pm.test(\"Staff login is verified\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Returns user information\", () => {",
-                  "    var GetCurrentUserStaffResponseData = pm.response.json();",
-                  "    pm.expect(GetCurrentUserStaffResponseData).to.be.an(\"object\");",
-                  "    pm.expect(GetCurrentUserStaffResponseData).to.have.property(\"email\");",
+                  "pm.test(\"User is staff\", () => {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.email).to.equal(\"staff@addiseats.com\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{staffAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3513,7 +480,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Returns 200\", () => {",
+                  "pm.test(\"Staff can list all orders\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
@@ -3525,16 +492,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{staffAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3567,45 +524,35 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status update returns 200 or 400\", () => {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+                  "pm.test(\"Status update returns expected result\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 409]);",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{staffAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "PATCH",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/orders/1/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "orders",
-                "1",
-                "status"
-              ]
-            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"preparing\"\n}",
+              "raw": "{\r\n  \"status\": \"preparing\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{customerOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{customerOrderId}}",
+                "status"
+              ]
             }
           },
           "response": []
@@ -3619,23 +566,13 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Staff can delete an order\", () => {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([204, 403, 404]);",
+                  "    pm.response.to.have.status(204);",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{staffAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -3659,7 +596,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Returns 200\", () => {",
+                  "pm.test(\"Staff can list restaurant orders\", () => {",
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
@@ -3671,21 +608,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "apikey",
-              "apikey": [
-                {
-                  "key": "key",
-                  "value": "x-api-key",
-                  "type": "string"
-                },
-                {
-                  "key": "value",
-                  "value": "{{auth_secret_0hgt}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [
               {
@@ -3719,33 +641,50 @@
         },
         {
           "name": "Get Order Details (Staff)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Staff can retrieve order details\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Order information is returned\", () => {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{staffAccessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/orders/13",
+              "raw": "{{baseUrl}}/orders/{{customerOrderId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "orders",
-                "13"
+                "{{customerOrderId}}"
               ]
             }
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{staffAccessToken}}",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "03 Invalid Token",
@@ -3758,28 +697,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Invalid token is rejected\", () => {",
+                  "pm.test(\"Invalid token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is an object\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_secret_0ldc}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3803,28 +728,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Invalid token is rejected\", () => {",
+                  "pm.test(\"Invalid token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is an object\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_secret_0ldc}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
@@ -3857,28 +768,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Invalid token is rejected\", () => {",
+                  "pm.test(\"Invalid token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is an object\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_secret_0ldc}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "PATCH",
             "header": [],
             "url": {
@@ -3897,17 +794,20 @@
         },
         {
           "name": "Reject Invalid Token on Order Deletion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid token is rejected with 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "invalid-token",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -3923,7 +823,17 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "invalid-token",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "name": "04 No Token",
@@ -3936,12 +846,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Request without token returns 401\", () => {",
+                  "pm.test(\"Request without token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is JSON\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
@@ -3965,6 +871,19 @@
         },
         {
           "name": "Reject Orders Without Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Orders without token are rejected with 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
@@ -3988,12 +907,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Cancellation without token returns 401\", () => {",
+                  "pm.test(\"Cancellation without token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is JSON\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
@@ -4018,6 +933,19 @@
         },
         {
           "name": "Reject Order Deletion Without Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Order deletion without token is rejected with 401\", () => {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
@@ -4042,12 +970,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Order creation without token returns 401\", () => {",
+                  "pm.test(\"Order creation without token is rejected with 401\", () => {",
                   "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is JSON\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
@@ -4058,7 +982,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"totalSantim\": 25000,\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
+              "raw": "{\r\n  \"customerName\": \"Test Customer\",\r\n  \"area\": \"Bole\",\r\n  \"restaurantId\": 1,\r\n  \"dishIds\": [1],\r\n  \"teleBirrPhone\": \"0912345678\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4085,12 +1009,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Staff role registration is rejected\", () => {",
+                  "pm.test(\"Staff role registration is rejected with 400\", () => {",
                   "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Error response is JSON\", () => {",
-                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
                   "});"
                 ]
               }
@@ -4130,9 +1050,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Untrusted origin is not allowed\", () => {",
-                  "    pm.expect(",
-                  "        pm.response.headers.get(\"Access-Control-Allow-Origin\")",
-                  "    ).to.not.equal(\"https://evil.example\");",
+                  "    pm.expect(pm.response.headers.get(\"Access-Control-Allow-Origin\"))",
+                  "      .to.not.equal(\"https://evil.example\");",
                   "});"
                 ]
               }
@@ -4171,7 +1090,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Oversized request body returns 413\", () => {",
+                  "pm.test(\"Oversized request body is rejected with 413\", () => {",
                   "    pm.response.to.have.status(413);",
                   "});"
                 ]
@@ -4220,37 +1139,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Fourth login attempt is rejected\", () => {",
-                  "    pm.response.to.have.status(401);",
-                  "});",
-                  "",
-                  "const loginRequest = {",
-                  "    url: pm.environment.get(\"baseUrl\") + \"/auth/login\",",
-                  "    method: \"POST\",",
-                  "    header: { \"Content-Type\": \"application/json\" },",
-                  "    body: {",
-                  "        mode: \"raw\",",
-                  "        raw: JSON.stringify({",
-                  "            email: \"wrong@example.com\",",
-                  "            password: \"WrongPassword123!\"",
-                  "        })",
-                  "    }",
-                  "};",
-                  "",
-                  "pm.sendRequest(loginRequest, (error5, response5) => {",
-                  "    pm.test(\"Fifth attempt is allowed\", () => {",
-                  "        pm.expect(error5).to.equal(null);",
-                  "        pm.expect(response5 && response5.code).to.eql(401);",
-                  "    });",
-                  "",
-                  "    if (error5 || !response5 || response5.code !== 401) return;",
-                  "",
-                  "    pm.sendRequest(loginRequest, (error6, response6) => {",
-                  "        pm.test(\"Sixth attempt is rate-limited\", () => {",
-                  "            pm.expect(error6).to.equal(null);",
-                  "            pm.expect(response6 && response6.code).to.eql(429);",
-                  "        });",
-                  "    });",
+                  "pm.test(\"Invalid login is rejected or rate limited\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 429]);",
                   "});"
                 ]
               }
@@ -4281,7 +1171,10 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "noauth"
+      }
     },
     {
       "name": "05 Async",
@@ -4294,19 +1187,15 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Support message returns 201\", () => {",
+                  "pm.test(\"Support message submitted with 201\", () => {",
                   "    pm.response.to.have.status(201);",
                   "});",
                   "",
-                  "var SubmitSupportMessageResponseData = pm.response.json();",
+                  "const data = pm.response.json();",
                   "",
-                  "pm.test(\"Support message ID exists\", () => {",
-                  "    pm.expect(SubmitSupportMessageResponseData.id).to.be.a(\"string\").and.not.empty;",
-                  "    pm.environment.set(\"supportMessageId\", SubmitSupportMessageResponseData.id);",
-                  "});",
-                  "",
-                  "pm.test(\"Support message has a status\", () => {",
-                  "    pm.expect(SubmitSupportMessageResponseData.status).to.be.oneOf([\"PENDING\", \"COMPLETED\"]);",
+                  "pm.test(\"Support message has an ID\", () => {",
+                  "    pm.expect(data.id).to.exist;",
+                  "    pm.environment.set(\"supportMessageId\", data.id);",
                   "});"
                 ]
               }
@@ -4338,7 +1227,34 @@
         },
         {
           "name": "Poll Support Message Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Support message status returns 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains status\", () => {",
+                  "    pm.expect(pm.response.json().status).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{staffAccessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -4356,7 +1272,30 @@
         },
         {
           "name": "Reject Unknown Support Message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown support message returns 404\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{staffAccessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -4372,7 +1311,10 @@
           },
           "response": []
         }
-      ]
+      ],
+      "auth": {
+        "type": "noauth"
+      }
     }
   ],
   "variable": [

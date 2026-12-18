@@ -23,13 +23,20 @@
 - Customers can read their own orders.
 - Customers can cancel their own pending orders.
 - Assigned couriers can access their assigned orders.
-- Couriers can update status only when the order is in an allowed state.
+- Couriers can update order status only when the order is in an allowed state.
 - Restaurant owners can access orders belonging to their restaurant.
+- Unauthorized users cannot access or modify another user's orders.
 
-### Restaurant and Dish Policy
-- Restaurant owners can manage resources belonging to their own restaurant.
-- Staff can manage resources across restaurants.
-- Unauthorized cross-restaurant access is rejected.
+### Restaurant Policy
+- Restaurant owners can manage their own restaurant.
+- Staff can manage restaurants across the system.
+- Restaurant ownership is checked before protected operations.
+
+### Dish Policy
+- Restaurant owners can manage dishes belonging to their restaurant.
+- Staff can manage dishes across restaurants.
+- Cross-restaurant dish updates are rejected.
+- Dish ownership is checked before image uploads and updates.
 
 ### Image Upload Policy
 - Restaurant image uploads require restaurant ownership or staff access.
@@ -43,42 +50,79 @@
 
 ## 3. Automated Test Results
 
-### Unit Tests
-- Test files: 13 passed.
-- Tests: 56 passed.
+### Authorization Matrix
+- 28 routes tested against 4 user roles.
+- Total authorization checks: 112.
+- Result: 112 passed.
+- No authorization matrix failures.
 
 ### End-to-End Tests
-- Test files: 2 passed.
-- Tests: 7 passed.
+- Test files: 3 passed.
+- Tests: 119 passed.
+- Result: PASS.
 
-Verified order authorization scenarios:
-- Unauthenticated request receives 401.
-- Customer request receives 403.
-- Courier request receives 403.
-- Restaurant owner can access their restaurant's orders.
-- Staff can access the orders.
-- Restaurant owner cannot access another restaurant's orders.
+### Gateway Test
+- Dish update room-isolation test: 1 passed.
+- Verified that dish updates are broadcast only to the matching restaurant room.
 
 ### Build
-- `npm run build`: PASS.
+- `npm run build`: previously verified PASS.
 
-## 4. Security Findings and Remaining Gaps
+## 4. Order Status Events
+
+- `OrdersService` emits the order status event after a successful status update.
+- The event is emitted through EventEmitter2.
+- `OrdersGateway` consumes the event and broadcasts updates to the appropriate connected clients.
+- The queue/email listener handles notification processing.
+- Business logic remains in the service rather than being duplicated in the Gateway.
+
+## 5. Security Regression Testing
+
+The security regression collection was prepared and tested.
+
+### Previous Newman Regression
+- Requests: 60
+- Assertions passed: 51
+- Failures: 0
+- Result: PASS (previous run)
+
+### Day 73 Policy Authorization Collection
+- 10 authorization requests prepared.
+- Individual requests were tested.
+- Customer, courier, restaurant, and staff access scenarios were exercised.
+- Staff access to Order 2: 200 OK.
+- Expected authorization denials returned 404 in individual tests.
+
+The complete 10-request Collection Runner execution did not pass. Some requests returned 429, one customer cancellation test returned 404 because its order had already been cancelled, and the courier status request returned 401.
+
+Therefore, the complete collection remains pending final verification.
+
+The 10 Day 63 attack checks and 3 additional Day 73 attack checks also remain pending a clean verified run.
+
+## 6. Remaining Security Findings
 
 | ID | Finding | Priority | Status |
 |---|---|---|---|
-| SEC-01 | Full route-by-role authorization matrix (9 routes × 5 roles) | High | OPEN |
-| SEC-02 | Thirteen security attack checks | High | OPEN |
-| SEC-03 | Support messages are not associated with their sender | High | OPEN |
-| SEC-04 | Full authorization E2E coverage for all protected routes | High | OPEN |
-| SEC-05 | Shared rate-limit storage for multiple production instances | Medium | OPEN |
+| SEC-01 | Support messages are not associated with their sender | High | OPEN |
+| SEC-02 | Shared rate-limit storage for multiple production instances | Medium | OPEN |
+| SEC-03 | Orphaned resource cleanup and volume verification | Medium | OPEN |
+| SEC-04 | Final verification of all 13 security attack checks | High | PENDING |
+| SEC-05 | Final clean regression collection run | High | PENDING |
 
-## 5. Day 73 Completion Summary
+## 7. Security Conclusion
 
-- Restaurant creation restricted to staff.
-- Dish creation protected by role and restaurant ownership.
-- Dish updates protected by DishPolicyGuard.
-- Support message retrieval restricted to staff.
-- Restaurant image uploads protected by ownership checks.
-- Dish image uploads protected by ownership checks.
-- Existing unit and E2E test suites pass.
-- Complete authorization matrix and security attack verification remain in progress.
+Day 73 strengthens authorization and resource ownership protection across the Addis Eats API.
+
+Implemented improvements include:
+- Role-based authorization.
+- Order, restaurant, and dish ownership policies.
+- Protected image uploads.
+- Staff-only support message retrieval.
+- Order status event broadcasting and queue notification processing.
+- Restaurant-specific Gateway room isolation.
+
+Automated authorization tests, Gateway tests, and previous regression runs provide evidence of the implemented security controls.
+
+The complete Day 73 security verification is not yet finalized. Remaining work includes the 13 security attack checks, a clean 10-call authorization collection run, support-message sender ownership, and production-ready shared rate-limit storage.
+
+Outstanding findings remain documented as open or pending.
